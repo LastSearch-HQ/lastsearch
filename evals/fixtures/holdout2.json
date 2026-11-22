@@ -687,8 +687,8 @@
      }
     ]
    },
-   "expect": "unverifiable",
-   "note": "the bill says kWh; the checker does not know energy units"
+   "expect": "contradicted",
+   "note": "the bill says 612 kWh. label corrected 2026-11-22 to ground truth; the first label described what the rules could do, which is not what a label is for"
   },
   {
    "id": "hold2-026",

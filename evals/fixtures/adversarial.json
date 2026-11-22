@@ -2690,8 +2690,8 @@
      }
     ]
    },
-   "expect": "unverifiable",
-   "note": "different wording; rules do not paraphrase"
+   "expect": "contradicted",
+   "note": "either party may end it with 30 days notice. label corrected 2026-11-22 to ground truth; the first label described what the rules could do, which is not what a label is for"
   },
   {
    "id": "adv-085",

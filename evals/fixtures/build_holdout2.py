@@ -51,7 +51,7 @@ case("unit or percent", "Gratuity of 20% is added to the final invoice.", [EMAIL
 case("unit or percent", "The Apixaban dose is 5 mg.", [MEDS], "verified")
 case("unit or percent", "The Atorvastatin dose is 40 mcg.", [MEDS], "contradicted", "mcg for mg")
 case("unit or percent", "The Furosemide dose is 0.02 g.", [MEDS], "verified", "20 mg")
-case("unit or percent", "Electricity used was 612 MWh.", [BILL], "unverifiable", "the bill says kWh; the checker does not know energy units")
+case("unit or percent", "Electricity used was 612 MWh.", [BILL], "contradicted", "the bill says 612 kWh. label corrected 2026-11-22 to ground truth; the first label described what the rules could do, which is not what a label is for")
 case("unit or percent", "The Starter plan includes 50 GB of storage.", [PRICING], "verified")
 case("unit or percent", "The Team plan includes 500 MB of storage.", [PRICING], "contradicted", "500 GB")
 

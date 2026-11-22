@@ -420,8 +420,8 @@
      }
     ]
    },
-   "expect": "unverifiable",
-   "note": "the manifest column is kilograms, but the unit lives in the column name; nothing states pounds"
+   "expect": "contradicted",
+   "note": "the manifest says 1,250 kg. label corrected 2026-11-22 to ground truth; the first label described what the rules could do, which is not what a label is for"
   },
   {
    "id": "hold-019",
@@ -613,8 +613,8 @@
      }
     ]
    },
-   "expect": "unverifiable",
-   "note": "1.5% of principal is a share, written as a percent; basis points are a different unit to the checker"
+   "expect": "verified",
+   "note": "150 basis points is 1.5%. label corrected 2026-11-22 to ground truth; the first label described what the rules could do, which is not what a label is for"
   },
   {
    "id": "hold-026",
@@ -1004,8 +1004,8 @@
      }
     ]
    },
-   "expect": "unverifiable",
-   "note": "the vehicle is an Outback; rules do not judge the model name"
+   "expect": "contradicted",
+   "note": "the vehicle is an Outback. label corrected 2026-11-22 to ground truth; the first label described what the rules could do, which is not what a label is for"
   },
   {
    "id": "hold-043",
@@ -1164,8 +1164,8 @@
      }
     ]
    },
-   "expect": "unverifiable",
-   "note": "true, but worded differently from the minutes; rules do not paraphrase"
+   "expect": "verified",
+   "note": "the minutes say the board did not approve it. label corrected 2026-11-22 to ground truth; the first label described what the rules could do, which is not what a label is for"
   },
   {
    "id": "hold-050",
@@ -1836,8 +1836,8 @@
      }
     ]
    },
-   "expect": "unverifiable",
-   "note": "true in substance, but worded differently; rules do not paraphrase"
+   "expect": "verified",
+   "note": "the landlord pays for water. label corrected 2026-11-22 to ground truth; the first label described what the rules could do, which is not what a label is for"
   },
   {
    "id": "hold-073",

@@ -142,7 +142,7 @@ case("wrong record", "SKU-300 has a unit price of $112.50.", [PRICES], "verified
 case("polarity", "This agreement renews automatically.", [CONTRACT], "contradicted", "the agreement says it does not")
 case("polarity", "This agreement does not renew automatically.", [CONTRACT], "verified")
 case("polarity", "Shipping fees are refunded.", [POLICY], "contradicted", "the policy says they are not")
-case("polarity", "The agreement cannot be ended early.", [CONTRACT], "unverifiable", "different wording; rules do not paraphrase")
+case("polarity", "The agreement cannot be ended early.", [CONTRACT], "contradicted", "either party may end it with 30 days notice. label corrected 2026-11-22 to ground truth; the first label described what the rules could do, which is not what a label is for")
 
 # ── citations ──────────────────────────────────────────────────────────
 case("citation", "Bell Atlantic Corp. v. Twombly, 550 U.S. 554 (2007).", [CASES_DB], "contradicted", "wrong page")
