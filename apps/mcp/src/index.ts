@@ -18,7 +18,7 @@ import {
 } from "./httpGuard.js";
 
 // --- Constants (inlined for standalone npm package) ---
-const VERSION = "1.4.3";
+const VERSION = "1.5.0";
 
 // --- LastSearch API key (required) ---
 const LASTSEARCH_API_KEY = process.env.LASTSEARCH_API_KEY;
@@ -41,6 +41,9 @@ function resolveApiUrl(raw: string | undefined): string {
   }
   return raw.replace(/\/+$/, "");
 }
+
+const VERIFY_DISCLAIMER =
+  "Automated check, for information only. \"Verified\" means the claim matched the quoted source; it does not mean the source is right or that the action is safe. Verdicts and confidence values are produced by rules and models and can be wrong. Not financial, medical, legal or professional advice. Keep human review for payments, filings and clinical decisions. See https://lastsearch.ai/terms";
 
 // --- Tool output helpers ---
 const RESULT_PREAMBLE =
@@ -266,6 +269,52 @@ function registerTools(server: McpServer) {
     async ({ query }) => {
       const result = await apiCall("/browse/compare", { query });
       return { content: [webText(result)] };
+    }
+  );
+  server.tool(
+    "verify",
+    "Verify before you act. Check what you are about to act on (a payment, a reply to a customer, a filing, a memo, a submission) against the user's own documents and records, and optionally the public web. Pass the text or the individual claims, plus the sources to check against (policy text, contract text, CSV, or JSON records such as a vendor list or purchase orders). Each claim comes back as verified, contradicted, partial or unverifiable, with the exact quote it rests on and the correct value when the sources give one. The overall decision is allow, correct or block. Amounts, dates, bank accounts, sender domains, identifiers and citations are compared exactly by rules, not judged by a model. 'Unverifiable' means the sources do not settle it: do not treat it as true. Sources are used for this request only and are not stored.",
+    {
+      text: z.string().max(50000).optional().describe("Free text you are about to act on or send. Each checkable sentence becomes a claim. Give text or claims."),
+      claims: z.array(z.union([
+        z.string().min(1).max(2000),
+        z.object({ id: z.string().max(100).optional(), text: z.string().min(1).max(2000), high_stakes: z.boolean().optional() }),
+      ])).max(50).optional().describe("Claims to check as given. An object may set high_stakes for that claim."),
+      sources: z.array(z.object({
+        id: z.string().min(1).max(100).describe("Your name for this source; quoted back in each verdict"),
+        title: z.string().max(200).optional(),
+        type: z.enum(["text", "markdown", "csv", "json", "pdf"]).optional(),
+        content: z.string().max(400000).optional().describe("Text, markdown, CSV or JSON as a string"),
+        records: z.unknown().optional().describe("Structured records as JSON: an object or an array of objects"),
+        content_base64: z.string().max(8000000).optional().describe("A text PDF, base64-encoded"),
+      })).max(20).optional().describe("The documents and records to check against. Without sources the public web is used."),
+      web: z.boolean().optional().describe("Also check the public web for claims the sources do not settle. Default: only when no sources are given."),
+      context: z.object({
+        action: z.string().max(200).optional().describe("What you are about to do, e.g. pay_invoice"),
+        high_stakes: z.boolean().optional().describe("Treat every claim as high-stakes: any contradicted or unverifiable claim blocks"),
+        timezone: z.string().max(64).optional().describe("IANA time zone for reading dates, e.g. America/Los_Angeles"),
+        currency: z.string().length(3).optional().describe("Currency to assume for amounts written without one"),
+      }).optional(),
+      policy: z.object({
+        high_stakes: z.object({ block_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4) }).optional(),
+        default: z.object({ block_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4) }).optional(),
+        correct_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4).optional(),
+        min_confidence: z.number().min(0).max(1).optional(),
+      }).optional().describe("Override when to block or correct. Default: block when a high-stakes claim is contradicted or unverifiable; correct when any claim is contradicted or partial."),
+      depth: z.enum(["fast", "thorough"]).optional().describe("Depth of the web check, when the web is used"),
+    },
+    async ({ text, claims, sources, web, context, policy, depth }) => {
+      if (!text?.trim() && !claims?.length) throw new Error("Provide 'text' or 'claims'");
+      const body: Record<string, unknown> = {};
+      if (text) body.text = text;
+      if (claims) body.claims = claims;
+      if (sources) body.sources = sources;
+      if (web !== undefined) body.web = web;
+      if (context) body.context = context;
+      if (policy) body.policy = policy;
+      if (depth) body.depth = depth;
+      const result = await apiCall("/verify", body);
+      return { content: [webText({ ...result, disclaimer: VERIFY_DISCLAIMER }, { cap: false })] };
     }
   );
   server.tool(

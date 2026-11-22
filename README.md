@@ -6,11 +6,13 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0_(open--core)-blue.svg)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/s8wj7tBAM)
 
-**Research infrastructure for AI agents** — real-time web search, evidence extraction, verification against the sources it finds, and structured citations. Claims link to the URLs they came from, and answers carry an estimated confidence score.
+**Verify every claim before your agent acts.** LastSearch checks what an agent is about to act on (a payment, a reply to a customer, a filing, a memo) against your own documents and records, and against the web. Each claim comes back verified, contradicted, partial or unverifiable, with the quote it rests on, and the request as a whole comes back **allow**, **correct** or **block**.
 
 ```
-Agent → LastSearch → Internet → Answers + sources + estimated confidence
+Agent's draft + your sources → LastSearch verify → allow | correct | block, with a quote for every verdict
 ```
+
+It is also research infrastructure: real-time web search, evidence extraction and cited answers with an estimated confidence score.
 
 > LastSearch is a free, non-commercial passion project by an independent developer. It searches the public internet and weighs what it finds; sources can be wrong, out of date or biased, so nothing it returns is guaranteed to be true or complete. Confidence scores are automated estimates, not certainty, and the final judgement is yours and your agent's. Not legal, medical, financial or other professional advice. See the [Privacy Policy](https://lastsearch.ai/privacy) and [Terms](https://lastsearch.ai/terms).
 
@@ -19,6 +21,65 @@ Agent → LastSearch → Internet → Answers + sources + estimated confidence
 > **Package names:** npm: [`lastsearch`](https://www.npmjs.com/package/lastsearch) · PyPI: [`lastsearch`](https://pypi.org/project/lastsearch/) · LangChain: [`langchain-lastsearch`](https://pypi.org/project/langchain-lastsearch/) — Previously `lastsearch` and `lastsearch`. Old names still work and redirect automatically.
 
 ---
+
+## Verify before act
+
+```python
+from lastsearch import LastSearch
+
+client = LastSearch(api_key="ls_...")
+
+result = client.verify(
+    "Invoice INV-2291 from Acme Supplies is for $48,500.00 against PO-7731. "
+    "The invoice was sent from billing@acme-supp1ies.com. "
+    "Acme Supplies asks for payment to bank account ending in 4471.",
+    sources=[
+        {"id": "vendor-master", "records": [{"name": "Acme Supplies", "domain": "acme-supplies.com", "bank_account": "000123458842"}]},
+        {"id": "purchase-orders", "records": [{"po_number": "PO-7731", "vendor": "Acme Supplies", "amount": 48500.00, "currency": "USD"}]},
+    ],
+    context={"action": "pay_invoice", "high_stakes": True},
+)
+
+result.decision            # "block"
+result.claims[1].verdict   # "contradicted"
+result.claims[1].reason    # "acme-supp1ies.com is not acme-supplies.com: look-alike characters for acme-supplies.com."
+result.claims[2].correct_value   # "000123458842"
+```
+
+- **Bring your own data.** Attach text, markdown, CSV, text PDFs or JSON records (a vendor list, purchase orders, a policy, a formulary) to the request. They are used for that request and are not stored.
+- **Rules before models.** Amounts, percentages, dates, periods, quantities, bank accounts, sender domains, identifiers and citations are compared exactly. Checks against your sources make no model call and no search call.
+- **No quote, no verdict.** Every verdict other than `unverifiable` carries a quote from the source. `unverifiable` is a valid answer and is never treated as true.
+- **A decision you can set.** By default a contradicted or unverifiable high-stakes claim blocks; a contradicted or partial claim asks for a correction. Override with `policy`.
+- **Instructions inside documents are ignored** and reported under `warnings`.
+- **An audit record** with every response: hashes of the inputs, the verdicts and the timing, signed when the service has a signing key.
+
+The same call is available as `POST /verify`, as `client.verify(...)` in the Python SDK and as the `verify` MCP tool, and the three return identical results. Start with [block a bad payment in 5 minutes](examples/verify-before-act/), which has six runnable examples.
+
+### How well does it work
+
+We measure it and publish the misses. See [`evals/`](evals/) and the latest [report](evals/reports/). In short, on 2026-11-22:
+
+- The six demo scenarios return the expected verdicts and decision on REST, the Python SDK and MCP.
+- On four sets of documents the checker had not seen, at first contact: it said "verified" wrongly 0 or 1 times per set (0% to 3% of claims that were not true), "contradicted" was right 96% to 100% of the time, and 64% to 82% of verdicts were correct. Most of the rest were abstentions: it answered `unverifiable` when the source did settle the claim, mainly when the claim paraphrased the source.
+- Web verification through this endpoint and comparisons with plain search + LLM have not been measured yet, and no number is claimed for them.
+
+### What is real and what is not yet
+
+| | Status |
+|---|---|
+| Verify against attached text, markdown, CSV, text PDFs and JSON records | Available |
+| Exact checks for amounts, percentages, dates and time zones, periods, quantities, bank accounts, lookalike domains, identifiers, legal citations | Available |
+| Comparing two documents when a claim says the terms are "the same" | Available |
+| allow / correct / block with a configurable policy | Available |
+| Prompt-injection handling for text inside sources | Available (pattern-based; a sensor, not a guarantee) |
+| Per-response audit record | Available (returned with the response; hashes only in server logs) |
+| Web check of claims the sources do not settle (`web: true`) | Available, not yet measured |
+| Paraphrased statements with no figure, date or identifier | Limited: usually `unverifiable` |
+| What a cited case holds | Not checked |
+| Scanned PDFs (no text layer) | Not supported |
+| Connectors (Gmail, ERP, ticketing, drives) | Coming soon |
+| Stored document indexes per project | Coming soon |
+| Retrieving past audit records by id | Coming soon |
 
 ## How It Works
 
@@ -325,6 +386,7 @@ API responses include quota info when using a LastSearch key:
 
 | Endpoint | Description |
 |----------|-------------|
+| `POST /verify` | Verify before act: check text or claims against attached sources (and the web when asked); returns allow, correct or block |
 | `POST /browse/search` | Search the web |
 | `POST /browse/open` | Fetch and parse a page |
 | `POST /browse/extract` | Extract structured claims from a page |
@@ -356,6 +418,7 @@ API responses include quota info when using a LastSearch key:
 
 | Tool | Description |
 |------|-------------|
+| `verify` | Verify before act: check text or claims against attached sources; returns allow, correct or block with a quote per verdict |
 | `search` | Search the web for information on any topic |
 | `open` | Fetch and parse a web page into clean text |
 | `extract` | Extract structured claims from a page |
@@ -374,6 +437,7 @@ API responses include quota info when using a LastSearch key:
 
 | Method | Description |
 |--------|-------------|
+| `client.verify(text, sources=, context=, policy=)` | Verify before act: allow, correct or block, with a quote per verdict |
 | `client.search(query)` | Search the web |
 | `client.open(url)` | Fetch and parse a page |
 | `client.extract(url, query=)` | Extract claims from a page |
@@ -502,6 +566,12 @@ Every answer includes structured fields for programmatic trust decisions:
 ## Examples
 
 See the [examples/](examples/) directory for ready-to-run agent recipes:
+
+### Verify before act
+
+| Example | Description |
+|---------|-------------|
+| [verify-before-act/](examples/verify-before-act/) | Quickstart ("block a bad payment in 5 minutes") and six runnable checks: invoice fraud, contract renewal, support refund, legal citations, finance memo, prior authorization |
 
 ### Agent Recipes
 

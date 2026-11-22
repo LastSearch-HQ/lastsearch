@@ -65,6 +65,45 @@ print(verified.sources)       # Web sources used for verification
 client.feedback(result_id=result.share_id, rating="good")
 ```
 
+## Verify before act
+
+Check what an agent is about to act on against your own documents and records. The result is a decision (`allow`, `correct` or `block`) and, per claim, a verdict with the quote it rests on.
+
+```python
+from lastsearch import LastSearch, VerifySource
+
+client = LastSearch(api_key="ls_...")
+
+result = client.verify(
+    "You can return the headphones for a full refund within 90 days of delivery.",
+    sources=[{"id": "refund-policy", "content": "Refunds are accepted within 30 days of delivery."}],
+)
+
+result.decision                    # "correct"
+claim = result.claims[0]
+claim.verdict                      # "contradicted"
+claim.correct_value                # "30 days"
+claim.sources[0].quote             # "Refunds are accepted within 30 days of delivery."
+
+# files: .json, .csv, .md, .txt, or a text .pdf
+sources = [VerifySource.from_file("vendors.json"), VerifySource.from_file("po-7731.pdf")]
+
+# every claim high-stakes: a contradicted or unverifiable claim blocks
+result = client.verify(draft, sources=sources, context={"action": "pay_invoice", "high_stakes": True})
+if not result.allowed:
+    ...
+```
+
+- `text` or `claims`: free text (each checkable sentence becomes a claim) or a list of claims.
+- `sources`: dicts or `VerifySource` objects with `id` and one of `content`, `records` or `content_base64`. Used for this request only; not stored.
+- `context`: `action`, `high_stakes`, `timezone` (IANA name, for dates) and `currency`.
+- `policy`: when to block or correct. `web=True` also checks the public web.
+- `result.audit`: hashes, verdicts and timing for the call. `result.disclaimer`: read it.
+
+`unverifiable` means the sources do not settle the claim. Do not treat it as true. Verdicts are automated and can be wrong; keep a person in the loop for payments, filings and clinical decisions.
+
+`AsyncLastSearch.verify` takes the same arguments. Six worked examples: [examples/verify-before-act](https://github.com/lastsearch-hq/lastsearch/tree/main/examples/verify-before-act).
+
 ## Async
 
 ```python

@@ -123,6 +123,7 @@ Clients send `Authorization: Bearer <LASTSEARCH_HTTP_TOKEN>` with every request.
 
 | Tool | Description |
 |------|-------------|
+| `verify` | Verify before you act: check text or claims against the user's own documents and records (and the web when asked). Returns verified, contradicted, partial or unverifiable per claim, with the quote it rests on, and an overall allow, correct or block |
 | `search` | Search the web via multi-provider search |
 | `open` | Fetch and parse a page into clean text |
 | `extract` | Extract structured knowledge from a page |
@@ -138,6 +139,18 @@ Clients send `Authorization: Bearer <LASTSEARCH_HTTP_TOKEN>` with every request.
 | `feedback` | Submit accuracy feedback on a result |
 
 > **Note:** All tools require a LastSearch API key (`ls_xxx`). Get a free one at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
+
+## Verify before act
+
+The `verify` tool lets an agent check what it is about to do against sources you give it:
+
+> *"Before you pay this invoice, use verify with the vendor file and the purchase order as sources, and mark it high stakes."*
+
+It takes `text` or `claims`, plus `sources` (text, markdown, CSV, a text PDF as base64, or JSON `records`), an optional `context` (`action`, `high_stakes`, `timezone`, `currency`) and an optional `policy`. Amounts, dates, bank accounts, sender domains, identifiers and citations are compared exactly by rules. Sources are used for that request and are not stored.
+
+An `unverifiable` verdict means the sources do not settle the claim. An agent should not treat it as true. The result is automated and can be wrong: keep a person in the loop for payments, filings and clinical decisions.
+
+Six worked examples: [examples/verify-before-act](https://github.com/lastsearch-hq/lastsearch/tree/main/examples/verify-before-act).
 
 ## Examples
 

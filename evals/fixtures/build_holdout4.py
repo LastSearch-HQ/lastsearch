@@ -1,7 +1,7 @@
 """Builds holdout4.json: the last set written in this round, on new documents, labelled by ground truth.
 
 Run:  python evals/fixtures/build_holdout4.py
-The engine was frozen before these cases were written and was not changed after they were first run.
+The engine was frozen before these cases were written. One safety rule was added after their first run; see the eval report.
 """
 import json, os
 

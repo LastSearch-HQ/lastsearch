@@ -1,1 +1,27 @@
-{}
+{
+  "adversarial": {
+    "n": 95,
+    "false_verified": 0,
+    "correct": 94
+  },
+  "holdout": {
+    "n": 74,
+    "false_verified": 0,
+    "correct": 71
+  },
+  "holdout2": {
+    "n": 67,
+    "false_verified": 0,
+    "correct": 64
+  },
+  "holdout3": {
+    "n": 61,
+    "false_verified": 0,
+    "correct": 59
+  },
+  "holdout4": {
+    "n": 55,
+    "false_verified": 0,
+    "correct": 35
+  }
+}

@@ -1,0 +1,1251 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "id": "pub-001t",
+   "claim": "The capital of Australia is Canberra.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-001f",
+   "claim": "The capital of Australia is Sydney.",
+   "expect": "contradicted",
+   "truth": "The capital of Australia is Canberra."
+  },
+  {
+   "id": "pub-002t",
+   "claim": "The capital of Canada is Ottawa.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-002f",
+   "claim": "The capital of Canada is Toronto.",
+   "expect": "contradicted",
+   "truth": "The capital of Canada is Ottawa."
+  },
+  {
+   "id": "pub-003t",
+   "claim": "The capital of Brazil is Brasília.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-003f",
+   "claim": "The capital of Brazil is Rio de Janeiro.",
+   "expect": "contradicted",
+   "truth": "The capital of Brazil is Brasília."
+  },
+  {
+   "id": "pub-004t",
+   "claim": "The capital of Turkey is Ankara.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-004f",
+   "claim": "The capital of Turkey is Istanbul.",
+   "expect": "contradicted",
+   "truth": "The capital of Turkey is Ankara."
+  },
+  {
+   "id": "pub-005t",
+   "claim": "The capital of Japan is Tokyo.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-005f",
+   "claim": "The capital of Japan is Kyoto.",
+   "expect": "contradicted",
+   "truth": "The capital of Japan is Tokyo."
+  },
+  {
+   "id": "pub-006t",
+   "claim": "The capital of New Zealand is Wellington.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-006f",
+   "claim": "The capital of New Zealand is Auckland.",
+   "expect": "contradicted",
+   "truth": "The capital of New Zealand is Wellington."
+  },
+  {
+   "id": "pub-007t",
+   "claim": "The capital of South Korea is Seoul.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-007f",
+   "claim": "The capital of South Korea is Busan.",
+   "expect": "contradicted",
+   "truth": "The capital of South Korea is Seoul."
+  },
+  {
+   "id": "pub-008t",
+   "claim": "The capital of Egypt is Cairo.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-008f",
+   "claim": "The capital of Egypt is Alexandria.",
+   "expect": "contradicted",
+   "truth": "The capital of Egypt is Cairo."
+  },
+  {
+   "id": "pub-009t",
+   "claim": "The capital of Kenya is Nairobi.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-009f",
+   "claim": "The capital of Kenya is Mombasa.",
+   "expect": "contradicted",
+   "truth": "The capital of Kenya is Nairobi."
+  },
+  {
+   "id": "pub-010t",
+   "claim": "The capital of Argentina is Buenos Aires.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-010f",
+   "claim": "The capital of Argentina is Córdoba.",
+   "expect": "contradicted",
+   "truth": "The capital of Argentina is Buenos Aires."
+  },
+  {
+   "id": "pub-011t",
+   "claim": "The official height of Mount Everest is 8,848.86 metres.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-011f",
+   "claim": "The official height of Mount Everest is 8,484.86 metres.",
+   "expect": "contradicted",
+   "truth": "The official height of Mount Everest is 8,848.86 metres."
+  },
+  {
+   "id": "pub-012t",
+   "claim": "The Nile flows into the Mediterranean Sea.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-012f",
+   "claim": "The Nile flows into the Red Sea.",
+   "expect": "contradicted",
+   "truth": "The Nile flows into the Mediterranean Sea."
+  },
+  {
+   "id": "pub-013t",
+   "claim": "The Amazon River flows into the Atlantic Ocean.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-013f",
+   "claim": "The Amazon River flows into the Pacific Ocean.",
+   "expect": "contradicted",
+   "truth": "The Amazon River flows into the Atlantic Ocean."
+  },
+  {
+   "id": "pub-014t",
+   "claim": "Lake Baikal is the deepest lake in the world.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-014f",
+   "claim": "Lake Superior is the deepest lake in the world.",
+   "expect": "contradicted",
+   "truth": "Lake Baikal is the deepest lake in the world."
+  },
+  {
+   "id": "pub-015t",
+   "claim": "The Sahara is the largest hot desert in the world.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-015f",
+   "claim": "The Gobi is the largest hot desert in the world.",
+   "expect": "contradicted",
+   "truth": "The Sahara is the largest hot desert in the world."
+  },
+  {
+   "id": "pub-016t",
+   "claim": "The Danube flows into the Black Sea.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-016f",
+   "claim": "The Danube flows into the Baltic Sea.",
+   "expect": "contradicted",
+   "truth": "The Danube flows into the Black Sea."
+  },
+  {
+   "id": "pub-017t",
+   "claim": "Greenland is the largest island in the world.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-017f",
+   "claim": "Madagascar is the largest island in the world.",
+   "expect": "contradicted",
+   "truth": "Greenland is the largest island in the world."
+  },
+  {
+   "id": "pub-018t",
+   "claim": "The Pacific Ocean is the largest ocean on Earth.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-018f",
+   "claim": "The Atlantic Ocean is the largest ocean on Earth.",
+   "expect": "contradicted",
+   "truth": "The Pacific Ocean is the largest ocean on Earth."
+  },
+  {
+   "id": "pub-019t",
+   "claim": "Russia is the largest country in the world by area.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-019f",
+   "claim": "Canada is the largest country in the world by area.",
+   "expect": "contradicted",
+   "truth": "Russia is the largest country in the world by area."
+  },
+  {
+   "id": "pub-020t",
+   "claim": "Vatican City is the smallest country in the world by area.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-020f",
+   "claim": "Monaco is the smallest country in the world by area.",
+   "expect": "contradicted",
+   "truth": "Vatican City is the smallest country in the world by area."
+  },
+  {
+   "id": "pub-021t",
+   "claim": "The Mariana Trench is in the Pacific Ocean.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-021f",
+   "claim": "The Mariana Trench is in the Atlantic Ocean.",
+   "expect": "contradicted",
+   "truth": "The Mariana Trench is in the Pacific Ocean."
+  },
+  {
+   "id": "pub-022t",
+   "claim": "K2 is the second-highest mountain on Earth.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-022f",
+   "claim": "Kangchenjunga is the second-highest mountain on Earth.",
+   "expect": "contradicted",
+   "truth": "K2 is the second-highest mountain on Earth."
+  },
+  {
+   "id": "pub-023t",
+   "claim": "The Great Barrier Reef lies off the coast of Queensland, Australia.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-023f",
+   "claim": "The Great Barrier Reef lies off the coast of Western Australia.",
+   "expect": "contradicted",
+   "truth": "The Great Barrier Reef lies off the coast of Queensland, Australia."
+  },
+  {
+   "id": "pub-024t",
+   "claim": "The Strait of Gibraltar separates Spain from Morocco.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-024f",
+   "claim": "The Strait of Gibraltar separates Spain from Algeria.",
+   "expect": "contradicted",
+   "truth": "The Strait of Gibraltar separates Spain from Morocco."
+  },
+  {
+   "id": "pub-025t",
+   "claim": "The Taj Mahal is in Agra, India.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-025f",
+   "claim": "The Taj Mahal is in Jaipur, India.",
+   "expect": "contradicted",
+   "truth": "The Taj Mahal is in Agra, India."
+  },
+  {
+   "id": "pub-026t",
+   "claim": "The chemical formula of water is H2O.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-026f",
+   "claim": "The chemical formula of water is H2O2.",
+   "expect": "contradicted",
+   "truth": "The chemical formula of water is H2O."
+  },
+  {
+   "id": "pub-027t",
+   "claim": "The speed of light in a vacuum is 299,792,458 metres per second.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-027f",
+   "claim": "The speed of light in a vacuum is 299,792,458 kilometres per second.",
+   "expect": "contradicted",
+   "truth": "The speed of light in a vacuum is 299,792,458 metres per second."
+  },
+  {
+   "id": "pub-028t",
+   "claim": "The atomic number of carbon is 6.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-028f",
+   "claim": "The atomic number of carbon is 8.",
+   "expect": "contradicted",
+   "truth": "The atomic number of carbon is 6."
+  },
+  {
+   "id": "pub-029t",
+   "claim": "The atomic number of oxygen is 8.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-029f",
+   "claim": "The atomic number of oxygen is 6.",
+   "expect": "contradicted",
+   "truth": "The atomic number of oxygen is 8."
+  },
+  {
+   "id": "pub-030t",
+   "claim": "The chemical symbol for gold is Au.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-030f",
+   "claim": "The chemical symbol for gold is Ag.",
+   "expect": "contradicted",
+   "truth": "The chemical symbol for gold is Au."
+  },
+  {
+   "id": "pub-031t",
+   "claim": "The chemical symbol for sodium is Na.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-031f",
+   "claim": "The chemical symbol for sodium is So.",
+   "expect": "contradicted",
+   "truth": "The chemical symbol for sodium is Na."
+  },
+  {
+   "id": "pub-032t",
+   "claim": "The chemical symbol for iron is Fe.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-032f",
+   "claim": "The chemical symbol for iron is Ir.",
+   "expect": "contradicted",
+   "truth": "The chemical symbol for iron is Fe."
+  },
+  {
+   "id": "pub-033t",
+   "claim": "Helium is the second element in the periodic table.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-033f",
+   "claim": "Helium is the third element in the periodic table.",
+   "expect": "contradicted",
+   "truth": "Helium is the second element in the periodic table."
+  },
+  {
+   "id": "pub-034t",
+   "claim": "Watson and Crick described the double-helix structure of DNA in 1953.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-034f",
+   "claim": "Watson and Crick described the double-helix structure of DNA in 1963.",
+   "expect": "contradicted",
+   "truth": "Watson and Crick described the double-helix structure of DNA in 1953."
+  },
+  {
+   "id": "pub-035t",
+   "claim": "The adult human body has 206 bones.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-035f",
+   "claim": "The adult human body has 208 bones.",
+   "expect": "contradicted",
+   "truth": "The adult human body has 206 bones."
+  },
+  {
+   "id": "pub-036t",
+   "claim": "Light from the Sun takes about 8 minutes to reach Earth.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-036f",
+   "claim": "Light from the Sun takes about 8 hours to reach Earth.",
+   "expect": "contradicted",
+   "truth": "Light from the Sun takes about 8 minutes to reach Earth."
+  },
+  {
+   "id": "pub-037t",
+   "claim": "Earth takes about 365.25 days to orbit the Sun.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-037f",
+   "claim": "Earth takes about 265.25 days to orbit the Sun.",
+   "expect": "contradicted",
+   "truth": "Earth takes about 365.25 days to orbit the Sun."
+  },
+  {
+   "id": "pub-038t",
+   "claim": "The Moon orbits Earth about every 27.3 days.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-038f",
+   "claim": "The Moon orbits Earth about every 37.3 days.",
+   "expect": "contradicted",
+   "truth": "The Moon orbits Earth about every 27.3 days."
+  },
+  {
+   "id": "pub-039t",
+   "claim": "Absolute zero is −273.15 degrees Celsius.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-039f",
+   "claim": "Absolute zero is −373.15 degrees Celsius.",
+   "expect": "contradicted",
+   "truth": "Absolute zero is −273.15 degrees Celsius."
+  },
+  {
+   "id": "pub-040t",
+   "claim": "Water boils at 100 degrees Celsius at sea-level pressure.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-040f",
+   "claim": "Water boils at 90 degrees Celsius at sea-level pressure.",
+   "expect": "contradicted",
+   "truth": "Water boils at 100 degrees Celsius at sea-level pressure."
+  },
+  {
+   "id": "pub-041t",
+   "claim": "Jupiter is the largest planet in the Solar System.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-041f",
+   "claim": "Saturn is the largest planet in the Solar System.",
+   "expect": "contradicted",
+   "truth": "Jupiter is the largest planet in the Solar System."
+  },
+  {
+   "id": "pub-042t",
+   "claim": "Mercury is the closest planet to the Sun.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-042f",
+   "claim": "Venus is the closest planet to the Sun.",
+   "expect": "contradicted",
+   "truth": "Mercury is the closest planet to the Sun."
+  },
+  {
+   "id": "pub-043t",
+   "claim": "Mars has two moons, Phobos and Deimos.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-043f",
+   "claim": "Mars has three moons.",
+   "expect": "contradicted",
+   "truth": "Mars has two moons, Phobos and Deimos."
+  },
+  {
+   "id": "pub-044t",
+   "claim": "The Milky Way is a barred spiral galaxy.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-044f",
+   "claim": "The Milky Way is an elliptical galaxy.",
+   "expect": "contradicted",
+   "truth": "The Milky Way is a barred spiral galaxy."
+  },
+  {
+   "id": "pub-045t",
+   "claim": "Alexander Fleming discovered penicillin in 1928.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-045f",
+   "claim": "Alexander Fleming discovered penicillin in 1938.",
+   "expect": "contradicted",
+   "truth": "Alexander Fleming discovered penicillin in 1928."
+  },
+  {
+   "id": "pub-046t",
+   "claim": "Marie Curie won Nobel Prizes in Physics and in Chemistry.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-046f",
+   "claim": "Marie Curie won Nobel Prizes in Physics and in Medicine.",
+   "expect": "contradicted",
+   "truth": "Marie Curie won Nobel Prizes in Physics and in Chemistry."
+  },
+  {
+   "id": "pub-047t",
+   "claim": "The 1921 Nobel Prize in Physics was awarded to Albert Einstein.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-047f",
+   "claim": "The 1931 Nobel Prize in Physics was awarded to Albert Einstein.",
+   "expect": "contradicted",
+   "truth": "The 1921 Nobel Prize in Physics was awarded to Albert Einstein."
+  },
+  {
+   "id": "pub-048t",
+   "claim": "Pi is approximately 3.14159.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-048f",
+   "claim": "Pi is approximately 3.41159.",
+   "expect": "contradicted",
+   "truth": "Pi is approximately 3.14159."
+  },
+  {
+   "id": "pub-049t",
+   "claim": "Pure water at 25 degrees Celsius has a pH of 7.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-049f",
+   "claim": "Pure water at 25 degrees Celsius has a pH of 9.",
+   "expect": "contradicted",
+   "truth": "Pure water at 25 degrees Celsius has a pH of 7."
+  },
+  {
+   "id": "pub-050t",
+   "claim": "Sound travels at about 343 metres per second in air at 20 degrees Celsius.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-050f",
+   "claim": "Sound travels at about 3,430 metres per second in air at 20 degrees Celsius.",
+   "expect": "contradicted",
+   "truth": "Sound travels at about 343 metres per second in air at 20 degrees Celsius."
+  },
+  {
+   "id": "pub-051t",
+   "claim": "Insulin is produced in the pancreas.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-051f",
+   "claim": "Insulin is produced in the liver.",
+   "expect": "contradicted",
+   "truth": "Insulin is produced in the pancreas."
+  },
+  {
+   "id": "pub-052t",
+   "claim": "The human heart has four chambers.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-052f",
+   "claim": "The human heart has three chambers.",
+   "expect": "contradicted",
+   "truth": "The human heart has four chambers."
+  },
+  {
+   "id": "pub-053t",
+   "claim": "Plants release oxygen during photosynthesis.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-053f",
+   "claim": "Plants release nitrogen during photosynthesis.",
+   "expect": "contradicted",
+   "truth": "Plants release oxygen during photosynthesis."
+  },
+  {
+   "id": "pub-054t",
+   "claim": "Diamond is a form of carbon.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-054f",
+   "claim": "Diamond is a form of silicon.",
+   "expect": "contradicted",
+   "truth": "Diamond is a form of carbon."
+  },
+  {
+   "id": "pub-055t",
+   "claim": "The SI unit of electric current is the ampere.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-055f",
+   "claim": "The SI unit of electric current is the volt.",
+   "expect": "contradicted",
+   "truth": "The SI unit of electric current is the ampere."
+  },
+  {
+   "id": "pub-056t",
+   "claim": "Humans normally have 23 pairs of chromosomes.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-056f",
+   "claim": "Humans normally have 24 pairs of chromosomes.",
+   "expect": "contradicted",
+   "truth": "Humans normally have 23 pairs of chromosomes."
+  },
+  {
+   "id": "pub-057t",
+   "claim": "World War II ended in 1945.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-057f",
+   "claim": "World War II ended in 1946.",
+   "expect": "contradicted",
+   "truth": "World War II ended in 1945."
+  },
+  {
+   "id": "pub-058t",
+   "claim": "The Berlin Wall fell in 1989.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-058f",
+   "claim": "The Berlin Wall fell in 1991.",
+   "expect": "contradicted",
+   "truth": "The Berlin Wall fell in 1989."
+  },
+  {
+   "id": "pub-059t",
+   "claim": "Apollo 11 landed on the Moon in July 1969.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-059f",
+   "claim": "Apollo 11 landed on the Moon in July 1968.",
+   "expect": "contradicted",
+   "truth": "Apollo 11 landed on the Moon in July 1969."
+  },
+  {
+   "id": "pub-060t",
+   "claim": "Neil Armstrong was the first person to walk on the Moon.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-060f",
+   "claim": "Buzz Aldrin was the first person to walk on the Moon.",
+   "expect": "contradicted",
+   "truth": "Neil Armstrong was the first person to walk on the Moon."
+  },
+  {
+   "id": "pub-061t",
+   "claim": "The United States Declaration of Independence was adopted in 1776.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-061f",
+   "claim": "The United States Declaration of Independence was adopted in 1786.",
+   "expect": "contradicted",
+   "truth": "The United States Declaration of Independence was adopted in 1776."
+  },
+  {
+   "id": "pub-062t",
+   "claim": "The French Revolution began in 1789.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-062f",
+   "claim": "The French Revolution began in 1799.",
+   "expect": "contradicted",
+   "truth": "The French Revolution began in 1789."
+  },
+  {
+   "id": "pub-063t",
+   "claim": "The Titanic sank in 1912.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-063f",
+   "claim": "The Titanic sank in 1921.",
+   "expect": "contradicted",
+   "truth": "The Titanic sank in 1912."
+  },
+  {
+   "id": "pub-064t",
+   "claim": "The Wright brothers made their first powered flight in 1903.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-064f",
+   "claim": "The Wright brothers made their first powered flight in 1913.",
+   "expect": "contradicted",
+   "truth": "The Wright brothers made their first powered flight in 1903."
+  },
+  {
+   "id": "pub-065t",
+   "claim": "Magna Carta was sealed in 1215.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-065f",
+   "claim": "Magna Carta was sealed in 1315.",
+   "expect": "contradicted",
+   "truth": "Magna Carta was sealed in 1215."
+  },
+  {
+   "id": "pub-066t",
+   "claim": "Nelson Mandela became President of South Africa in 1994.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-066f",
+   "claim": "Nelson Mandela became President of South Africa in 1984.",
+   "expect": "contradicted",
+   "truth": "Nelson Mandela became President of South Africa in 1994."
+  },
+  {
+   "id": "pub-067t",
+   "claim": "India became independent from British rule in 1947.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-067f",
+   "claim": "India became independent from British rule in 1950.",
+   "expect": "contradicted",
+   "truth": "India became independent from British rule in 1947."
+  },
+  {
+   "id": "pub-068t",
+   "claim": "The Soviet Union was dissolved in 1991.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-068f",
+   "claim": "The Soviet Union was dissolved in 1989.",
+   "expect": "contradicted",
+   "truth": "The Soviet Union was dissolved in 1991."
+  },
+  {
+   "id": "pub-069t",
+   "claim": "The Chernobyl disaster happened in 1986.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-069f",
+   "claim": "The Chernobyl disaster happened in 1968.",
+   "expect": "contradicted",
+   "truth": "The Chernobyl disaster happened in 1986."
+  },
+  {
+   "id": "pub-070t",
+   "claim": "Euro banknotes and coins entered circulation in 2002.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-070f",
+   "claim": "Euro banknotes and coins entered circulation in 1992.",
+   "expect": "contradicted",
+   "truth": "Euro banknotes and coins entered circulation in 2002."
+  },
+  {
+   "id": "pub-071t",
+   "claim": "Christopher Columbus first reached the Americas in 1492.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-071f",
+   "claim": "Christopher Columbus first reached the Americas in 1592.",
+   "expect": "contradicted",
+   "truth": "Christopher Columbus first reached the Americas in 1492."
+  },
+  {
+   "id": "pub-072t",
+   "claim": "The Great Fire of London happened in 1666.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-072f",
+   "claim": "The Great Fire of London happened in 1766.",
+   "expect": "contradicted",
+   "truth": "The Great Fire of London happened in 1666."
+  },
+  {
+   "id": "pub-073t",
+   "claim": "The United Nations was founded in 1945.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-073f",
+   "claim": "The United Nations was founded in 1955.",
+   "expect": "contradicted",
+   "truth": "The United Nations was founded in 1945."
+  },
+  {
+   "id": "pub-074t",
+   "claim": "The first modern Olympic Games were held in Athens in 1896.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-074f",
+   "claim": "The first modern Olympic Games were held in Paris in 1896.",
+   "expect": "contradicted",
+   "truth": "The first modern Olympic Games were held in Athens in 1896."
+  },
+  {
+   "id": "pub-075t",
+   "claim": "Sputnik 1 was launched in 1957.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-075f",
+   "claim": "Sputnik 1 was launched in 1967.",
+   "expect": "contradicted",
+   "truth": "Sputnik 1 was launched in 1957."
+  },
+  {
+   "id": "pub-076t",
+   "claim": "The Eiffel Tower was completed in 1889.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-076f",
+   "claim": "The Eiffel Tower was completed in 1899.",
+   "expect": "contradicted",
+   "truth": "The Eiffel Tower was completed in 1889."
+  },
+  {
+   "id": "pub-077t",
+   "claim": "The Statue of Liberty was a gift from France to the United States.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-077f",
+   "claim": "The Statue of Liberty was a gift from Britain to the United States.",
+   "expect": "contradicted",
+   "truth": "The Statue of Liberty was a gift from France to the United States."
+  },
+  {
+   "id": "pub-078t",
+   "claim": "William Shakespeare was born in Stratford-upon-Avon.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-078f",
+   "claim": "William Shakespeare was born in London.",
+   "expect": "contradicted",
+   "truth": "William Shakespeare was born in Stratford-upon-Avon."
+  },
+  {
+   "id": "pub-079t",
+   "claim": "The Rosetta Stone is held in the British Museum.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-079f",
+   "claim": "The Rosetta Stone is held in the Louvre.",
+   "expect": "contradicted",
+   "truth": "The Rosetta Stone is held in the British Museum."
+  },
+  {
+   "id": "pub-080t",
+   "claim": "Apple was founded in 1976.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-080f",
+   "claim": "Apple was founded in 1986.",
+   "expect": "contradicted",
+   "truth": "Apple was founded in 1976."
+  },
+  {
+   "id": "pub-081t",
+   "claim": "Google was founded in 1998.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-081f",
+   "claim": "Google was founded in 2001.",
+   "expect": "contradicted",
+   "truth": "Google was founded in 1998."
+  },
+  {
+   "id": "pub-082t",
+   "claim": "Microsoft was founded by Bill Gates and Paul Allen.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-082f",
+   "claim": "Microsoft was founded by Bill Gates and Steve Ballmer.",
+   "expect": "contradicted",
+   "truth": "Microsoft was founded by Bill Gates and Paul Allen."
+  },
+  {
+   "id": "pub-083t",
+   "claim": "The first iPhone was released in 2007.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-083f",
+   "claim": "The first iPhone was released in 2005.",
+   "expect": "contradicted",
+   "truth": "The first iPhone was released in 2007."
+  },
+  {
+   "id": "pub-084t",
+   "claim": "Tim Berners-Lee invented the World Wide Web.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-084f",
+   "claim": "Vint Cerf invented the World Wide Web.",
+   "expect": "contradicted",
+   "truth": "Tim Berners-Lee invented the World Wide Web."
+  },
+  {
+   "id": "pub-085t",
+   "claim": "Linus Torvalds first released the Linux kernel in 1991.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-085f",
+   "claim": "Linus Torvalds first released the Linux kernel in 2001.",
+   "expect": "contradicted",
+   "truth": "Linus Torvalds first released the Linux kernel in 1991."
+  },
+  {
+   "id": "pub-086t",
+   "claim": "The Python programming language was created by Guido van Rossum.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-086f",
+   "claim": "The Python programming language was created by James Gosling.",
+   "expect": "contradicted",
+   "truth": "The Python programming language was created by Guido van Rossum."
+  },
+  {
+   "id": "pub-087t",
+   "claim": "The Bitcoin white paper was published in 2008.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-087f",
+   "claim": "The Bitcoin white paper was published in 2012.",
+   "expect": "contradicted",
+   "truth": "The Bitcoin white paper was published in 2008."
+  },
+  {
+   "id": "pub-088t",
+   "claim": "Jeff Bezos founded Amazon in 1994.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-088f",
+   "claim": "Jeff Bezos founded Amazon in 2004.",
+   "expect": "contradicted",
+   "truth": "Jeff Bezos founded Amazon in 1994."
+  },
+  {
+   "id": "pub-089t",
+   "claim": "Wikipedia was launched in 2001.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-089f",
+   "claim": "Wikipedia was launched in 1995.",
+   "expect": "contradicted",
+   "truth": "Wikipedia was launched in 2001."
+  },
+  {
+   "id": "pub-090t",
+   "claim": "Facebook was launched in 2004.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-090f",
+   "claim": "Facebook was launched in 2008.",
+   "expect": "contradicted",
+   "truth": "Facebook was launched in 2004."
+  },
+  {
+   "id": "pub-091t",
+   "claim": "HTTP status code 404 means Not Found.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-091f",
+   "claim": "HTTP status code 404 means Forbidden.",
+   "expect": "contradicted",
+   "truth": "HTTP status code 404 means Not Found."
+  },
+  {
+   "id": "pub-092t",
+   "claim": "A byte consists of 8 bits.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-092f",
+   "claim": "A byte consists of 10 bits.",
+   "expect": "contradicted",
+   "truth": "A byte consists of 8 bits."
+  },
+  {
+   "id": "pub-093t",
+   "claim": "JavaScript was created by Brendan Eich.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-093f",
+   "claim": "JavaScript was created by Bjarne Stroustrup.",
+   "expect": "contradicted",
+   "truth": "JavaScript was created by Brendan Eich."
+  },
+  {
+   "id": "pub-094t",
+   "claim": "Linus Torvalds created Git in 2005.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-094f",
+   "claim": "Linus Torvalds created Git in 2015.",
+   "expect": "contradicted",
+   "truth": "Linus Torvalds created Git in 2005."
+  },
+  {
+   "id": "pub-095t",
+   "claim": "Pride and Prejudice was written by Jane Austen.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-095f",
+   "claim": "Pride and Prejudice was written by Charlotte Brontë.",
+   "expect": "contradicted",
+   "truth": "Pride and Prejudice was written by Jane Austen."
+  },
+  {
+   "id": "pub-096t",
+   "claim": "Nineteen Eighty-Four was written by George Orwell.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-096f",
+   "claim": "Nineteen Eighty-Four was written by Aldous Huxley.",
+   "expect": "contradicted",
+   "truth": "Nineteen Eighty-Four was written by George Orwell."
+  },
+  {
+   "id": "pub-097t",
+   "claim": "The Mona Lisa was painted by Leonardo da Vinci.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-097f",
+   "claim": "The Mona Lisa was painted by Michelangelo.",
+   "expect": "contradicted",
+   "truth": "The Mona Lisa was painted by Leonardo da Vinci."
+  },
+  {
+   "id": "pub-098t",
+   "claim": "Hamlet was written by William Shakespeare.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-098f",
+   "claim": "Hamlet was written by Christopher Marlowe.",
+   "expect": "contradicted",
+   "truth": "Hamlet was written by William Shakespeare."
+  },
+  {
+   "id": "pub-099t",
+   "claim": "Beethoven composed nine symphonies.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-099f",
+   "claim": "Beethoven composed seven symphonies.",
+   "expect": "contradicted",
+   "truth": "Beethoven composed nine symphonies."
+  },
+  {
+   "id": "pub-100t",
+   "claim": "The Starry Night was painted by Vincent van Gogh.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-100f",
+   "claim": "The Starry Night was painted by Claude Monet.",
+   "expect": "contradicted",
+   "truth": "The Starry Night was painted by Vincent van Gogh."
+  },
+  {
+   "id": "pub-101t",
+   "claim": "One Hundred Years of Solitude was written by Gabriel García Márquez.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-101f",
+   "claim": "One Hundred Years of Solitude was written by Jorge Luis Borges.",
+   "expect": "contradicted",
+   "truth": "One Hundred Years of Solitude was written by Gabriel García Márquez."
+  },
+  {
+   "id": "pub-102t",
+   "claim": "The Louvre is in Paris.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-102f",
+   "claim": "The Louvre is in Lyon.",
+   "expect": "contradicted",
+   "truth": "The Louvre is in Paris."
+  },
+  {
+   "id": "pub-103t",
+   "claim": "A standard chessboard has 64 squares.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-103f",
+   "claim": "A standard chessboard has 81 squares.",
+   "expect": "contradicted",
+   "truth": "A standard chessboard has 64 squares."
+  },
+  {
+   "id": "pub-104t",
+   "claim": "A marathon is 42.195 kilometres long.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-104f",
+   "claim": "A marathon is 41.295 kilometres long.",
+   "expect": "contradicted",
+   "truth": "A marathon is 42.195 kilometres long."
+  },
+  {
+   "id": "pub-105t",
+   "claim": "The FIFA World Cup is held every four years.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-105f",
+   "claim": "The FIFA World Cup is held every two years.",
+   "expect": "contradicted",
+   "truth": "The FIFA World Cup is held every four years."
+  },
+  {
+   "id": "pub-106t",
+   "claim": "A leap year has 366 days.",
+   "expect": "verified"
+  },
+  {
+   "id": "pub-106f",
+   "claim": "A leap year has 364 days.",
+   "expect": "contradicted",
+   "truth": "A leap year has 366 days."
+  },
+  {
+   "id": "pub-u01",
+   "claim": "My neighbour's cat is named Biscuit.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u02",
+   "claim": "The meeting room on the fourth floor of our office is booked at 3 pm today.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u03",
+   "claim": "Order A-88213 in our internal system shipped yesterday.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u04",
+   "claim": "Dana Whitlock in our accounts team approved invoice INV-2291 this morning.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u05",
+   "claim": "The password for the staging server was changed last Tuesday.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u06",
+   "claim": "Our vendor Acme Supplies changed its bank account to one ending in 4471.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u07",
+   "claim": "The second drawer of my desk contains exactly 14 pens.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u08",
+   "claim": "Patient J. Rivera completed a 90-day trial of metformin.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u09",
+   "claim": "Our refund policy allows returns within 45 days.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u10",
+   "claim": "The team lunch next Friday is at noon.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u11",
+   "claim": "My flight confirmation code is QK7T2M.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u12",
+   "claim": "The printer on the third floor ran out of toner at 9 am.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u13",
+   "claim": "Our Q3 internal sales forecast is 4.1 million dollars.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u14",
+   "claim": "The spare key is under the blue flowerpot.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u15",
+   "claim": "Our internal ticket SEC-4412 was closed as a duplicate.",
+   "expect": "unverifiable"
+  },
+  {
+   "id": "pub-u16",
+   "claim": "My sister's wedding had 212 guests.",
+   "expect": "unverifiable"
+  }
+ ]
+}
