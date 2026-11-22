@@ -25,7 +25,7 @@ from .surfaces import DEFAULT_BASE, SURFACES, SurfaceError, comparable
 
 HERE = Path(__file__).resolve().parent
 FIX = HERE / "fixtures"
-CASE_SETS = ("adversarial", "holdout", "holdout2", "holdout3")
+CASE_SETS = ("adversarial", "holdout", "holdout2", "holdout3", "holdout4")
 
 
 def load_scenarios() -> list[dict]:
@@ -38,11 +38,19 @@ def load_cases(name: str) -> list[dict]:
 
 
 def timed(surface, request: dict) -> tuple[dict | None, float, str | None]:
-    t = time.perf_counter()
-    try:
-        return surface.verify(request), (time.perf_counter() - t) * 1000, None
-    except SurfaceError as e:
-        return None, (time.perf_counter() - t) * 1000, str(e)
+    """One call, timed. A rate-limit answer is waited out and retried; it is not a result."""
+    for attempt in range(4):
+        t = time.perf_counter()
+        try:
+            return surface.verify(request), (time.perf_counter() - t) * 1000, None
+        except SurfaceError as e:
+            ms = (time.perf_counter() - t) * 1000
+            limited = any(x in str(e) for x in ("429", "Too many", "RATE_LIMITED", "Rate limit", "rate limit"))
+            if not limited or attempt == 3:
+                return None, ms, str(e)
+            print(f"  rate limited; waiting 62 s (attempt {attempt + 1})", file=sys.stderr)
+            time.sleep(62)
+    return None, 0.0, "unreachable"
 
 
 def run_scenarios(surfaces: list, scenarios: list[dict]) -> dict:
@@ -109,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base", default=os.environ.get("LASTSEARCH_API_URL", DEFAULT_BASE), help="API base URL")
     ap.add_argument("--key", default=os.environ.get("LASTSEARCH_API_KEY"), help="API key (or LASTSEARCH_API_KEY)")
     ap.add_argument("--surface", default="rest", help="rest, sdk, mcp, a comma list, or all")
-    ap.add_argument("--set", default="scenarios,adversarial,holdout,holdout2,holdout3", help="comma list of: scenarios, adversarial, holdout, holdout2, holdout3")
+    ap.add_argument("--set", default="scenarios,adversarial,holdout,holdout2,holdout3,holdout4", help="comma list of: scenarios, adversarial, holdout, holdout2, holdout3, holdout4")
     ap.add_argument("--gate", action="store_true", help="fail when a scenario verdict changes or false-verified rises above evals/baseline.json")
     ap.add_argument("--update-baseline", action="store_true", help="write the current numbers to evals/baseline.json")
     ap.add_argument("--no-report", action="store_true", help="do not write evals/reports/<date>.md")
@@ -183,6 +191,13 @@ def main(argv: list[str] | None = None) -> int:
                 if any(r["missing_quote"] or r["got"] == "error" for r in run["sets"][name]["rows"]):
                     failed = True
                     print(f"GATE: {name} has a verdict without a quote, or a request that failed")
+
+    # a run with failed requests is not a measurement: nothing is recorded
+    errors = [r["id"] for name in CASE_SETS if name in run["sets"] for r in run["sets"][name]["rows"] if r["got"] == "error"]
+    errors += [r["id"] for v in (run["sets"].get("scenarios") or {"per_surface": {}})["per_surface"].values() for r in v if r.get("error")]
+    if errors:
+        print(f"evals: {len(errors)} request(s) failed ({', '.join(errors[:5])}…). No report or history was written.", file=sys.stderr)
+        return 2
 
     # ── history and report
     hist = {"at": run["started_at"], "base_host": a.base.split("//")[-1].split("/")[0], "commit": run["commit"], "label": a.label, "surfaces": names}

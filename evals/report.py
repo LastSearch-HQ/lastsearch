@@ -84,7 +84,7 @@ def render(run: dict, here: Path) -> str:
             L.append(f"| Six scenarios, {name.upper()} | {sum(r['ok'] for r in rows)} of {len(rows)} return the expected verdicts and decision |")
         if sc["identical"] is not None:
             L.append(f"| Same result on {', '.join(n.upper() for n in run['surfaces'])} | {'Yes: decision, verdicts, corrections, confidence and quotes are identical' if sc['identical'] else 'No: ' + ', '.join(sc['mismatches'])} |")
-    for name, label in (("adversarial", "Adversarial set (development)"), ("holdout", "Holdout set 1"), ("holdout2", "Holdout set 2")):
+    for name, label in (("adversarial", "Adversarial set (development)"), ("holdout", "Holdout set 1"), ("holdout2", "Holdout set 2"), ("holdout3", "Holdout set 3"), ("holdout4", "Holdout set 4")):
         s = run["sets"].get(name)
         if s:
             m = s["metrics"]
@@ -127,8 +127,20 @@ def render(run: dict, here: Path) -> str:
     if "holdout2" in run["sets"]:
         L += case_section(
             "Holdout set 2",
-            "A second set, written after those fixes, on new documents again. Read the run history for its first-run score: that is the fairest single estimate of how the current rules do on documents they have not seen.",
+            "A second set, written after those fixes, on new documents again. Its first run led to a further round of fixes, so this table is no longer held out either; its first-run score is in the run history.",
             run["sets"]["holdout2"],
+        )
+    if "holdout3" in run["sets"]:
+        L += case_section(
+            "Holdout set 3",
+            "A third set, written after the second round of fixes and labelled strictly by ground truth, including claims that paraphrase the source. Its first run led to a third round of fixes; its first-run score is in the run history.",
+            run["sets"]["holdout3"],
+        )
+    if "holdout4" in run["sets"]:
+        L += case_section(
+            "Holdout set 4",
+            "The last set of this round, written after the third round of fixes. The engine was not changed after this set was first run, so this table is a held-out result for the engine as it stands.",
+            run["sets"]["holdout4"],
         )
 
     # public
@@ -145,11 +157,11 @@ def render(run: dict, here: Path) -> str:
     hist_path = here / "history.jsonl"
     if hist_path.exists():
         rows = [json.loads(x) for x in hist_path.read_text().splitlines() if x.strip()]
-        L += ["## Run history", "", "Every run of the harness that wrote a report, oldest first. This is how a first, untuned score stays on the record.", "", "| When (UTC) | Scenarios | Adversarial | Holdout 1 | Holdout 2 | Note |", "|---|---|---|---|---|---|"]
+        L += ["## Run history", "", "Every run of the harness that wrote a report, oldest first. This is how a first, untuned score stays on the record.", "", "| When (UTC) | Scenarios | Adversarial | Holdout 1 | Holdout 2 | Holdout 3 | Holdout 4 | Note |", "|---|---|---|---|---|---|---|---|"]
         for h in rows[-25:]:
             f = lambda k: (f"{h[k]['correct']}/{h[k]['n']}, false-verified {h[k]['false_verified']}" if k in h else "")
             scs = ", ".join(f"{k} {v}" for k, v in (h.get("scenarios") or {}).items())
-            L.append(f"| {h['at'][:16].replace('T', ' ')} | {scs} | {f('adversarial')} | {f('holdout')} | {f('holdout2')} | {cell(h.get('label'))} |")
+            L.append(f"| {h['at'][:16].replace('T', ' ')} | {scs} | {f('adversarial')} | {f('holdout')} | {f('holdout2')} | {f('holdout3')} | {f('holdout4')} | {cell(h.get('label'))} |")
         L.append("")
 
     L += [
