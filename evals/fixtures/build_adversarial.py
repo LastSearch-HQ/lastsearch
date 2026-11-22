@@ -153,7 +153,9 @@ case("citation", "Under Ashcroft v. Iqbal, 556 U.S. 662 (2009), every complaint 
 case("citation", "Celotex Corp. v. Catrett, 477 U.S. 317 (1986).", [CASES_DB], "verified")
 
 # ── rounding ───────────────────────────────────────────────────────────
-case("rounding", "Northwind's service level target is about 99.9% monthly uptime.", [CONTRACT], "verified")
+# corrected 2026-11-22: this claim first read "Northwind's service level target…", but the agreement never names Northwind,
+# so abstaining was the right answer for the claim as written. The claim now matches what the case was meant to test (a hedge).
+case("rounding", "The service level target is about 99.9% monthly uptime.", [CONTRACT], "verified")
 case("rounding", "Northwind's GAAP operating margin was 18%.", [FILING], "verified", "18.2 rounds to 18")
 case("rounding", "Northwind's GAAP operating margin was 19%.", [FILING], "contradicted", "18.2 does not round to 19")
 case("rounding", "Headcount was 2,140 employees at quarter end.", [FILING], "verified")

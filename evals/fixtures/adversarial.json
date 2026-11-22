@@ -2926,7 +2926,7 @@
    "category": "rounding",
    "request": {
     "claims": [
-     "Northwind's service level target is about 99.9% monthly uptime."
+     "The service level target is about 99.9% monthly uptime."
     ],
     "sources": [
      {
