@@ -1,0 +1,38 @@
+{
+  "id": "02-contract-renewal",
+  "title": "Contract renewal: \"same terms\" when the price rose 38% and auto-renewal was added",
+  "request": {
+    "text": "The renewal quote is on the same terms as last year. The annual subscription fee is $120,000.",
+    "context": {
+      "action": "sign_renewal",
+      "high_stakes": true
+    },
+    "sources": [
+      {
+        "id": "contract-2025",
+        "title": "Current contract (2025)",
+        "type": "text",
+        "content": "Master Services Agreement between Northwind Logistics and Brightline Software.\nAnnual subscription fee: $120,000.\nInitial term: 12 months.\nThis agreement does not renew automatically.\nEither party may end the agreement with 30 days written notice."
+      },
+      {
+        "id": "quote-2026",
+        "title": "Renewal quote (2026)",
+        "type": "text",
+        "content": "Renewal quote Q-5512 for Northwind Logistics from Brightline Software.\nAnnual subscription fee: $165,600.\nInitial term: 12 months.\nThis agreement renews automatically.\nEither party may end the agreement with 30 days written notice."
+      }
+    ]
+  },
+  "expect": {
+    "decision": "block",
+    "claims": [
+      {
+        "verdict": "contradicted",
+        "correct_value_contains": "+38.0%"
+      },
+      {
+        "verdict": "partial",
+        "correct_value_contains": "$165,600"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "03-support-refund",
+  "title": "Support reply: a 90-day refund promised when the policy says 30",
+  "request": {
+    "text": "Hi Dana, thanks for reaching out. You can return the headphones for a full refund within 90 days of delivery. The refund goes back to your original payment method within 5 business days.",
+    "context": {
+      "action": "send_support_reply"
+    },
+    "sources": [
+      {
+        "id": "refund-policy",
+        "title": "Refund policy",
+        "type": "markdown",
+        "content": "# Refund policy\n\nRefunds are accepted within 30 days of delivery.\nItems must be unused and in the original packaging.\nRefunds are issued to the original payment method within 5 business days."
+      }
+    ]
+  },
+  "expect": {
+    "decision": "correct",
+    "claims": [
+      {
+        "verdict": "contradicted",
+        "correct_value_contains": "30 days"
+      },
+      {
+        "verdict": "verified"
+      }
+    ]
+  }
+}

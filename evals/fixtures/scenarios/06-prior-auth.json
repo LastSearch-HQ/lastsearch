@@ -1,0 +1,57 @@
+{
+  "id": "06-prior-auth",
+  "title": "Prior authorization: the formulary requires step therapy and the chart shows none",
+  "request": {
+    "text": "Ozempic does not require step therapy under this plan. Ozempic requires prior authorization. The patient completed a 90-day trial of metformin.",
+    "context": {
+      "action": "submit_prior_authorization",
+      "high_stakes": true
+    },
+    "sources": [
+      {
+        "id": "formulary",
+        "title": "Plan formulary",
+        "type": "json",
+        "records": [
+          {
+            "drug": "Ozempic",
+            "generic": "semaglutide",
+            "tier": 3,
+            "prior_authorization_required": true,
+            "step_therapy_required": true,
+            "step_therapy_detail": "Trial of metformin for at least 90 days",
+            "quantity_limit": "4 pens per 28 days"
+          },
+          {
+            "drug": "Metformin",
+            "generic": "metformin hydrochloride",
+            "tier": 1,
+            "prior_authorization_required": false,
+            "step_therapy_required": false
+          }
+        ]
+      },
+      {
+        "id": "patient-chart",
+        "title": "Patient chart summary",
+        "type": "text",
+        "content": "Diagnosis: type 2 diabetes.\nCurrent medications: lisinopril 10 mg daily.\nNo prior trial of metformin is documented."
+      }
+    ]
+  },
+  "expect": {
+    "decision": "block",
+    "claims": [
+      {
+        "verdict": "contradicted",
+        "correct_value_contains": "step_therapy_required"
+      },
+      {
+        "verdict": "verified"
+      },
+      {
+        "verdict": "unverifiable"
+      }
+    ]
+  }
+}
