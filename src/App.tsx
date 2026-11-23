@@ -24,6 +24,7 @@ const Admin = lazy(() => import("./pages/Admin"));
 const Developers = lazy(() => import("./pages/Developers"));
 const Recipes = lazy(() => import("./pages/Recipes"));
 const Scorecard = lazy(() => import("./pages/Scorecard"));
+const Verify = lazy(() => import("./pages/Verify"));
 const Changelog = lazy(() => import("./pages/Changelog"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Privacy = lazy(() => import("./pages/Privacy"));
@@ -68,6 +69,7 @@ const App = () => (
               <Route path="/developers" element={<Developers />} />
               <Route path="/recipes" element={<Recipes />} />
               <Route path="/scorecard" element={<Scorecard />} />
+              <Route path="/verify" element={<Verify />} />
               <Route path="/changelog" element={<Changelog />} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/privacy" element={<Privacy />} />

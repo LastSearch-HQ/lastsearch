@@ -54,6 +54,12 @@ const CONTRIBUTION_AREAS = [
 const ROADMAP_ITEMS = [
   {
     phase: "Shipped",
+    title: "Verify Before Act",
+    desc: "New: check what an agent is about to act on against documents and records you send with the request. Typed values (amounts, dates, periods, account numbers, domains, citations) are compared exactly, and each verdict carries the exact quote it rests on. Returns allow, correct or block. An automated check that can be wrong, not a guarantee.",
+    done: true,
+  },
+  {
+    phase: "Shipped",
     title: "Evidence Record",
     desc: "New: every answer has a signed, replayable evidence record — claims bound to sources, sources bound to the hash of the exact text they were verified against, Ed25519-signed. One evidentiary link for your audit trail, not a compliance guarantee.",
     done: true,

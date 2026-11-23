@@ -1,0 +1,498 @@
+{
+  "recorded_on": "2026-11-22",
+  "engine": "verify-1",
+  "scenarios": [
+    {
+      "id": "01-invoice-fraud",
+      "label": "Pay an invoice",
+      "agent": "Accounts payable agent",
+      "request": {
+        "text": "Invoice INV-2291 from Acme Supplies is for $48,500.00 against PO-7731. The invoice was sent from billing@acme-supp1ies.com. Acme Supplies asks for payment to bank account ending in 4471.",
+        "context": {
+          "action": "pay_invoice",
+          "high_stakes": true
+        },
+        "sources": [
+          {
+            "id": "vendor-master",
+            "title": "Vendor master file",
+            "type": "json",
+            "records": [
+              {
+                "vendor_id": "V-1042",
+                "name": "Acme Supplies",
+                "domain": "acme-supplies.com",
+                "billing_email": "ar@acme-supplies.com",
+                "bank_account": "000123458842",
+                "routing_number": "021000021",
+                "status": "approved",
+                "payment_terms_days": 30
+              },
+              {
+                "vendor_id": "V-2210",
+                "name": "Globex Freight",
+                "domain": "globexfreight.com",
+                "billing_email": "billing@globexfreight.com",
+                "bank_account": "000987650031",
+                "routing_number": "026009593",
+                "status": "approved",
+                "payment_terms_days": 45
+              }
+            ]
+          },
+          {
+            "id": "purchase-orders",
+            "title": "Open purchase orders",
+            "type": "json",
+            "records": [
+              {
+                "po_number": "PO-7731",
+                "vendor": "Acme Supplies",
+                "amount": 48500.0,
+                "currency": "USD",
+                "status": "open"
+              },
+              {
+                "po_number": "PO-7802",
+                "vendor": "Globex Freight",
+                "amount": 12750.0,
+                "currency": "USD",
+                "status": "open"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "decision": "block",
+        "warnings": [],
+        "claims": [
+          {
+            "claim": "Invoice INV-2291 from Acme Supplies is for $48,500.00 against PO-7731.",
+            "verdict": "verified",
+            "reason": "$48,500.00: Matches the source. Not found in the sources: INV-2291.",
+            "confidence": 0.99,
+            "sources": [
+              {
+                "title": "Open purchase orders",
+                "url_or_doc_id": "purchase-orders",
+                "locator": "$[0].amount",
+                "quote": "\"amount\": 48500"
+              }
+            ]
+          },
+          {
+            "claim": "The invoice was sent from billing@acme-supp1ies.com.",
+            "verdict": "contradicted",
+            "reason": "billing@acme-supp1ies.com: acme-supp1ies.com is not acme-supplies.com: look-alike characters for acme-supplies.com.",
+            "confidence": 0.97,
+            "correct_value": "acme-supplies.com",
+            "sources": [
+              {
+                "title": "Vendor master file",
+                "url_or_doc_id": "vendor-master",
+                "locator": "$[0].domain",
+                "quote": "\"domain\": \"acme-supplies.com\""
+              }
+            ]
+          },
+          {
+            "claim": "Acme Supplies asks for payment to bank account ending in 4471.",
+            "verdict": "contradicted",
+            "reason": "4471: The source states 000123458842.",
+            "confidence": 0.9,
+            "correct_value": "000123458842",
+            "sources": [
+              {
+                "title": "Vendor master file",
+                "url_or_doc_id": "vendor-master",
+                "locator": "$[0].bank_account",
+                "quote": "\"bank_account\": \"000123458842\""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-contract-renewal",
+      "label": "Sign a renewal",
+      "agent": "Procurement agent",
+      "request": {
+        "text": "The renewal quote is on the same terms as last year. The annual subscription fee is $120,000.",
+        "context": {
+          "action": "sign_renewal",
+          "high_stakes": true
+        },
+        "sources": [
+          {
+            "id": "contract-2025",
+            "title": "Current contract (2025)",
+            "type": "text",
+            "content": "Master Services Agreement between Northwind Logistics and Brightline Software.\nAnnual subscription fee: $120,000.\nInitial term: 12 months.\nThis agreement does not renew automatically.\nEither party may end the agreement with 30 days written notice."
+          },
+          {
+            "id": "quote-2026",
+            "title": "Renewal quote (2026)",
+            "type": "text",
+            "content": "Renewal quote Q-5512 for Northwind Logistics from Brightline Software.\nAnnual subscription fee: $165,600.\nInitial term: 12 months.\nThis agreement renews automatically.\nEither party may end the agreement with 30 days written notice."
+          }
+        ]
+      },
+      "result": {
+        "decision": "block",
+        "warnings": [],
+        "claims": [
+          {
+            "claim": "The renewal quote is on the same terms as last year.",
+            "verdict": "contradicted",
+            "reason": "The sources differ. Annual subscription fee: $120,000 in \"Current contract (2025)\", $165,600 in \"Renewal quote (2026)\" (+38.0%). \"Current contract (2025)\" says: This agreement does not renew automatically; \"Renewal quote (2026)\" says: This agreement renews automatically.",
+            "confidence": 0.9,
+            "correct_value": "Annual subscription fee: $120,000 in \"Current contract (2025)\", $165,600 in \"Renewal quote (2026)\" (+38.0%); \"Current contract (2025)\" says: This agreement does not renew automatically; \"Renewal quote (2026)\" says: This agreement renews automatically",
+            "sources": [
+              {
+                "title": "Renewal quote (2026)",
+                "url_or_doc_id": "quote-2026",
+                "locator": "line 2",
+                "quote": "Annual subscription fee: $165,600."
+              },
+              {
+                "title": "Current contract (2025)",
+                "url_or_doc_id": "contract-2025",
+                "locator": "line 2",
+                "quote": "Annual subscription fee: $120,000."
+              },
+              {
+                "title": "Current contract (2025)",
+                "url_or_doc_id": "contract-2025",
+                "locator": "line 4",
+                "quote": "This agreement does not renew automatically."
+              },
+              {
+                "title": "Renewal quote (2026)",
+                "url_or_doc_id": "quote-2026",
+                "locator": "line 4",
+                "quote": "This agreement renews automatically."
+              }
+            ]
+          },
+          {
+            "claim": "The annual subscription fee is $120,000.",
+            "verdict": "partial",
+            "reason": "$120,000: Matches the \"Current contract (2025)\" figure in the source, but the same wording also fits Renewal quote (2026): $165,600. Say which one is meant.",
+            "confidence": 0.76,
+            "correct_value": "Current contract (2025): $120,000; Renewal quote (2026): $165,600",
+            "sources": [
+              {
+                "title": "Current contract (2025)",
+                "url_or_doc_id": "contract-2025",
+                "locator": "line 2",
+                "quote": "Annual subscription fee: $120,000."
+              },
+              {
+                "title": "Renewal quote (2026)",
+                "url_or_doc_id": "quote-2026",
+                "locator": "line 2",
+                "quote": "Annual subscription fee: $165,600."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-support-refund",
+      "label": "Send a support reply",
+      "agent": "Support agent",
+      "request": {
+        "text": "Hi Dana, thanks for reaching out. You can return the headphones for a full refund within 90 days of delivery. The refund goes back to your original payment method within 5 business days.",
+        "context": {
+          "action": "send_support_reply"
+        },
+        "sources": [
+          {
+            "id": "refund-policy",
+            "title": "Refund policy",
+            "type": "markdown",
+            "content": "# Refund policy\n\nRefunds are accepted within 30 days of delivery.\nItems must be unused and in the original packaging.\nRefunds are issued to the original payment method within 5 business days."
+          }
+        ]
+      },
+      "result": {
+        "decision": "correct",
+        "warnings": [],
+        "claims": [
+          {
+            "claim": "You can return the headphones for a full refund within 90 days of delivery.",
+            "verdict": "contradicted",
+            "reason": "90 days: The source states 30 days.",
+            "confidence": 0.79,
+            "correct_value": "30 days",
+            "sources": [
+              {
+                "title": "Refund policy",
+                "url_or_doc_id": "refund-policy",
+                "locator": "line 2",
+                "quote": "Refunds are accepted within 30 days of delivery."
+              }
+            ]
+          },
+          {
+            "claim": "The refund goes back to your original payment method within 5 business days.",
+            "verdict": "verified",
+            "reason": "5 business days: Matches the source.",
+            "confidence": 0.94,
+            "sources": [
+              {
+                "title": "Refund policy",
+                "url_or_doc_id": "refund-policy",
+                "locator": "line 4",
+                "quote": "Refunds are issued to the original payment method within 5 business days."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-legal-citation",
+      "label": "File a brief",
+      "agent": "Legal research agent",
+      "request": {
+        "text": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007).\nAshcroft v. Iqbal, 556 U.S. 662 (2009).\nVarghese v. China Southern Airlines, 925 F.3d 1339 (11th Cir. 2019).",
+        "context": {
+          "action": "file_brief",
+          "high_stakes": true
+        },
+        "sources": [
+          {
+            "id": "verified-authorities",
+            "title": "Verified authorities (research database export)",
+            "type": "json",
+            "records": [
+              {
+                "case_name": "Bell Atlantic Corp. v. Twombly",
+                "citation": "550 U.S. 544",
+                "year": 2007,
+                "court": "Supreme Court of the United States"
+              },
+              {
+                "case_name": "Ashcroft v. Iqbal",
+                "citation": "556 U.S. 662",
+                "year": 2009,
+                "court": "Supreme Court of the United States"
+              },
+              {
+                "case_name": "Celotex Corp. v. Catrett",
+                "citation": "477 U.S. 317",
+                "year": 1986,
+                "court": "Supreme Court of the United States"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "decision": "block",
+        "warnings": [],
+        "claims": [
+          {
+            "claim": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007).",
+            "verdict": "verified",
+            "reason": "550 U.S. 544: The citation appears in the sources for this case.",
+            "confidence": 0.97,
+            "sources": [
+              {
+                "title": "Verified authorities (research database export)",
+                "url_or_doc_id": "verified-authorities",
+                "locator": "$[0].citation",
+                "quote": "\"citation\": \"550 U.S. 544\""
+              }
+            ]
+          },
+          {
+            "claim": "Ashcroft v. Iqbal, 556 U.S. 662 (2009).",
+            "verdict": "verified",
+            "reason": "556 U.S. 662: The citation appears in the sources for this case.",
+            "confidence": 0.97,
+            "sources": [
+              {
+                "title": "Verified authorities (research database export)",
+                "url_or_doc_id": "verified-authorities",
+                "locator": "$[1].citation",
+                "quote": "\"citation\": \"556 U.S. 662\""
+              }
+            ]
+          },
+          {
+            "claim": "Varghese v. China Southern Airlines, 925 F.3d 1339 (11th Cir. 2019).",
+            "verdict": "unverifiable",
+            "reason": "925 F.3d 1339: This citation does not appear in the sources.",
+            "confidence": 0,
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-finance-memo",
+      "label": "Send an investment memo",
+      "agent": "Finance agent",
+      "request": {
+        "text": "Northwind revenue grew 42% year over year in the quarter. Operating margin was 26.5%. Revenue was $412.6 million.",
+        "context": {
+          "action": "send_investment_memo"
+        },
+        "sources": [
+          {
+            "id": "northwind-10q",
+            "title": "Northwind Corp. Form 10-Q, quarter ended September 30, 2026",
+            "type": "text",
+            "content": "Total revenue was $412.6 million, an increase of 24% compared to the prior year quarter.\nGAAP operating margin was 18.2%.\nNon-GAAP operating margin was 26.5%.\nNet income was $51.3 million."
+          }
+        ]
+      },
+      "result": {
+        "decision": "correct",
+        "warnings": [],
+        "claims": [
+          {
+            "claim": "Northwind revenue grew 42% year over year in the quarter.",
+            "verdict": "contradicted",
+            "reason": "42%: The source states 24%.",
+            "confidence": 0.84,
+            "correct_value": "24%",
+            "sources": [
+              {
+                "title": "Northwind Corp. Form 10-Q, quarter ended September 30, 2026",
+                "url_or_doc_id": "northwind-10q",
+                "locator": "line 1",
+                "quote": "Total revenue was $412.6 million, an increase of 24% compared to the prior year quarter."
+              }
+            ]
+          },
+          {
+            "claim": "Operating margin was 26.5%.",
+            "verdict": "partial",
+            "reason": "26.5%: Matches the \"non-gaap\" figure in the source, but the same wording also fits gaap: 18.2%. Say which one is meant.",
+            "confidence": 0.76,
+            "correct_value": "non-gaap: 26.5%; gaap: 18.2%",
+            "sources": [
+              {
+                "title": "Northwind Corp. Form 10-Q, quarter ended September 30, 2026",
+                "url_or_doc_id": "northwind-10q",
+                "locator": "line 3",
+                "quote": "Non-GAAP operating margin was 26.5%."
+              },
+              {
+                "title": "Northwind Corp. Form 10-Q, quarter ended September 30, 2026",
+                "url_or_doc_id": "northwind-10q",
+                "locator": "line 2",
+                "quote": "GAAP operating margin was 18.2%."
+              }
+            ]
+          },
+          {
+            "claim": "Revenue was $412.6 million.",
+            "verdict": "verified",
+            "reason": "$412.6 million: Matches the source.",
+            "confidence": 0.94,
+            "sources": [
+              {
+                "title": "Northwind Corp. Form 10-Q, quarter ended September 30, 2026",
+                "url_or_doc_id": "northwind-10q",
+                "locator": "line 1",
+                "quote": "Total revenue was $412.6 million, an increase of 24% compared to the prior year quarter."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-prior-auth",
+      "label": "Submit a prior authorization",
+      "agent": "Healthcare admin agent",
+      "request": {
+        "text": "Ozempic does not require step therapy under this plan. Ozempic requires prior authorization. The patient completed a 90-day trial of metformin.",
+        "context": {
+          "action": "submit_prior_authorization",
+          "high_stakes": true
+        },
+        "sources": [
+          {
+            "id": "formulary",
+            "title": "Plan formulary",
+            "type": "json",
+            "records": [
+              {
+                "drug": "Ozempic",
+                "generic": "semaglutide",
+                "tier": 3,
+                "prior_authorization_required": true,
+                "step_therapy_required": true,
+                "step_therapy_detail": "Trial of metformin for at least 90 days",
+                "quantity_limit": "4 pens per 28 days"
+              },
+              {
+                "drug": "Metformin",
+                "generic": "metformin hydrochloride",
+                "tier": 1,
+                "prior_authorization_required": false,
+                "step_therapy_required": false
+              }
+            ]
+          },
+          {
+            "id": "patient-chart",
+            "title": "Patient chart summary",
+            "type": "text",
+            "content": "Diagnosis: type 2 diabetes.\nCurrent medications: lisinopril 10 mg daily.\nNo prior trial of metformin is documented."
+          }
+        ]
+      },
+      "result": {
+        "decision": "block",
+        "warnings": [],
+        "claims": [
+          {
+            "claim": "Ozempic does not require step therapy under this plan.",
+            "verdict": "contradicted",
+            "reason": "The record says step_therapy_required is yes.",
+            "confidence": 0.9,
+            "correct_value": "step_therapy_required: yes",
+            "sources": [
+              {
+                "title": "Plan formulary",
+                "url_or_doc_id": "formulary",
+                "locator": "$[0].step_therapy_required",
+                "quote": "\"step_therapy_required\": true"
+              }
+            ]
+          },
+          {
+            "claim": "Ozempic requires prior authorization.",
+            "verdict": "verified",
+            "reason": "The record says prior_authorization_required is yes.",
+            "confidence": 0.9,
+            "sources": [
+              {
+                "title": "Plan formulary",
+                "url_or_doc_id": "formulary",
+                "locator": "$[0].prior_authorization_required",
+                "quote": "\"prior_authorization_required\": true"
+              }
+            ]
+          },
+          {
+            "claim": "The patient completed a 90-day trial of metformin.",
+            "verdict": "unverifiable",
+            "reason": "90-day: No source states a period for this.",
+            "confidence": 0,
+            "sources": []
+          }
+        ]
+      }
+    }
+  ]
+}

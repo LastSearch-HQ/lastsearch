@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EvidenceFlow } from "@/components/EvidenceFlow";
+import { VerifyDemo } from "@/components/VerifyDemo";
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
@@ -206,6 +207,9 @@ const Index = () => {
         </button>
         <div className="flex items-center gap-1 sm:gap-2">
           {/* Desktop nav links */}
+          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs hidden sm:inline-flex" onClick={() => navigate("/verify")}>
+            Verify
+          </Button>
           <Button variant="ghost" size="sm" className="text-muted-foreground text-xs hidden sm:inline-flex" onClick={() => navigate("/playground")}>
             Playground
           </Button>
@@ -236,6 +240,7 @@ const Index = () => {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
+              <DropdownMenuItem onClick={() => navigate("/verify")}>Verify</DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate("/playground")}>Playground</DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate("/docs")}>Docs</DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate("/developers")}>Developers</DropdownMenuItem>
@@ -440,6 +445,29 @@ const Index = () => {
       </section>
 
       {/* Trust bar removed — covered by Evidence Engine section below */}
+
+      {/* ===== VERIFY BEFORE ACT ===== */}
+      <section id="verify" aria-labelledby="verify-heading" className="py-24 md:py-28 px-4 sm:px-8 scroll-mt-20">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10 max-w-3xl">
+            <h2 id="verify-heading" className="text-[2rem] sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6 text-balance">
+              Check it before
+              <br />
+              <span className="text-muted-foreground">your agent acts.</span>
+            </h2>
+            <p className="text-lg md:text-xl text-muted-foreground text-pretty">
+              New: pass what the agent is about to pay, send, sign or file, and the documents it should agree with. Get back allow, correct or block, with the exact quote each verdict rests on.
+            </p>
+          </motion.div>
+          <VerifyDemo />
+          <div className="mt-6">
+            <Button variant="outline" size="sm" className="gap-1.5" onClick={() => navigate("/verify")}>
+              How it works and what we measured
+              <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+            </Button>
+          </div>
+        </div>
+      </section>
 
       {/* ===== THE INTELLIGENCE LAYER — Flow Visual ===== */}
       <section className="py-24 md:py-28 px-4 sm:px-8 overflow-hidden">
