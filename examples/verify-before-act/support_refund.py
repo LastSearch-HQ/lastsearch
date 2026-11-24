@@ -28,6 +28,7 @@ REQUEST = {'text': 'Hi Dana, thanks for reaching out. You can return the headpho
                          'Refunds are issued to the original payment method within 5 business days.'}]}
 
 OUTCOME = {'block': 'Reply NOT sent.',
+ 'escalate': 'Reply NOT sent. A person needs to confirm what could not be checked.',
  'allow': 'Reply can be sent as written.',
  'correct': 'Rewrite the reply with the corrected value, then send it.'}
 

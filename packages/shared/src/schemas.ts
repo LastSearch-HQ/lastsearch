@@ -161,8 +161,8 @@ export const VerifySourceSchema = z.object({
 }).refine((s) => s.content !== undefined || s.records !== undefined || s.content_base64 !== undefined, { message: "Each source needs 'content', 'records' or 'content_base64'" });
 
 export const VerifyPolicySchema = z.object({
-  high_stakes: z.object({ block_on: z.array(VerifyVerdictSchema).max(4) }).optional(),
-  default: z.object({ block_on: z.array(VerifyVerdictSchema).max(4) }).optional(),
+  high_stakes: z.object({ block_on: z.array(VerifyVerdictSchema).max(4).optional(), escalate_on: z.array(VerifyVerdictSchema).max(4).optional() }).optional(),
+  default: z.object({ block_on: z.array(VerifyVerdictSchema).max(4).optional(), escalate_on: z.array(VerifyVerdictSchema).max(4).optional() }).optional(),
   correct_on: z.array(VerifyVerdictSchema).max(4).optional(),
   min_confidence: z.number().min(0).max(1).optional(),
 });

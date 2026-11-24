@@ -35,7 +35,8 @@ REQUEST = {'text': 'Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007).\n'
                            'year': 1986,
                            'court': 'Supreme Court of the United States'}]}]}
 
-OUTCOME = {'block': 'Brief NOT filed. At least one citation could not be found in the verified authorities.',
+OUTCOME = {'block': 'Brief NOT filed. A citation contradicts the verified authorities.',
+ 'escalate': 'Brief NOT filed. A person needs to check the citation that is not in the verified authorities.',
  'allow': 'Every citation is on the verified list.',
  'correct': 'Fix the citations above before filing.'}
 

@@ -97,7 +97,7 @@ if not result.allowed:
 - `text` or `claims`: free text (each checkable sentence becomes a claim) or a list of claims.
 - `sources`: dicts or `VerifySource` objects with `id` and one of `content`, `records` or `content_base64`. Used for this request only; not stored.
 - `context`: `action`, `high_stakes`, `timezone` (IANA name, for dates) and `currency`.
-- `policy`: when to block or correct. `web=True` also checks the public web.
+- `policy`: make the decision rules stricter for one call. It can add rules and can never remove the server's. `web=True` also checks the public web.
 - `result.audit`: hashes, verdicts and timing for the call. `result.disclaimer`: read it.
 
 `unverifiable` means the sources do not settle the claim. Do not treat it as true. Verdicts are automated and can be wrong; keep a person in the loop for payments, filings and clinical decisions.

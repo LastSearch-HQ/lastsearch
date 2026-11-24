@@ -358,6 +358,7 @@ class VerifyPolicy(BaseModel):
     default: dict[str, list[str]]
     correct_on: list[str]
     min_confidence: float = 0
+    high_stakes_actions: list[str] = []
 
 
 class VerifyAudit(BaseModel):
@@ -374,7 +375,7 @@ class VerifyAudit(BaseModel):
 
 
 class VerifyResult(BaseModel):
-    decision: Literal["allow", "correct", "block"]
+    decision: Literal["allow", "correct", "escalate", "block"]
     decision_reasons: list[dict] = []
     corrections: list[dict] = []
     claims: list[VerifyClaim] = []

@@ -16,7 +16,7 @@ def test_six_scenarios_are_well_formed():
     assert len(files) == 6
     for f in files:
         s = json.loads(f.read_text())
-        assert s["expect"]["decision"] in {"allow", "correct", "block"}
+        assert s["expect"]["decision"] in {"allow", "correct", "escalate", "block"}
         assert s["expect"]["claims"] and all(c["verdict"] in VERDICTS for c in s["expect"]["claims"])
         assert s["request"]["sources"] and (s["request"].get("text") or s["request"].get("claims"))
 
@@ -52,7 +52,7 @@ def test_examples_send_exactly_the_scenario_requests():
         spec.loader.exec_module(mod)
         want = json.loads((FIX / "scenarios" / f"{fixture}.json").read_text())
         assert mod.REQUEST == want["request"], module
-        assert set(mod.OUTCOME) == {"allow", "correct", "block"}
+        assert set(mod.OUTCOME) == {"allow", "correct", "escalate", "block"}
 
 
 def test_score_counts_false_verified_over_claims_that_are_not_true():

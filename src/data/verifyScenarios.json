@@ -1,5 +1,5 @@
 {
-  "recorded_on": "2026-11-22",
+  "recorded_on": "2026-11-23",
   "engine": "verify-1",
   "scenarios": [
     {
@@ -293,7 +293,7 @@
         ]
       },
       "result": {
-        "decision": "block",
+        "decision": "escalate",
         "warnings": [],
         "claims": [
           {

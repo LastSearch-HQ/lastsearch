@@ -9,7 +9,7 @@ import recorded from "@/data/verifyScenarios.json";
 // POST /verify and shows the live result instead.
 
 type Verdict = "verified" | "contradicted" | "partial" | "unverifiable";
-type Decision = "allow" | "correct" | "block";
+type Decision = "allow" | "correct" | "escalate" | "block";
 type Claim = {
   claim: string; verdict: Verdict; reason: string; confidence: number; correct_value?: string;
   sources: Array<{ title?: string | null; url_or_doc_id: string; locator?: string | null; quote: string }>;
@@ -31,7 +31,8 @@ const VERDICT: Record<Verdict, { label: string; icon: typeof Check; tone: string
 const DECISION: Record<Decision, { label: string; detail: string; tone: string }> = {
   allow: { label: "Allow", detail: "Every claim matched a quoted source.", tone: "bg-accent/15 text-accent" },
   correct: { label: "Correct", detail: "Fix the values below, then go ahead.", tone: "bg-amber-400/15 text-amber-400" },
-  block: { label: "Block", detail: "Stop. A person needs to look at this.", tone: "bg-destructive/15 text-destructive" },
+  escalate: { label: "Escalate", detail: "Not confirmed. Send it to a person before acting.", tone: "bg-orange-400/15 text-orange-400" },
+  block: { label: "Block", detail: "Stop. A claim contradicts your sources.", tone: "bg-destructive/15 text-destructive" },
 };
 
 function sourceBody(s: Source): string {

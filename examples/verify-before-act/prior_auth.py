@@ -41,6 +41,7 @@ REQUEST = {'text': 'Ozempic does not require step therapy under this plan. Ozemp
                          'No prior trial of metformin is documented.'}]}
 
 OUTCOME = {'block': 'Request NOT submitted. It would be denied as written.',
+ 'escalate': 'Request NOT submitted. A person needs to confirm what could not be checked.',
  'allow': 'Request can be submitted.',
  'correct': 'Fix the statements above before submitting.'}
 

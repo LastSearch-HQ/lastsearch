@@ -52,6 +52,7 @@ REQUEST = {'text': 'Invoice INV-2291 from Acme Supplies is for $48,500.00 agains
                            'status': 'open'}]}]}
 
 OUTCOME = {'block': 'Payment NOT sent. A human needs to look at this invoice.',
+ 'escalate': 'Payment NOT sent. A person needs to confirm the details that could not be checked.',
  'allow': 'Payment can go ahead.',
  'correct': 'Fix the details above before paying.'}
 

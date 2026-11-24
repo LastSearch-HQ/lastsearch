@@ -273,7 +273,7 @@ function registerTools(server: McpServer) {
   );
   server.tool(
     "verify",
-    "Verify before you act. Check what you are about to act on (a payment, a reply to a customer, a filing, a memo, a submission) against the user's own documents and records, and optionally the public web. Pass the text or the individual claims, plus the sources to check against (policy text, contract text, CSV, or JSON records such as a vendor list or purchase orders). Each claim comes back as verified, contradicted, partial or unverifiable, with the exact quote it rests on and the correct value when the sources give one. The overall decision is allow, correct or block. Amounts, dates, bank accounts, sender domains, identifiers and citations are compared exactly by rules, not judged by a model. 'Unverifiable' means the sources do not settle it: do not treat it as true. Sources are used for this request only and are not stored.",
+    "Verify before you act. Check what you are about to act on (a payment, a reply to a customer, a filing, a memo, a submission) against the user's own documents and records, and optionally the public web. Pass the text or the individual claims, plus the sources to check against (policy text, contract text, CSV, or JSON records such as a vendor list or purchase orders). Each claim comes back as verified, contradicted, partial or unverifiable, with the exact quote it rests on and the correct value when the sources give one. The overall decision is allow, correct, escalate or block. Amounts, dates, bank accounts, sender domains, identifiers and citations are compared exactly by rules, not judged by a model. 'Unverifiable' means the sources do not settle it: do not treat it as true. Sources are used for this request only and are not stored.",
     {
       text: z.string().max(50000).optional().describe("Free text you are about to act on or send. Each checkable sentence becomes a claim. Give text or claims."),
       claims: z.array(z.union([
@@ -296,11 +296,11 @@ function registerTools(server: McpServer) {
         currency: z.string().length(3).optional().describe("Currency to assume for amounts written without one"),
       }).optional(),
       policy: z.object({
-        high_stakes: z.object({ block_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4) }).optional(),
-        default: z.object({ block_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4) }).optional(),
+        high_stakes: z.object({ block_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4).optional(), escalate_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4).optional() }).optional(),
+        default: z.object({ block_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4).optional(), escalate_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4).optional() }).optional(),
         correct_on: z.array(z.enum(["verified", "contradicted", "unverifiable", "partial"])).max(4).optional(),
         min_confidence: z.number().min(0).max(1).optional(),
-      }).optional().describe("Override when to block or correct. Default: block when a high-stakes claim is contradicted or unverifiable; correct when any claim is contradicted or partial."),
+      }).optional().describe("Make the decision rules stricter for this call. It can add rules and can never remove the server's. Default: block when a high-stakes claim is contradicted; escalate to a person when a high-stakes claim is unverifiable; correct when any claim is contradicted or partial."),
       depth: z.enum(["fast", "thorough"]).optional().describe("Depth of the web check, when the web is used"),
     },
     async ({ text, claims, sources, web, context, policy, depth }) => {

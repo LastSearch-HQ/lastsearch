@@ -55,7 +55,7 @@ const ROADMAP_ITEMS = [
   {
     phase: "Shipped",
     title: "Verify Before Act",
-    desc: "New: check what an agent is about to act on against documents and records you send with the request. Typed values (amounts, dates, periods, account numbers, domains, citations) are compared exactly, and each verdict carries the exact quote it rests on. Returns allow, correct or block. An automated check that can be wrong, not a guarantee.",
+    desc: "New: check what an agent is about to act on against documents and records you send with the request. Typed values (amounts, dates, periods, account numbers, domains, citations) are compared exactly, and each verdict carries the exact quote it rests on. Returns allow, correct, escalate or block. An automated check that can be wrong, not a guarantee.",
     done: true,
   },
   {

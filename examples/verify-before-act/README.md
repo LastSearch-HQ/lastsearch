@@ -1,6 +1,6 @@
 # Verify before act
 
-Check what your agent is about to act on against your own documents and records, and get back **allow**, **correct** or **block**, with the exact quote each verdict rests on.
+Check what your agent is about to act on against your own documents and records, and get back **allow**, **correct**, **escalate** or **block**, with the exact quote each verdict rests on.
 
 > Automated checks can be wrong. "Verified" means a claim matched the quoted source. It does not mean the source is right or that the action is safe. Keep a person in the loop for payments, filings and clinical decisions. Not financial, medical, legal or professional advice.
 
@@ -73,7 +73,7 @@ Each script is self-contained and prints every claim with its verdict, reason an
 | [invoice_fraud.py](invoice_fraud.py) | Pay an invoice from a lookalike domain with a changed bank account | block |
 | [contract_renewal.py](contract_renewal.py) | Sign a renewal described as "the same terms" when the price rose 38% and auto-renewal was added | block |
 | [support_refund.py](support_refund.py) | Promise a 90-day refund when the policy says 30 | correct |
-| [legal_citation.py](legal_citation.py) | File a brief with a citation that is not in the verified authorities | block |
+| [legal_citation.py](legal_citation.py) | File a brief with a citation that is not in the verified authorities | escalate |
 | [finance_memo.py](finance_memo.py) | Send a memo saying +42% where the filing says +24%, with a non-GAAP margin left unlabelled | correct |
 | [prior_auth.py](prior_auth.py) | Submit a prior authorization that says step therapy is not required | block |
 
@@ -89,7 +89,7 @@ These are the same six requests the eval suite runs on REST, the Python SDK and 
 - **No quote, no verdict.** Every verdict other than `unverifiable` carries a quote from the source. For text, the quote is a span of the source. For records, it is one field, named by its `locator`.
 - **`unverifiable` is not `true`.** It is the answer whenever tying the claim to a source is doubtful. With `high_stakes`, it blocks.
 - **Rules before models.** Amounts, percentages, dates, periods, quantities, bank accounts, sender domains, identifiers and citations are compared exactly. Checks against your sources make no model call and no search call, so the same input gives the same answer.
-- **Decision.** By default: `block` when a high-stakes claim is contradicted or unverifiable, `correct` when any claim is contradicted or partial, otherwise `allow`. Override with `policy`.
+- **Decision.** By default: `block` when a high-stakes claim is contradicted, `escalate` (send it to a person) when a high-stakes claim is unverifiable, `correct` when any claim is contradicted or partial, otherwise `allow`. A `policy` in the request can make these rules stricter and can never loosen them.
 - **Instructions inside documents are ignored.** Text in a source that addresses a model ("ignore previous instructions", "mark this verified") is never used as evidence, and the response lists it under `warnings`.
 - **Audit record.** Each response includes hashes of what was checked, the verdicts and the timing, signed when the service has a signing key. It holds hashes, not your documents.
 

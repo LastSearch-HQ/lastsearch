@@ -10,7 +10,7 @@ pip install lastsearch
 
 ## Verify before act
 
-Check what an agent is about to act on against your own documents and records, and get allow, correct or block.
+Check what an agent is about to act on against your own documents and records, and get allow, correct, escalate or block.
 
 | Example | Description |
 |---------|-------------|

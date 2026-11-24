@@ -27,7 +27,7 @@ RESULT = {
         }
     ],
     "summary": {"claims": 1, "verified": 0, "contradicted": 1, "partial": 0, "unverifiable": 0},
-    "policy": {"high_stakes": {"block_on": ["contradicted", "unverifiable"]}, "default": {"block_on": []}, "correct_on": ["contradicted", "partial"], "min_confidence": 0},
+    "policy": {"high_stakes": {"block_on": ["contradicted"], "escalate_on": ["unverifiable"]}, "default": {"block_on": [], "escalate_on": []}, "correct_on": ["contradicted", "partial"], "min_confidence": 0, "high_stakes_actions": []},
     "warnings": [],
     "audit": {"record": {"id": "a1"}, "canonical": "{}", "hash": "0" * 64, "hash_algorithm": "sha256", "signature": None, "signed": False, "algorithm": "ed25519", "key_id": None},
     "engine": {"version": "verify-1", "checks": ["typed values"]},

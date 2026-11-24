@@ -35,6 +35,7 @@ REQUEST = {'text': 'The renewal quote is on the same terms as last year. The ann
                          'Either party may end the agreement with 30 days written notice.'}]}
 
 OUTCOME = {'block': 'Renewal NOT signed. The terms changed.',
+ 'escalate': 'Renewal NOT signed. A person needs to confirm what could not be checked.',
  'allow': 'The renewal matches the current contract.',
  'correct': 'Correct the summary before it is sent for signature.'}
 

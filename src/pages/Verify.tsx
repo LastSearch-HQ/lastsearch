@@ -5,20 +5,20 @@ import { SEO } from "@/components/SEO";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VerifyDemo } from "@/components/VerifyDemo";
 
-const REPORT_URL = "https://github.com/lastsearch-hq/lastsearch/blob/main/evals/reports/2026-11-22.md";
+const REPORT_URL = "https://github.com/lastsearch-hq/lastsearch/blob/main/evals/reports/2026-11-24.md";
 const EXAMPLES_URL = "https://github.com/lastsearch-hq/lastsearch/tree/main/examples/verify-before-act";
 
 const ORDER = [
   { title: "Exact values first", body: "Amounts, percentages, dates, periods, account numbers, domains, ids and legal citations are read as typed values and compared exactly. A lookalike domain such as acme-supp1ies.com is named as one." },
   { title: "Then your records", body: "Yes/no and status fields in JSON or CSV records are checked against what the text says about them." },
   { title: "Then plain statements", body: "Sentences are matched to your documents by a strict wording rule. If nothing in the sources states it, the answer is \"not found\", never a guess." },
-  { title: "Then the decision", body: "A policy you control turns the verdicts into allow, correct or block. For high-stakes actions the default blocks on anything contradicted or not found." },
+  { title: "Then the decision", body: "Fixed rules turn the verdicts into allow, correct, escalate or block. For high-stakes actions the default blocks on anything contradicted, and sends anything not found to a person." },
 ];
 
 const REAL = [
   "Checks against sources you send with the request: text, markdown, CSV, text PDFs and JSON records",
   "The exact quote and its location for every verdict other than \"not found\"",
-  "Allow, correct or block, with a policy you can change per request",
+  "Allow, correct, escalate or block. A request can make the rules stricter and can never loosen them",
   "A hashes-only audit record for each check",
   "Warnings when a source contains text that reads like instructions to an AI; that text is never used as evidence",
   "The same result from the REST API, the Python SDK and the MCP tool",
@@ -52,7 +52,7 @@ const Verify = () => {
     <div className="min-h-screen">
       <SEO
         title="Verify before act"
-        description="Check what your AI agent is about to act on against your own documents and records. Get allow, correct or block, with the exact quote each verdict rests on."
+        description="Check what your AI agent is about to act on against your own documents and records. Get allow, correct, escalate or block, with the exact quote each verdict rests on."
         canonical="/verify"
       />
       <nav className="lg-bar mx-3 mt-3 rounded-full flex items-center justify-between gap-4 px-3 sm:px-5 py-2">
@@ -79,7 +79,7 @@ const Verify = () => {
             Check it before your agent acts.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl text-pretty">
-            Pass what the agent is about to pay, send, sign or file, and the documents it should agree with. Get back allow, correct or block, with the exact quote each verdict rests on.
+            Pass what the agent is about to pay, send, sign or file, and the documents it should agree with. Get back allow, correct, escalate or block, with the exact quote each verdict rests on.
           </p>
         </header>
 

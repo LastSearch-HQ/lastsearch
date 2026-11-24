@@ -274,7 +274,7 @@ class LastSearch:
 
         Checks what an agent is about to act on against your own documents and
         records (and the public web when asked), and returns a decision:
-        allow, correct or block.
+        allow, correct, escalate or block.
 
         Args:
             text: Free text about to be acted on or sent. Each checkable
@@ -289,9 +289,11 @@ class LastSearch:
                 settle. Default: only when no sources are given.
             context: ``action``, ``high_stakes`` (every claim is high-stakes),
                 ``timezone`` (IANA name, for dates) and ``currency``.
-            policy: Override when to block or correct. Default: block when a
-                high-stakes claim is contradicted or unverifiable; correct
-                when any claim is contradicted or partial.
+            policy: Make the decision rules stricter for this call. It can
+                add rules and can never remove the server's. Default: block
+                when a high-stakes claim is contradicted; escalate to a
+                person when a high-stakes claim is unverifiable; correct when
+                any claim is contradicted or partial.
             depth: Depth of the web check when the web is used.
 
         Returns:

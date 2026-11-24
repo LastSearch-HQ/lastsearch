@@ -309,7 +309,7 @@ export type ApiResponse<T> =
 
 // ─── verify-before-act ───────────────────────────────────────────────
 export type VerifyVerdict = "verified" | "contradicted" | "unverifiable" | "partial";
-export type VerifyDecision = "allow" | "correct" | "block";
+export type VerifyDecision = "allow" | "correct" | "escalate" | "block";
 
 export interface VerifySourceRef {
   title: string;
@@ -349,10 +349,12 @@ export interface VerifyClaimResult {
 }
 
 export interface VerifyPolicy {
-  high_stakes: { block_on: VerifyVerdict[] };
-  default: { block_on: VerifyVerdict[] };
+  high_stakes: { block_on: VerifyVerdict[]; escalate_on: VerifyVerdict[] };
+  default: { block_on: VerifyVerdict[]; escalate_on: VerifyVerdict[] };
   correct_on: VerifyVerdict[];
   min_confidence: number;
+  /** Actions the server always treats as high stakes. Set by the server, not by requests. */
+  high_stakes_actions: string[];
 }
 
 export interface VerifyResult {

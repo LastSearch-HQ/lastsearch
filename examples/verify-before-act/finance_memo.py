@@ -27,6 +27,7 @@ REQUEST = {'text': 'Northwind revenue grew 42% year over year in the quarter. Op
                          'Net income was $51.3 million.'}]}
 
 OUTCOME = {'block': 'Memo NOT sent.',
+ 'escalate': 'Memo NOT sent. A person needs to confirm what could not be checked.',
  'allow': 'The memo matches the filing.',
  'correct': 'Correct the figures above before the memo goes out.'}
 

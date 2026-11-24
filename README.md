@@ -6,10 +6,10 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0_(open--core)-blue.svg)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/s8wj7tBAM)
 
-**Verify every claim before your agent acts.** LastSearch checks what an agent is about to act on (a payment, a reply to a customer, a filing, a memo) against your own documents and records, and against the web. Each claim comes back verified, contradicted, partial or unverifiable, with the quote it rests on, and the request as a whole comes back **allow**, **correct** or **block**.
+**Verify every claim before your agent acts.** LastSearch checks what an agent is about to act on (a payment, a reply to a customer, a filing, a memo) against your own documents and records, and against the web. Each claim comes back verified, contradicted, partial or unverifiable, with the quote it rests on, and the request as a whole comes back **allow**, **correct**, **escalate** or **block**.
 
 ```
-Agent's draft + your sources → LastSearch verify → allow | correct | block, with a quote for every verdict
+Agent's draft + your sources → LastSearch verify → allow | correct | escalate | block, with a quote for every verdict
 ```
 
 It is also research infrastructure: real-time web search, evidence extraction and cited answers with an estimated confidence score.
@@ -49,7 +49,7 @@ result.claims[2].correct_value   # "000123458842"
 - **Bring your own data.** Attach text, markdown, CSV, text PDFs or JSON records (a vendor list, purchase orders, a policy, a formulary) to the request. They are used for that request and are not stored.
 - **Rules before models.** Amounts, percentages, dates, periods, quantities, bank accounts, sender domains, identifiers and citations are compared exactly. Checks against your sources make no model call and no search call.
 - **No quote, no verdict.** Every verdict other than `unverifiable` carries a quote from the source. `unverifiable` is a valid answer and is never treated as true.
-- **A decision you can set.** By default a contradicted or unverifiable high-stakes claim blocks; a contradicted or partial claim asks for a correction. Override with `policy`.
+- **A decision you can set.** By default a contradicted high-stakes claim blocks, an unverifiable one is escalated to a person, and a contradicted or partial claim asks for a correction. A `policy` in the request can make the rules stricter and can never loosen them.
 - **Instructions inside documents are ignored** and reported under `warnings`.
 - **An audit record** with every response: hashes of the inputs, the verdicts and the timing, signed when the service has a signing key.
 
@@ -70,7 +70,7 @@ We measure it and publish the misses. See [`evals/`](evals/) and the latest [rep
 | Verify against attached text, markdown, CSV, text PDFs and JSON records | Available |
 | Exact checks for amounts, percentages, dates and time zones, periods, quantities, bank accounts, lookalike domains, identifiers, legal citations | Available |
 | Comparing two documents when a claim says the terms are "the same" | Available |
-| allow / correct / block with a configurable policy | Available |
+| allow / correct / escalate / block, with a policy a request can tighten but not loosen | Available |
 | Prompt-injection handling for text inside sources | Available (pattern-based; a sensor, not a guarantee) |
 | Per-response audit record | Available (returned with the response; hashes only in server logs) |
 | Web check of claims the sources do not settle (`web: true`) | Available, not yet measured |
@@ -386,7 +386,7 @@ API responses include quota info when using a LastSearch key:
 
 | Endpoint | Description |
 |----------|-------------|
-| `POST /verify` | Verify before act: check text or claims against attached sources (and the web when asked); returns allow, correct or block |
+| `POST /verify` | Verify before act: check text or claims against attached sources (and the web when asked); returns allow, correct, escalate or block |
 | `POST /browse/search` | Search the web |
 | `POST /browse/open` | Fetch and parse a page |
 | `POST /browse/extract` | Extract structured claims from a page |
@@ -418,7 +418,7 @@ API responses include quota info when using a LastSearch key:
 
 | Tool | Description |
 |------|-------------|
-| `verify` | Verify before act: check text or claims against attached sources; returns allow, correct or block with a quote per verdict |
+| `verify` | Verify before act: check text or claims against attached sources; returns allow, correct, escalate or block with a quote per verdict |
 | `search` | Search the web for information on any topic |
 | `open` | Fetch and parse a web page into clean text |
 | `extract` | Extract structured claims from a page |
@@ -437,7 +437,7 @@ API responses include quota info when using a LastSearch key:
 
 | Method | Description |
 |--------|-------------|
-| `client.verify(text, sources=, context=, policy=)` | Verify before act: allow, correct or block, with a quote per verdict |
+| `client.verify(text, sources=, context=, policy=)` | Verify before act: allow, correct, escalate or block, with a quote per verdict |
 | `client.search(query)` | Search the web |
 | `client.open(url)` | Fetch and parse a page |
 | `client.extract(url, query=)` | Extract claims from a page |

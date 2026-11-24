@@ -123,7 +123,7 @@ Clients send `Authorization: Bearer <LASTSEARCH_HTTP_TOKEN>` with every request.
 
 | Tool | Description |
 |------|-------------|
-| `verify` | Verify before you act: check text or claims against the user's own documents and records (and the web when asked). Returns verified, contradicted, partial or unverifiable per claim, with the quote it rests on, and an overall allow, correct or block |
+| `verify` | Verify before you act: check text or claims against the user's own documents and records (and the web when asked). Returns verified, contradicted, partial or unverifiable per claim, with the quote it rests on, and an overall allow, correct, escalate or block |
 | `search` | Search the web via multi-provider search |
 | `open` | Fetch and parse a page into clean text |
 | `extract` | Extract structured knowledge from a page |

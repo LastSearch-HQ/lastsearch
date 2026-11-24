@@ -456,7 +456,7 @@ const Index = () => {
               <span className="text-muted-foreground">your agent acts.</span>
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground text-pretty">
-              New: pass what the agent is about to pay, send, sign or file, and the documents it should agree with. Get back allow, correct or block, with the exact quote each verdict rests on.
+              New: pass what the agent is about to pay, send, sign or file, and the documents it should agree with. Get back allow, correct, escalate or block, with the exact quote each verdict rests on.
             </p>
           </motion.div>
           <VerifyDemo />
