@@ -52,7 +52,7 @@ const Terms = () => {
           <section className="space-y-3">
             <h2 className="text-lg font-semibold">3. Accounts</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              You may call the API without an account (subject to demo rate limits). The website itself does not run queries. Creating an account gives you access to API key management, query history, and higher usage limits. You are responsible for maintaining the security of your account and API keys. You must be at least 16 years old (or the age of digital consent where you live, if higher) to create an account or use the Service. The Service is not directed at children, and we will delete any account we learn belongs to someone under that age.
+              Using the API needs a free API key, which needs an account. The website itself does not run queries. Creating an account gives you access to API key management, query history, and higher usage limits. You are responsible for maintaining the security of your account and API keys. You must be at least 16 years old (or the age of digital consent where you live, if higher) to create an account or use the Service. The Service is not directed at children, and we will delete any account we learn belongs to someone under that age.
             </p>
           </section>
 
@@ -62,7 +62,6 @@ const Terms = () => {
               <li>All API access requires a LastSearch API key (ls_xxx). Free keys include 100 premium queries/day.</li>
               <li>To create a key you provide your own Tavily and OpenRouter API keys, which are used to run your queries with those providers. Your use of them is also subject to those providers' terms.</li>
               <li>LastSearch API keys (ls_xxx) are personal and should not be shared publicly.</li>
-              <li>Demo access is limited to 1 query per hour per IP address.</li>
               <li>We reserve the right to revoke API keys that are abused or used in violation of these terms.</li>
             </ul>
           </section>
@@ -85,7 +84,7 @@ const Terms = () => {
             <h2 className="text-lg font-semibold">6. Your Content and Shared Pages</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               You keep whatever rights you have in the queries and documents you submit. You give us a licence to store, process and display them to
-              operate the Service as described in these Terms and the Privacy Policy. Every result has an ID that is returned with the answer; anyone with that ID can retrieve
+              operate the Service as described in these Terms and the Privacy Policy. Every result has an ID that is returned with the answer; anyone with that ID and an API key can retrieve
               the result through the API until you delete the result or your data, or ask us to remove it. The website no longer shows result or session pages. Research sessions are private until you share them; a
               session share ID works until you revoke it (<code className="text-xs bg-secondary px-1 py-0.5 rounded">DELETE /session/:id/share</code>), delete the session, or delete your data. Shared results contain short quotations from third-party web sources,
               each attributed and linked to its origin.

@@ -259,9 +259,7 @@ result = await async_client.answer("query")
 
 ## Authentication
 
-Two options:
-1. **LastSearch API Key**: Get a `ls_xxx` key from the dashboard — usage tracked per key
-2. **Demo mode** (API only): No auth needed — 1 query/hour per IP
+Every request needs a LastSearch API key. Get a free `ls_xxx` key from the dashboard; usage is tracked per key.
 
 ## Self-Hosting
 

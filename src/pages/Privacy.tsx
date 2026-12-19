@@ -109,7 +109,7 @@ const Privacy = () => {
                 depth, client type). For signed-in users these are linked to your account and shown in your history. Please do not put personal
                 data about yourself or others into queries; we treat query text as content, not as a profile. <B>Legal basis:</B> contract (providing
                 the service) and our legitimate interest in improving verification accuracy, as described under "How query data improves the
-                service". <B>Retention:</B> while your account is active, or until you delete the result or your data. Queries made without an account
+                service". <B>Retention:</B> while your account is active, or until you delete the result or your data. Queries made without an account before 19 December 2026, when a key became required,
                 are stored without an account link and are kept until we remove them; you can ask us to delete a specific result by sending its
                 ID.
               </P>
@@ -117,7 +117,7 @@ const Privacy = () => {
             <div className="space-y-2">
               <H3>Usage and technical data</H3>
               <P>
-                Your IP address is used to enforce rate limits (for example 1 demo query per hour without an account) and is held in our cache
+                Your IP address is used to enforce rate limits and is held in our cache
                 for at most one hour for that purpose. Our hosting provider keeps request logs (IP address, user agent, time, path) for a short
                 period for security and debugging, never more than 30 days. <B>Legal basis:</B> legitimate interest in keeping the service secure
                 and available.

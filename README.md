@@ -357,7 +357,6 @@ All API access requires a LastSearch API key (`ls_xxx`). Sign up for free at [la
 |--------|-----|-------------|--------|
 | **LastSearch API Key** (Free) | `Authorization: Bearer ls_xxx` | Full premium — semantic verification, multi-provider, multi-pass consistency | Generous quota with graceful fallback |
 | **Hosted for teams** (interest form) | — | — | An interest form, not a paid plan: interested in a hosted version for teams? [Register interest](https://lastsearch.ai/#waitlist). There are no paid plans today; LastSearch is free. |
-| **Demo** (API, no key) | No auth needed | Keyword verification | 1 query/hour per IP |
 
 The free tier includes 100 premium queries/day (or ~33 deep queries/day at 3x cost each). When the quota is reached, queries gracefully fall back to keyword verification (or deep falls back to thorough) — still works, just basic matching. Quota resets every 24 hours.
 
@@ -403,7 +402,7 @@ API responses include quota info when using a LastSearch key:
 | `POST /session/:id/recall` | Query session knowledge without new search |
 | `GET /session/:id/knowledge` | Export all session claims |
 | `POST /session/:id/share` | Share a session publicly (returns shareId) |
-| `GET /session/share/:shareId` | View a shared session (public, no auth) |
+| `GET /session/share/:shareId` | View a shared session (API key required) |
 | `POST /session/share/:shareId/fork` | Fork a shared session into your account |
 | `GET /session/:id` | Get session details |
 | `GET /sessions` | List your sessions (authenticated) |

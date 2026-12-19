@@ -415,7 +415,7 @@ function registerTools(server: McpServer) {
       return {
         content: [{
           type: "text",
-          text: JSON.stringify({ shareId: result.shareId, url: shareUrl, message: "Session shared. Anyone with this ID can read it through the API or fork it with session_fork." }, null, 2),
+          text: JSON.stringify({ shareId: result.shareId, url: shareUrl, message: "Session shared. Anyone with this ID and a LastSearch key can read it through the API or fork it with session_fork." }, null, 2),
         }],
       };
     }
