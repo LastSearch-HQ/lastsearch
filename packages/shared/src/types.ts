@@ -306,3 +306,75 @@ export type PremiumQuota = {
 export type ApiResponse<T> =
   | { success: true; result: T; quota?: PremiumQuota; disclaimer?: string }
   | { success: false; error: string };
+
+// ─── verify-before-act ───────────────────────────────────────────────
+export type VerifyVerdict = "verified" | "contradicted" | "unverifiable" | "partial";
+export type VerifyDecision = "allow" | "correct" | "escalate" | "block";
+
+export interface VerifySourceRef {
+  title: string;
+  /** The URL for a web source, or the caller's source id for a private one. */
+  url_or_doc_id: string;
+  /** The words the verdict rests on, as they appear in the source. */
+  quote: string;
+  retrieved_at: string;
+  locator?: string;
+  /** "verbatim": a span of the source text. "field": one field of a structured record, named by `locator`. */
+  quote_kind?: "verbatim" | "field";
+}
+
+export interface VerifyCheck {
+  kind: string;
+  claim_value?: string;
+  outcome: "supported" | "contradicted" | "partial" | "unverifiable";
+  detail: string;
+  correct_value?: string;
+  source?: VerifySourceRef;
+  more_sources?: VerifySourceRef[];
+  confidence: number;
+}
+
+export interface VerifyClaimResult {
+  id: string;
+  claim: string;
+  verdict: VerifyVerdict;
+  correct_value?: string;
+  sources: VerifySourceRef[];
+  /** 0–1. An algorithmic estimate of how firmly the evidence binds to the claim, not a probability of truth. */
+  confidence: number;
+  reason: string;
+  high_stakes: boolean;
+  checks: VerifyCheck[];
+  checked_against: "sources" | "web" | "none";
+}
+
+export interface VerifyPolicy {
+  high_stakes: { block_on: VerifyVerdict[]; escalate_on: VerifyVerdict[] };
+  default: { block_on: VerifyVerdict[]; escalate_on: VerifyVerdict[] };
+  correct_on: VerifyVerdict[];
+  min_confidence: number;
+  /** Actions the server always treats as high stakes. Set by the server, not by requests. */
+  high_stakes_actions: string[];
+}
+
+export interface VerifyResult {
+  decision: VerifyDecision;
+  decision_reasons: Array<{ claim_id: string; verdict: VerifyVerdict; rule: string }>;
+  corrections: Array<{ claim_id: string; claim: string; correct_value?: string; reason: string }>;
+  claims: VerifyClaimResult[];
+  summary: { claims: number; verified: number; contradicted: number; partial: number; unverifiable: number };
+  policy: VerifyPolicy;
+  warnings: Array<{ source_id: string; kind: string; detail: string }>;
+  audit: {
+    record: Record<string, unknown>;
+    canonical: string;
+    hash: string;
+    hash_algorithm: "sha256";
+    signature: string | null;
+    signed: boolean;
+    algorithm: "ed25519";
+    key_id: string | null;
+  };
+  engine: { version: string; checks: string[] };
+  duration_ms: number;
+}

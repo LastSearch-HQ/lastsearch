@@ -139,10 +139,6 @@ const Recipes = () => {
             <img src="/logo.svg" alt="Home" className="w-4 h-4 sm:hidden" />
             <span className="hidden sm:inline">Home</span>
           </Button>
-          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" onClick={() => navigate("/playground")}>
-            <Terminal className="w-4 h-4 sm:hidden" />
-            <span className="hidden sm:inline">Playground</span>
-          </Button>
           <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" onClick={() => navigate("/developers")}>
             <Code2 className="w-4 h-4 sm:hidden" />
             <span className="hidden sm:inline">Developers</span>
@@ -377,9 +373,9 @@ const Recipes = () => {
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </Button>
-              <Button variant="outline" className="gap-2" onClick={() => navigate("/playground")}>
+              <Button variant="outline" className="gap-2" onClick={() => navigate("/docs")}>
                 <Terminal className="w-3.5 h-3.5" />
-                Try Playground
+                Read the docs
               </Button>
             </div>
           </motion.div>

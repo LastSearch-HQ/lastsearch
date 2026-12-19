@@ -30,6 +30,7 @@ from .models import (
     SearchResult,
     Session,
     SessionAskResult,
+    VerifyResult,
 )
 
 DEFAULT_BASE_URL = "https://lastsearch.ai/api"
@@ -45,6 +46,39 @@ DISCLAIMER = (
     "Verify critical information from authoritative primary sources before acting. "
     "See https://lastsearch.ai/terms"
 )
+
+VERIFY_DISCLAIMER = (
+    "Automated check, for information only. \"Verified\" means the claim matched the quoted source; it does not mean the source is right or that the action is safe. Verdicts and confidence values are produced by rules and models and can be wrong. Not financial, medical, legal or professional advice. Keep human review for payments, filings and clinical decisions. See https://lastsearch.ai/terms"
+)
+
+
+def _verify_body(
+    text: str | None,
+    claims: list | None,
+    sources: list | None,
+    web: bool | None,
+    context: dict | None,
+    policy: dict | None,
+    depth: str | None,
+) -> dict[str, Any]:
+    if not (text and text.strip()) and not claims:
+        raise ValueError("Provide text or claims")
+    body: dict[str, Any] = {}
+    if text:
+        body["text"] = text
+    if claims:
+        body["claims"] = claims
+    if sources:
+        body["sources"] = [s.model_dump(exclude_none=True) if hasattr(s, "model_dump") else s for s in sources]
+    if web is not None:
+        body["web"] = web
+    if context:
+        body["context"] = context
+    if policy:
+        body["policy"] = policy
+    if depth:
+        body["depth"] = depth
+    return body
 
 
 def _build_headers(api_key: str) -> dict[str, str]:
@@ -224,6 +258,54 @@ class LastSearch:
         """Compare raw LLM answer vs evidence-backed answer."""
         data = self._post("/browse/compare", {"query": query})
         return CompareResult(**data)
+
+    def verify(
+        self,
+        text: str | None = None,
+        *,
+        claims: list | None = None,
+        sources: list | None = None,
+        web: bool | None = None,
+        context: dict | None = None,
+        policy: dict | None = None,
+        depth: str | None = None,
+    ) -> VerifyResult:
+        """Verify before you act.
+
+        Checks what an agent is about to act on against your own documents and
+        records (and the public web when asked), and returns a decision:
+        allow, correct, escalate or block.
+
+        Args:
+            text: Free text about to be acted on or sent. Each checkable
+                sentence becomes a claim. Give text or claims.
+            claims: Claims to check as given: strings, or dicts with
+                ``text`` and optional ``id`` / ``high_stakes``.
+            sources: What to check against: ``VerifySource`` objects or dicts
+                with ``id`` and ``content`` (text, markdown, CSV, JSON string),
+                ``records`` (JSON) or ``content_base64`` (a text PDF). Used for
+                this request only; not stored.
+            web: Also check the public web for claims the sources do not
+                settle. Default: only when no sources are given.
+            context: ``action``, ``high_stakes`` (every claim is high-stakes),
+                ``timezone`` (IANA name, for dates) and ``currency``.
+            policy: Make the decision rules stricter for this call. It can
+                add rules and can never remove the server's. Default: block
+                when a high-stakes claim is contradicted; escalate to a
+                person when a high-stakes claim is unverifiable; correct when
+                any claim is contradicted or partial.
+            depth: Depth of the web check when the web is used.
+
+        Returns:
+            VerifyResult with ``decision``, per-claim ``verdict``, ``sources``
+            (each with the quote the verdict rests on), ``correct_value``,
+            ``confidence``, ``reason``, an ``audit`` record and ``disclaimer``.
+
+        A verdict of "unverifiable" means the sources do not settle the claim.
+        Do not treat it as true.
+        """
+        data = self._post("/verify", _verify_body(text, claims, sources, web, context, policy, depth))
+        return VerifyResult(**data, disclaimer=VERIFY_DISCLAIMER)
 
     def verify_document(
         self,
@@ -463,7 +545,7 @@ class SessionClient:
         share_id = data.get("shareId", "")
         return {
             "share_id": share_id,
-            "url": f"https://lastsearch.ai/session/share/{share_id}",
+            "url": f"https://lastsearch.ai/api/session/share/{share_id}",
         }
 
     def delete(self) -> None:
@@ -606,6 +688,21 @@ class AsyncLastSearch:
         data = await self._post("/browse/compare", {"query": query})
         return CompareResult(**data)
 
+    async def verify(
+        self,
+        text: str | None = None,
+        *,
+        claims: list | None = None,
+        sources: list | None = None,
+        web: bool | None = None,
+        context: dict | None = None,
+        policy: dict | None = None,
+        depth: str | None = None,
+    ) -> VerifyResult:
+        """Verify before you act. See the sync client for details."""
+        data = await self._post("/verify", _verify_body(text, claims, sources, web, context, policy, depth))
+        return VerifyResult(**data, disclaimer=VERIFY_DISCLAIMER)
+
     async def verify_document(
         self,
         text: str | None = None,
@@ -746,7 +843,7 @@ class AsyncSessionClient:
         share_id = data.get("shareId", "")
         return {
             "share_id": share_id,
-            "url": f"https://lastsearch.ai/session/share/{share_id}",
+            "url": f"https://lastsearch.ai/api/session/share/{share_id}",
         }
 
     async def delete(self) -> None:

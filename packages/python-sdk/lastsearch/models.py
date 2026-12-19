@@ -282,3 +282,113 @@ class RecallResult(BaseModel):
     session: dict
     entries: list[KnowledgeEntry]
     count: int
+
+
+# ─── verify-before-act ───────────────────────────────────────────────
+
+
+class VerifySource(BaseModel):
+    """One document or record set to check against. Used for the request only; not stored by LastSearch."""
+
+    id: str
+    title: str | None = None
+    type: Literal["text", "markdown", "csv", "json", "pdf"] | None = None
+    content: str | None = None
+    records: object | None = None
+    content_base64: str | None = None
+
+    @classmethod
+    def from_file(cls, path: str, *, id: str | None = None, title: str | None = None) -> "VerifySource":
+        """Read a local file as a source: .json, .csv, .md, .txt (text) or .pdf (text PDFs only)."""
+        import base64
+        import json
+        import os
+
+        name = os.path.basename(path)
+        ext = os.path.splitext(name)[1].lower()
+        sid = id or name
+        if ext == ".pdf":
+            with open(path, "rb") as f:
+                return cls(id=sid, title=title or name, type="pdf", content_base64=base64.b64encode(f.read()).decode("ascii"))
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        if ext == ".json":
+            return cls(id=sid, title=title or name, type="json", records=json.loads(text))
+        kind = {".csv": "csv", ".md": "markdown", ".markdown": "markdown"}.get(ext, "text")
+        return cls(id=sid, title=title or name, type=kind, content=text)
+
+
+class VerifySourceRef(BaseModel):
+    """Where a verdict comes from: the quote and the place it was read."""
+
+    title: str
+    url_or_doc_id: str
+    quote: str
+    retrieved_at: str
+    locator: str | None = None
+    quote_kind: Literal["verbatim", "field"] | None = None
+
+
+class VerifyCheck(BaseModel):
+    kind: str
+    claim_value: str | None = None
+    outcome: Literal["supported", "contradicted", "partial", "unverifiable"]
+    detail: str
+    correct_value: str | None = None
+    source: VerifySourceRef | None = None
+    more_sources: list[VerifySourceRef] | None = None
+    confidence: float = Field(ge=0, le=1)
+
+
+class VerifyClaim(BaseModel):
+    id: str
+    claim: str
+    verdict: Literal["verified", "contradicted", "unverifiable", "partial"]
+    correct_value: str | None = None
+    sources: list[VerifySourceRef] = []
+    confidence: float = Field(ge=0, le=1)
+    reason: str
+    high_stakes: bool = False
+    checks: list[VerifyCheck] = []
+    checked_against: Literal["sources", "web", "none"] = "none"
+
+
+class VerifyPolicy(BaseModel):
+    high_stakes: dict[str, list[str]]
+    default: dict[str, list[str]]
+    correct_on: list[str]
+    min_confidence: float = 0
+    high_stakes_actions: list[str] = []
+
+
+class VerifyAudit(BaseModel):
+    """Hashes, verdicts and timings for this call. Signed when the service has a signing key."""
+
+    record: dict
+    canonical: str
+    hash: str
+    hash_algorithm: str = "sha256"
+    signature: str | None = None
+    signed: bool = False
+    algorithm: str = "ed25519"
+    key_id: str | None = None
+
+
+class VerifyResult(BaseModel):
+    decision: Literal["allow", "correct", "escalate", "block"]
+    decision_reasons: list[dict] = []
+    corrections: list[dict] = []
+    claims: list[VerifyClaim] = []
+    summary: dict[str, int] = {}
+    policy: VerifyPolicy | None = None
+    warnings: list[dict] = []
+    audit: VerifyAudit | None = None
+    engine: dict = {}
+    duration_ms: float = 0
+    disclaimer: str = ""
+
+    @property
+    def allowed(self) -> bool:
+        """True only when the decision is "allow"."""
+        return self.decision == "allow"
+

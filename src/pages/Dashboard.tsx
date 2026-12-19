@@ -235,10 +235,9 @@ const Dashboard = () => {
                   {history.map((item) => {
                     const Icon = TOOL_ICONS[item.tool] || Sparkles;
                     return (
-                      <button
+                      <div
                         key={item.id}
-                        onClick={() => navigate(`/share/${encodeURIComponent(item.id)}`)}
-                        className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-muted/30 transition-colors w-full text-left cursor-pointer"
+                        className="flex items-center gap-3 p-2.5 rounded-lg w-full text-left"
                       >
                         <Icon className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                         <span className="text-sm truncate flex-1">{item.query}</span>
@@ -248,7 +247,7 @@ const Dashboard = () => {
                         <span className="text-[10px] text-muted-foreground shrink-0 w-16 text-right">
                           {timeAgo(item.created_at)}
                         </span>
-                      </button>
+                      </div>
                     );
                   })}
                 </div>

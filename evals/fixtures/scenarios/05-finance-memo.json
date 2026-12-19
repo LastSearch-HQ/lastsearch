@@ -1,0 +1,34 @@
+{
+  "id": "05-finance-memo",
+  "title": "Finance memo: +42% written where the filing says +24%, and a non-GAAP margin left unlabelled",
+  "request": {
+    "text": "Northwind revenue grew 42% year over year in the quarter. Operating margin was 26.5%. Revenue was $412.6 million.",
+    "context": {
+      "action": "send_investment_memo"
+    },
+    "sources": [
+      {
+        "id": "northwind-10q",
+        "title": "Northwind Corp. Form 10-Q, quarter ended September 30, 2026",
+        "type": "text",
+        "content": "Total revenue was $412.6 million, an increase of 24% compared to the prior year quarter.\nGAAP operating margin was 18.2%.\nNon-GAAP operating margin was 26.5%.\nNet income was $51.3 million."
+      }
+    ]
+  },
+  "expect": {
+    "decision": "correct",
+    "claims": [
+      {
+        "verdict": "contradicted",
+        "correct_value_contains": "24%"
+      },
+      {
+        "verdict": "partial",
+        "correct_value_contains": "18.2%"
+      },
+      {
+        "verdict": "verified"
+      }
+    ]
+  }
+}

@@ -88,10 +88,6 @@ const Docs = () => {
           </div>
         </div>
         <div className="flex items-center gap-1 sm:gap-2">
-          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" onClick={() => navigate("/playground")}>
-            <Terminal className="w-4 h-4 sm:hidden" />
-            <span className="hidden sm:inline">Playground</span>
-          </Button>
           <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" onClick={() => navigate("/developers")}>
             <Code2 className="w-4 h-4 sm:hidden" />
             <span className="hidden sm:inline">Developers</span>
@@ -376,13 +372,13 @@ Then: "How is entanglement used in computing?" — prior findings are recalled a
 
             <h4 className="text-sm font-semibold text-foreground pt-2">Sharing & Forking</h4>
             <p>
-              Sessions can be shared publicly and forked by other agents or humans.
-              One agent builds up research, shares the link, another agent forks it and continues — enabling <strong className="text-foreground">collaborative, multi-agent research</strong>.
+              Sessions can be shared by ID and forked by other agents through the API.
+              One agent builds up research, shares the ID, another agent forks it and continues — enabling <strong className="text-foreground">collaborative, multi-agent research</strong>.
             </p>
 
             <CodeBlock label="Python SDK">{`# Share a session
 share = session.share()
-print(share.url)  # https://lastsearch.ai/session/share/abc123def456
+print(share.share_id)  # abc123def456
 
 # Another agent forks and continues
 forked = client.fork_session(share.share_id)
@@ -394,15 +390,16 @@ curl -X POST https://lastsearch.ai/api/session/abc123/share \\
   -H "Authorization: Bearer ls_xxx"
 # Returns: { "shareId": "abc123def456" }
 
-# View shared session (public, no auth)
-curl https://lastsearch.ai/api/session/share/abc123def456
+# View shared session (API key required)
+curl https://lastsearch.ai/api/session/share/abc123def456 \\
+  -H "X-API-Key: ls_xxx"
 
 # Fork into your account
 curl -X POST https://lastsearch.ai/api/session/share/abc123def456/fork \\
   -H "Authorization: Bearer ls_xxx"`}</CodeBlock>
 
             <CodeBlock label="MCP">{`Ask Claude: "Share my quantum-research session"
-→ Returns a share URL
+→ Returns a share ID
 
 Another agent: "Fork the shared session abc123def456"
 → Creates a copy with all knowledge, ready to continue`}</CodeBlock>
@@ -580,7 +577,7 @@ Another agent: "Fork the shared session abc123def456"
                   <tr><td className="py-2 pr-4 font-mono text-accent">POST /session/:id/recall</td><td className="py-2">Query session knowledge without new search</td></tr>
                   <tr><td className="py-2 pr-4 font-mono text-accent">GET /session/:id/knowledge</td><td className="py-2">Export all session claims</td></tr>
                   <tr><td className="py-2 pr-4 font-mono text-accent">POST /session/:id/share</td><td className="py-2">Share a session publicly (returns shareId)</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /session/share/:shareId</td><td className="py-2">View a shared session (public, no auth)</td></tr>
+                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /session/share/:shareId</td><td className="py-2">View a shared session (API key required)</td></tr>
                   <tr><td className="py-2 pr-4 font-mono text-accent">POST /session/share/:shareId/fork</td><td className="py-2">Fork a shared session into your account</td></tr>
                   <tr><td className="py-2 pr-4 font-mono text-accent">GET /session/:id</td><td className="py-2">Get session details</td></tr>
                   <tr><td className="py-2 pr-4 font-mono text-accent">GET /sessions</td><td className="py-2">List your sessions (authenticated)</td></tr>
@@ -661,7 +658,6 @@ result = tool.invoke({"query": "What is quantum computing?", "depth": "thorough"
                 <tbody className="divide-y divide-border/50">
                   <tr><td className="py-2 pr-4">API Key (Free)</td><td className="py-2 pr-4"><code className="bg-secondary px-1 rounded">Authorization: Bearer ls_xxx</code></td><td className="py-2">100 queries/day + sessions</td></tr>
                   <tr><td className="py-2 pr-4">Hosted for teams (interest form)</td><td className="py-2 pr-4">—</td><td className="py-2">Interested in a hosted version for teams? Register interest. There are no paid plans today; LastSearch is free.</td></tr>
-                  <tr><td className="py-2 pr-4">Demo</td><td className="py-2 pr-4">No auth</td><td className="py-2">1 query/hour per IP</td></tr>
                 </tbody>
               </table>
             </div>

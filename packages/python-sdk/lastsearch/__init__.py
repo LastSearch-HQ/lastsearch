@@ -1,6 +1,6 @@
 """LastSearch — Reliable research infrastructure for AI agents."""
 
-from .client import DISCLAIMER, AsyncLastSearch, LastSearch
+from .client import DISCLAIMER, VERIFY_DISCLAIMER, AsyncLastSearch, LastSearch
 from .exceptions import (
     AuthenticationError,
     LastSearchError,
@@ -32,9 +32,24 @@ from .models import (
     Session,
     SessionAskResult,
     TraceStep,
+    VerifyAudit,
+    VerifyCheck,
+    VerifyClaim,
+    VerifyPolicy,
+    VerifyResult,
+    VerifySource,
+    VerifySourceRef,
 )
 
 __all__ = [
+    "VERIFY_DISCLAIMER",
+    "VerifyAudit",
+    "VerifyCheck",
+    "VerifyClaim",
+    "VerifyPolicy",
+    "VerifyResult",
+    "VerifySource",
+    "VerifySourceRef",
     "LastSearch",
     "AsyncLastSearch",
     "LastSearchError",
@@ -68,4 +83,4 @@ __all__ = [
     "DISCLAIMER",
 ]
 
-__version__ = "1.3.2"
+__version__ = "1.4.0"

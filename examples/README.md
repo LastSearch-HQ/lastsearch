@@ -8,6 +8,14 @@ Agent recipes and tutorials showing how to use LastSearch as the research layer 
 pip install lastsearch
 ```
 
+## Verify before act
+
+Check what an agent is about to act on against your own documents and records, and get allow, correct, escalate or block.
+
+| Example | Description |
+|---------|-------------|
+| [verify-before-act/](verify-before-act/) | Quickstart ("block a bad payment in 5 minutes") and six runnable checks: invoice fraud, contract renewal, support refund, legal citations, finance memo, prior authorization |
+
 ## Agent Recipes
 
 Quick single-file examples to get started fast.

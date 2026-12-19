@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { SEO } from "@/components/SEO";
 import { motion, AnimatePresence } from "framer-motion";
@@ -10,83 +10,25 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EvidenceFlow } from "@/components/EvidenceFlow";
+import { VerifyDemo } from "@/components/VerifyDemo";
+import { VERIFY_ORDER, VERIFY_MEASURED } from "@/lib/verifyCopy";
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import { LoginModal } from "@/components/LoginModal";
 import { UserMenu } from "@/components/UserMenu";
 import { useAuth } from "@/contexts/AuthContext";
-import { useTypewriter } from "@/hooks/useTypewriter";
-import { DepthToggle, isDepthBlocked } from "@/components/DepthToggle";
-import { ClarityToggle, isClarityBlocked } from "@/components/ClarityToggle";
-import { saveRecentQuery } from "@/components/SearchInput";
-
-const TYPEWRITER_QUERIES = [
-  "How does quantum computing work?",
-  "Is nuclear energy safe?",
-  "Verify candidate claims on this resume",
-  "How does RAG improve LLMs?",
-  "Kubernetes vs Docker Swarm?",
-];
-
-// ── Autocomplete suggestions for landing page ──────────────────────
-
-const API_BASE = import.meta.env.VITE_API_URL || "/api";
-const RECENT_KEY = "lastsearch_recent_queries";
-function getRecentQueries(): string[] {
-  try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch { return []; }
-}
-
-const suggestCache = new Map<string, string[]>();
-async function fetchSuggestionsLanding(q: string): Promise<string[]> {
-  const key = q.trim().toLowerCase();
-  if (suggestCache.has(key)) return suggestCache.get(key)!;
-  try {
-    const res = await fetch(`${API_BASE}/browse/suggest?q=${encodeURIComponent(q.trim())}`, { signal: AbortSignal.timeout(2000) });
-    if (!res.ok) return [];
-    const data = await res.json();
-    const results = (data.result || []) as string[];
-    suggestCache.set(key, results);
-    if (suggestCache.size > 200) { const first = suggestCache.keys().next().value; if (first) suggestCache.delete(first); }
-    return results;
-  } catch { return []; }
-}
-
-type SuggestionItem = { text: string; type: "recent" | "suggest" };
-
-function buildLandingSuggestions(input: string, apiResults: string[]): SuggestionItem[] {
-  const q = input.trim().toLowerCase();
-  const suggestions: SuggestionItem[] = [];
-  const seen = new Set<string>();
-  const add = (text: string, type: SuggestionItem["type"]) => {
-    const key = text.toLowerCase();
-    if (!seen.has(key) && key !== q) { seen.add(key); suggestions.push({ text, type }); }
-  };
-  const recent = getRecentQueries();
-  if (!q) {
-    for (const r of recent.slice(0, 5)) add(r, "recent");
-  } else {
-    for (const r of recent) { if (r.toLowerCase().includes(q)) add(r, "recent"); }
-    for (const s of apiResults) add(s, "suggest");
-  }
-  return suggestions.slice(0, 8);
-}
 
 const Index = () => {
-  const [query, setQuery] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
   const [waitlistEmail, setWaitlistEmail] = useState("");
   const [waitlistStatus, setWaitlistStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [waitlistMessage, setWaitlistMessage] = useState("");
   const navigate = useNavigate();
-  const typedText = useTypewriter(TYPEWRITER_QUERIES);
   const { user, loading: authLoading } = useAuth();
   const [loginOpen, setLoginOpen] = useState(false);
-  const [depth, setDepth] = useState<"fast" | "thorough" | "deep">("fast");
-  const [clarityEnabled, setClarityEnabled] = useState(false);
   const [activeUseCase, setActiveUseCase] = useState(0);
   const [activeTool, setActiveTool] = useState<number | null>(null);
-  const [searchFocused, setSearchFocused] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 640px)");
@@ -95,29 +37,6 @@ const Index = () => {
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, []);
-  const [selectedSuggestion, setSelectedSuggestion] = useState(-1);
-  const [apiSuggestions, setApiSuggestions] = useState<string[]>([]);
-  // Dropdown close handled by onBlur + setTimeout
-  const suggestDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Debounced fetch from suggest API
-  useEffect(() => {
-    const q = query.trim();
-    if (q.length < 2) { setApiSuggestions([]); return; }
-    if (suggestDebounceRef.current) clearTimeout(suggestDebounceRef.current);
-    suggestDebounceRef.current = setTimeout(() => {
-      fetchSuggestionsLanding(q).then(setApiSuggestions);
-    }, 150);
-    return () => { if (suggestDebounceRef.current) clearTimeout(suggestDebounceRef.current); };
-  }, [query]);
-
-  const searchSuggestions = buildLandingSuggestions(query, apiSuggestions);
-  const showSuggestions = searchFocused && searchSuggestions.length > 0;
-
-  useEffect(() => {
-    setSelectedSuggestion(-1);
-  }, [query, searchFocused]);
-
   const handleProWaitlist = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
     if (user) {
@@ -127,17 +46,6 @@ const Index = () => {
       if (el) el.scrollIntoView({ behavior: "smooth" });
     }
   }, [user, navigate]);
-
-  const handleSearch = (q?: string) => {
-    const searchQuery = q || query;
-    if (!searchQuery.trim()) return;
-    saveRecentQuery(searchQuery.trim());
-    // Auto-downgrade deep → thorough when user can't access deep mode
-    const effectiveDepth = isDepthBlocked(depth, !!user, null) ? "thorough" : depth;
-    const depthParam = effectiveDepth !== "fast" ? `&depth=${effectiveDepth}` : "";
-    const clarityParam = clarityEnabled && !isClarityBlocked(!!user, null) ? "&clarity=true" : "";
-    navigate(`/results?q=${encodeURIComponent(searchQuery.trim())}${depthParam}${clarityParam}`);
-  };
 
   const handleWaitlist = async () => {
     if (!waitlistEmail.trim() || !/\S+@\S+\.\S+/.test(waitlistEmail)) return;
@@ -163,11 +71,6 @@ const Index = () => {
     }
   };
 
-  const handleCompare = () => {
-    if (!query.trim()) return;
-    navigate(`/compare?q=${encodeURIComponent(query.trim())}`);
-  };
-
   const copyText = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
     setCopied(id);
@@ -180,9 +83,9 @@ const Index = () => {
       canonical="/"
       structuredData={{
         "@context": "https://schema.org",
-        "@type": "WebApplication",
+        "@type": "SoftwareApplication",
         "name": "LastSearch",
-        "description": "Research infrastructure for AI agents. Real-time web search with citations and estimated confidence scores.",
+        "description": "Open-source package for AI agents: checks a draft against your own documents before the agent acts, and researches the web with citations and estimated confidence scores.",
         "url": "https://lastsearch.ai",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
@@ -206,8 +109,8 @@ const Index = () => {
         </button>
         <div className="flex items-center gap-1 sm:gap-2">
           {/* Desktop nav links */}
-          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs hidden sm:inline-flex" onClick={() => navigate("/playground")}>
-            Playground
+          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs hidden sm:inline-flex" onClick={() => navigate("/verify")}>
+            Verify
           </Button>
           <Button variant="ghost" size="sm" className="text-muted-foreground text-xs hidden sm:inline-flex" onClick={() => navigate("/docs")}>
             Docs
@@ -236,7 +139,7 @@ const Index = () => {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuItem onClick={() => navigate("/playground")}>Playground</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate("/verify")}>Verify</DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate("/docs")}>Docs</DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate("/developers")}>Developers</DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate("/recipes")}>Recipes</DropdownMenuItem>
@@ -289,142 +192,39 @@ const Index = () => {
         >
           <div className="space-y-4">
             <h1 className="text-5xl sm:text-6xl md:text-8xl font-bold tracking-tighter leading-[1.02] text-balance">
-              Research Infra
+              Check it before
               <br />
-              for AI Agents
+              your agent acts.
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto text-pretty">
-              Real-time web search that checks answers against the sources it finds, with citations and an estimated confidence score. MCP, Python SDK &amp; REST API.
+              An open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents, and researches the web with the sources shown.
             </p>
           </div>
 
-          {/* Search with autocomplete */}
-          <div className="relative max-w-2xl mx-auto">
-            <div className="relative group">
-              {isDepthBlocked(depth, !!user, null) ? (
-                <>
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple-400 z-10" />
-                  <div
-                    className="w-full h-14 pl-12 pr-16 sm:pr-36 bg-purple-500/5 border border-purple-500/30 rounded-xl flex items-center cursor-pointer"
-                    onClick={() => setLoginOpen(true)}
-                  >
-                    <span className="text-purple-400 text-sm">Sign in to unlock Deep mode</span>
-                  </div>
-                  <Button
-                    onClick={() => setLoginOpen(true)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-purple-500/20 text-purple-400 hover:bg-purple-500/30 rounded-lg px-3 sm:px-4 h-10 text-sm font-semibold gap-2 z-10 border border-purple-500/30"
-                  >
-                    <LogIn className="w-4 h-4" />
-                    <span className="hidden sm:inline">Sign In</span>
-                  </Button>
-                </>
-              ) : clarityEnabled && isClarityBlocked(!!user, null) ? (
-                <>
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-amber-400 z-10" />
-                  <div
-                    className="w-full h-14 pl-12 pr-16 sm:pr-36 bg-amber-500/5 border border-amber-500/30 rounded-xl flex items-center cursor-pointer"
-                    onClick={() => setLoginOpen(true)}
-                  >
-                    <span className="text-amber-400 text-sm">Clarity rewrites prompts to help reduce hallucinations — requires a LastSearch key, sign in to use it</span>
-                  </div>
-                  <Button
-                    onClick={() => setLoginOpen(true)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-amber-500/20 text-amber-400 hover:bg-amber-500/30 rounded-lg px-3 sm:px-4 h-10 text-sm font-semibold gap-2 z-10 border border-amber-500/30"
-                  >
-                    <LogIn className="w-4 h-4" />
-                    <span className="hidden sm:inline">Sign In</span>
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-accent transition-colors z-10" />
-                  {!query && !searchFocused && (
-                    <div className="absolute left-12 right-16 sm:right-36 top-1/2 -translate-y-1/2 text-left text-muted-foreground text-sm sm:text-base pointer-events-none select-none truncate">
-                      {typedText}<span className="animate-pulse">|</span>
-                    </div>
-                  )}
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    onFocus={() => setSearchFocused(true)}
-                    onBlur={() => setTimeout(() => setSearchFocused(false), 200)}
-                    onKeyDown={(e) => {
-                      if (showSuggestions) {
-                        if (e.key === "ArrowDown") { e.preventDefault(); setSelectedSuggestion((prev) => Math.min(prev + 1, searchSuggestions.length - 1)); }
-                        else if (e.key === "ArrowUp") { e.preventDefault(); setSelectedSuggestion((prev) => Math.max(prev - 1, -1)); }
-                        else if (e.key === "Enter") {
-                          e.preventDefault();
-                          if (selectedSuggestion >= 0) { const s = searchSuggestions[selectedSuggestion].text; setQuery(s); handleSearch(s); }
-                          else { handleSearch(); }
-                          setSearchFocused(false);
-                        }
-                        else if (e.key === "Escape") { setSearchFocused(false); }
-                      } else if (e.key === "Enter") {
-                        handleSearch();
-                      }
-                    }}
-                    placeholder={searchFocused ? "Ask a research question…" : ""}
-                    aria-label="Search query"
-                    aria-autocomplete="list"
-                    aria-expanded={showSuggestions}
-                    className={`liquid-glass-strong w-full h-14 pl-12 pr-16 sm:pr-36 text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent/50 transition-all text-base ${showSuggestions ? "rounded-t-xl rounded-b-none border-b-transparent" : "rounded-xl"}`}
-                  />
-                  <Button
-                    onClick={() => handleSearch()}
-                    disabled={!query.trim()}
-                    className="liquid-glass-accent absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-3 sm:px-4 h-10 text-sm font-semibold gap-2 z-10"
-                  >
-                    <span className="hidden sm:inline">Search</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Button>
-                </>
-              )}
-            </div>
-            {/* Autocomplete dropdown */}
-            <AnimatePresence>
-              {showSuggestions && (
-                <motion.div
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.15 }}
-                  className="liquid-glass-strong absolute z-50 w-full border-t-0 rounded-b-xl overflow-hidden"
-                >
-                  {searchSuggestions.map((item, i) => (
-                    <button
-                      key={`${item.type}-${i}-${item.text}`}
-                      onMouseDown={() => { setQuery(item.text); handleSearch(item.text); setSearchFocused(false); }}
-                      onMouseEnter={() => setSelectedSuggestion(i)}
-                      className={`flex items-center gap-3 w-full px-5 py-3 text-left text-sm transition-colors ${i === selectedSuggestion ? "bg-accent/10 text-accent" : "text-foreground hover:bg-muted/50"}`}
-                    >
-                      {item.type === "recent" ? (
-                        <Clock className="w-4 h-4 text-muted-foreground shrink-0" />
-                      ) : (
-                        <Search className="w-4 h-4 text-muted-foreground shrink-0" />
-                      )}
-                      <span className="flex-1 truncate">{item.text}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-muted-foreground/30 shrink-0" />
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+          {/* Install */}
+          <div className="max-w-xl mx-auto space-y-3 text-left">
+            {[
+              { id: "hero-mcp", label: "MCP server", cmd: "npx lastsearch setup" },
+              { id: "hero-pip", label: "Python SDK", cmd: "pip install lastsearch" },
+            ].map((c) => (
+              <div key={c.id} className="liquid-glass-strong rounded-xl flex items-center gap-3 pl-4 pr-2 h-14">
+                <span className="text-xs text-muted-foreground w-20 shrink-0">{c.label}</span>
+                <code translate="no" className="flex-1 font-mono text-sm sm:text-base truncate">{c.cmd}</code>
+                <Button variant="ghost" size="sm" className="gap-1.5 text-xs" onClick={() => copyText(c.cmd, c.id)}>
+                  {copied === c.id ? <Check aria-hidden="true" className="w-3.5 h-3.5 text-accent" /> : <Copy aria-hidden="true" className="w-3.5 h-3.5" />}
+                  <span aria-live="polite">{copied === c.id ? "Copied" : "Copy"}</span>
+                </Button>
+              </div>
+            ))}
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2">
-            <DepthToggle depth={depth} setDepth={setDepth} quota={null} size="pill" />
-            <ClarityToggle enabled={clarityEnabled} setEnabled={setClarityEnabled} quota={null} size="pill" />
-            <Button variant="outline" size="sm" className="text-xs gap-1.5" onClick={handleCompare} disabled={!query.trim()}>
-              <GitCompare className="w-3.5 h-3.5" />
-              Compare vs Raw LLM
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button className="liquid-glass-accent gap-2" onClick={() => user ? navigate("/dashboard#api-keys") : setLoginOpen(true)}>
+              <Key aria-hidden="true" className="w-4 h-4" /> Get a free key
             </Button>
-            {user && (
-              <Button variant="outline" size="sm" className="text-xs gap-1.5" onClick={() => navigate("/sessions")}>
-                <Brain className="w-3.5 h-3.5" />
-                Research Sessions
-              </Button>
-            )}
+            <Button variant="outline" className="gap-2" onClick={() => navigate("/docs")}>
+              Read the docs <ArrowRight aria-hidden="true" className="w-4 h-4" />
+            </Button>
           </div>
           <p className="text-sm text-muted-foreground">
             <button
@@ -441,15 +241,76 @@ const Index = () => {
 
       {/* Trust bar removed — covered by Evidence Engine section below */}
 
+      {/* ===== VERIFY BEFORE ACT ===== */}
+      <section id="verify" aria-labelledby="verify-heading" className="py-24 md:py-28 px-4 sm:px-8 scroll-mt-20">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10 max-w-3xl">
+            <h2 id="verify-heading" className="text-[2rem] sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6 text-balance">
+              Six agents,
+              <br />
+              <span className="text-muted-foreground">about to act.</span>
+            </h2>
+            <p className="text-lg md:text-xl text-muted-foreground text-pretty">
+              Pick one. On the left is what the agent was about to do and the documents it should agree with. On the right is the decision, with the exact quote each verdict rests on.
+            </p>
+          </motion.div>
+          <VerifyDemo />
+        </div>
+      </section>
+
+      {/* ===== HOW IT DECIDES ===== */}
+      <section aria-labelledby="decides-heading" className="py-24 md:py-28 px-4 sm:px-8">
+        <div className="max-w-5xl mx-auto grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
+          <motion.h2 id="decides-heading" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="md:sticky md:top-28 md:self-start text-[2rem] sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] text-balance">
+            Rules first.
+            <br />
+            <span className="text-muted-foreground">Models last.</span>
+          </motion.h2>
+          <ol className="space-y-8">
+            {VERIFY_ORDER.map((o, i) => (
+              <motion.li key={o.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}>
+                <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-2">{o.title}</h3>
+                <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-[60ch]">{o.body}</p>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ===== WHAT WE MEASURED ===== */}
+      <section aria-labelledby="measured-heading" className="px-4 sm:px-8">
+        <div className="max-w-5xl mx-auto rounded-3xl bg-card px-6 py-12 sm:px-12 sm:py-16">
+          <h2 id="measured-heading" className="text-sm font-medium text-muted-foreground mb-8">What we measured</h2>
+          <div className="grid gap-10 md:grid-cols-[auto_1fr] md:gap-16 md:items-start">
+            <p className="font-bold tracking-tighter leading-none">
+              <span className="block text-7xl sm:text-8xl md:text-9xl text-accent">{VERIFY_MEASURED.right}</span>
+              <span className="block mt-3 text-xl sm:text-2xl text-muted-foreground">of {VERIFY_MEASURED.total} verdicts right, first run</span>
+            </p>
+            <div className="space-y-4 text-base md:text-lg leading-relaxed max-w-[56ch]">
+              <p>{VERIFY_MEASURED.headline}</p>
+              <p className="text-muted-foreground">{VERIFY_MEASURED.misses}</p>
+              <p className="text-muted-foreground">{VERIFY_MEASURED.method} These are measurements on fixed test sets, not a promise about yours.</p>
+              <Button variant="outline" size="sm" className="gap-1.5" onClick={() => navigate("/verify")}>
+                The full method and its limits
+                <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== THE INTELLIGENCE LAYER — Flow Visual ===== */}
       <section className="py-24 md:py-28 px-4 sm:px-8 overflow-hidden">
         <div className="max-w-4xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
             <h2 className="text-[2rem] sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6 text-balance">
-              Agents act fast.
+              And when the answer
               <br />
-              <span className="text-muted-foreground">Help them check first.</span>
+              <span className="text-muted-foreground">is on the web.</span>
             </h2>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-pretty">
+              The same package searches the web for your agent, reads the pages, and returns an answer with its sources, the claims they support and an estimated confidence score.
+            </p>
           </motion.div>
 
           {/* Flow: Agent → LastSearch → Web */}
@@ -846,300 +707,7 @@ const Index = () => {
                   </div>
                 </div>
               </motion.div>
-
-              {/* Three model tiers */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1, duration: 0.4 }}
-                className="mt-10"
-              >
-                <p className="text-center text-base text-muted-foreground mb-6">DeBERTa NLI and classical retrieval, composed end to end.</p>
-
-                {/* Two deployed models side by side */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {[
-                    {
-                      tier: "Fast",
-                      name: "DeBERTa-v3 Small",
-                      speed: "~8ms",
-                      color: "emerald" as const,
-                      icon: Zap,
-                    },
-                    {
-                      tier: "Thorough · Deep",
-                      name: "DeBERTa-v3 Base",
-                      speed: "~25ms",
-                      color: "blue" as const,
-                      icon: Brain,
-                    },
-                  ].map((m, i) => {
-                    return (
-                      <motion.div
-                        key={m.name}
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.15 + i * 0.08 }}
-                        className="p-5 rounded-xl bg-card"
-                      >
-                        <div className="flex items-center gap-3">
-                                                    <div className="flex-1">
-                            <div className="text-sm text-muted-foreground">{m.tier} mode</div>
-                            <div className="text-base font-semibold">{m.name}</div>
-                          </div>
-                          <div className="text-right">
-                            <div className="text-sm tabular-nums text-muted-foreground">{m.speed}</div>
-                          </div>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-
-              </motion.div>
-
-              {/* Coming soon: domain specialists */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.18 }}
-                className="mt-8 p-6 rounded-xl bg-card"
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <h3 className="text-lg font-semibold">Domain specialists</h3>
-                  <span className="text-sm text-muted-foreground ml-auto">Gauging interest</span>
-                </div>
-                <p className="text-base text-muted-foreground leading-relaxed mb-4">
-                  Possible future models, depending on demand. No dates promised.
-                </p>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                  {[
-                    { name: "Developer", desc: "APIs, frameworks, code" },
-                    { name: "Finance", desc: "Markets, earnings, filings" },
-                    { name: "Medical", desc: "Clinical, pharma, research" },
-                    { name: "Legal", desc: "Case law, regulations" },
-                  ].map((spec) => (
-                    <div key={spec.name} className="p-3 rounded-lg bg-secondary/60">
-                      <div className="text-sm font-semibold mb-1">{spec.name}</div>
-                      <p className="text-sm text-muted-foreground">{spec.desc}</p>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground mt-4">
-                  Want a specialist for your domain?{" "}
-                  <a href="https://discord.gg/s8wj7tBAM" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-                    Let us know on Discord
-                  </a>
-                </p>
-              </motion.div>
-
-              {/* Pipeline steps */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="mt-12"
-              >
-                <h3 className="text-lg font-semibold mb-4">What runs in the pipeline</h3>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2 text-base text-muted-foreground">
-                {[
-                  "Multi-provider search",
-                  "Atomic claim decomposition",
-                  "BM25 + dense retrieval",
-                  "Reciprocal Rank Fusion",
-                  "NLI entailment scoring",
-                  "NLI reranking",
-                  "Cross-source consensus",
-                  "Contradiction detection",
-                  "Counter-query adversarial",
-                  "Live citation health",
-                  "Content integrity scan",
-                  "Domain authority (Bayesian)",
-                  "Isotonic calibration",
-                  "Multi-pass consistency",
-                  "Confidence scoring (8-factor)",
-                ].map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-                </ul>
-              </motion.div>
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ===== BUILT FOR EVERY AGENT — Interactive Showcase ===== */}
-      <section className="py-24 md:py-28 px-4 sm:px-8">
-        <div className="max-w-5xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <h2 className="text-[2rem] sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6 text-balance">Where agents use it</h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-pretty">
-              MCP, Python SDK, REST API — plug in however you build. Your agent gets the evidence. It decides what to trust.
-            </p>
-          </motion.div>
-
-          {(() => {
-            const useCases = [
-              { icon: HeartPulse, title: "Healthcare Agent", desc: "Check medical claims against published sources it can find. Flag contradictions between studies. Not medical advice: a starting point for a qualified person to review.", example: "Is intermittent fasting safe for diabetics?", depth: "thorough" as const, github: "healthcare-agent", snippet: `result = client.ask(\n  "Is intermittent fasting safe for diabetics?",\n  depth="thorough"\n)\nfor claim in result.claims:\n  if not claim.verified:\n    print(f"Unverified: {claim.text}")` },
-              { icon: FileText, title: "Report Auditor", desc: "Review AI-generated reports, competitive analyses, and research briefs. Extract the claims, check them against web sources, flag contradictions before sharing.", example: "Check the claims in this competitive analysis", depth: "thorough" as const, github: "report-auditor", snippet: `report = client.verify_document(\n  text=open("market-brief.md").read(),\n  depth="thorough"\n)\nprint(f"Grade: {report['summary']['grade']}")\nfor c in report['claims']:\n  if c['status'] == 'contradicted':\n    print(f"Contradicted: {c['text']}")` },
-              { icon: Scale, title: "Legal Research", desc: "Gather sources on regulations and precedents, with citations to read for yourself. Not legal advice.", example: "GDPR requirements for AI-generated content", depth: "thorough" as const, github: "legal-agent", snippet: `result = client.ask(\n  "GDPR requirements for AI-generated content",\n  depth="thorough"\n)\nfor source in result.sources:\n  print(f"[{source.domain}] {source.title}")` },
-              { icon: Code2, title: "Coding Agent", desc: "Research libraries, APIs, and common practice before writing code. Check documentation claims. Compare framework trade-offs.", example: "Best Python library for WebSocket servers?", depth: "fast" as const, github: "coding-agent", snippet: `result = client.ask(\n  "Best Python library for WebSocket servers?"\n)\nprint(result.answer)\nprint(f"Confidence: {result.confidence:.0%}")` },
-              { icon: Newspaper, title: "Content & Media", desc: "Check articles against sources before publishing. Surface contradictions across sources. Research briefs with inline citations.", example: "Health effects of intermittent fasting", depth: "thorough" as const, github: "content-agent", snippet: `result = client.ask(\n  "Health effects of intermittent fasting",\n  depth="thorough"\n)\nfor c in result.contradictions:\n  print(f"Conflict: {c.claim_a} vs {c.claim_b}")` },
-              { icon: GraduationCap, title: "Education Agent", desc: "Check claims against primary sources. Compare several perspectives. Surface disagreements in the literature.", example: "What was before the Big Bang?", depth: "deep" as const, github: "education-agent", snippet: `result = client.ask(\n  "What was before the Big Bang?",\n  depth="deep"\n)\nfor claim in result.claims:\n  print(claim.verified, claim.text)` },
-              { icon: ShieldCheck, title: "Support Agent", desc: "Check answers against sources before sending them to customers. Help catch unsupported statements.", example: "How does GDPR affect SaaS data storage?", depth: "fast" as const, github: "support-agent", snippet: `result = client.ask(\n  "How does GDPR affect SaaS data storage?"\n)\nif result.confidence > 0.7:\n  send_to_customer(result.answer)` },
-              { icon: DollarSign, title: "Financial Agent", desc: "Check market claims and figures against several sources. Flag statistics it could not find support for. Not financial advice.", example: "Tesla revenue and delivery numbers 2025", depth: "thorough" as const, github: "financial-agent", snippet: `result = client.ask(\n  "Tesla revenue and delivery numbers 2025",\n  depth="thorough"\n)\nfor s in result.sources:\n  print(f"{s.domain}: authority {s.authority:.0%}")` },
-              { icon: Microscope, title: "Scientific Review", desc: "Compare research findings across publications. Surface contradictions. Show where sources agree and where they don't.", example: "Current consensus on dark matter vs modified gravity", depth: "deep" as const, github: "scientific-agent", snippet: `result = client.ask(\n  "Dark matter vs modified gravity consensus",\n  depth="deep"\n)\nprint(f"Contradictions: {len(result.contradictions)}")` },
-              { icon: Building2, title: "Enterprise Search", desc: "Plug in your own search backend (for example Elasticsearch) and check claims against your own documents.", example: "Verify internal docs against latest regulations", depth: "fast" as const, github: "enterprise-search.py", snippet: `result = client.ask(\n  "Verify docs against regulations",\n  search_provider={\n    "type": "elasticsearch",\n    "endpoint": "https://es.internal"\n  }\n)` },
-            ];
-            const active = useCases[activeUseCase];
-            const ActiveIcon = active.icon;
-            return (
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} data-ui className="flex flex-col lg:flex-row gap-0 rounded-xl border border-border overflow-hidden bg-card">
-                {/* Sidebar */}
-                <div className="lg:w-72 shrink-0 border-b lg:border-b-0 lg:border-r border-border relative">
-                  {/* Mobile scroll hint */}
-                  <div className="lg:hidden absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none flex items-center justify-end pr-1">
-                    <ArrowRight className="w-3.5 h-3.5 text-muted-foreground animate-pulse" />
-                  </div>
-                  <div className="flex lg:flex-col overflow-x-auto lg:overflow-x-visible scrollbar-hide">
-                    {useCases.map((uc, i) => {
-                      const Icon = uc.icon;
-                      return (
-                        <button
-                          key={uc.title}
-                          onClick={() => setActiveUseCase(i)}
-                          className={`flex items-center gap-3 px-4 py-3 text-left text-sm transition-all duration-200 whitespace-nowrap lg:whitespace-normal w-full border-l-2 lg:border-l-2 ${
-                            i === activeUseCase
-                              ? "bg-accent/5 border-accent text-foreground font-medium"
-                              : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/30"
-                          }`}
-                        >
-                          <Icon className={`w-4 h-4 shrink-0 ${i === activeUseCase ? "text-accent" : ""}`} />
-                          <span className="truncate">{uc.title}</span>
-                          {i === activeUseCase && <ArrowRight className="w-3 h-3 text-accent ml-auto hidden lg:block" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Preview panel */}
-                <div className="flex-1 p-6 lg:p-8 min-h-[400px] flex flex-col">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeUseCase}
-                      initial={{ opacity: 0, x: 10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -10 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex-1 flex flex-col"
-                    >
-                      {/* Header */}
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
-                            <ActiveIcon className="w-5 h-5 text-accent" />
-                          </div>
-                          <div>
-                            <h3 className="text-lg font-bold">{active.title}</h3>
-                            <span className="text-xs text-muted-foreground">depth: {active.depth}</span>
-                          </div>
-                        </div>
-                        <a
-                          href={`https://github.com/lastsearch-hq/lastsearch/tree/main/examples/${active.github}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-secondary border border-border text-sm font-medium text-muted-foreground hover:text-foreground hover:border-accent/30 transition-colors"
-                        >
-                          Use template <ArrowRight className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-
-                      {/* Description */}
-                      <p className="text-base text-muted-foreground leading-relaxed mb-6">{active.desc}</p>
-
-                      {/* Code preview — styled like a flow/terminal */}
-                      <div className="flex-1 rounded-lg bg-background border border-border overflow-hidden">
-                        <div className="flex items-center gap-2 px-4 py-2 border-b border-border bg-secondary/50">
-                          <div className="flex gap-1.5">
-                            <div className="w-2.5 h-2.5 rounded-full bg-red-400/40" />
-                            <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/40" />
-                            <div className="w-2.5 h-2.5 rounded-full bg-green-400/40" />
-                          </div>
-                          <span className="text-[10px] text-muted-foreground font-mono ml-2">{active.github}/agent.py</span>
-                        </div>
-                        <pre className="p-4 text-xs font-mono text-muted-foreground leading-relaxed overflow-x-auto">
-                          <code>{`from lastsearch import LastSearch\nclient = LastSearch(api_key="ls_xxx")\n\n${active.snippet}`}</code>
-                        </pre>
-                      </div>
-
-                      {/* Example query + Try it */}
-                      <div className="flex items-center gap-3 mt-4">
-                        <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary/50 border border-border">
-                          <Search className="w-3 h-3 text-muted-foreground/60 shrink-0" />
-                          <span className="text-xs text-muted-foreground italic truncate">"{active.example}"</span>
-                        </div>
-                        <button
-                          onClick={() => navigate(`/results?q=${encodeURIComponent(active.example)}${active.depth !== "fast" ? `&depth=${active.depth}` : ""}`)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent/10 border border-accent/20 text-xs font-medium text-accent hover:bg-accent/20 transition-colors shrink-0"
-                        >
-                          <ArrowRight className="w-3 h-3" />
-                          Try it live
-                        </button>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            );
-          })()}
-        </div>
-      </section>
-
-      {/* ===== FOR HUMANS TOO ===== */}
-      <section className="py-24 md:py-28 px-4 sm:px-8 relative">
-        <div className="max-w-5xl mx-auto relative">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <h2 className="text-[2rem] sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6 text-balance">For people, too.</h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto text-pretty">Agents use LastSearch, and you can too. Each answer shows the sources it found, which claims it could support, and an estimated confidence score.</p>
-          </motion.div>
-
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10 max-w-4xl mx-auto">
-            {[
-              { icon: DollarSign, title: "Shopping & Products", desc: "\"Best noise-cancelling headphones under $300\" — drawn from reviews it finds on the web.", query: "Best noise-cancelling headphones under $300 in 2026" },
-              { icon: HeartPulse, title: "Health & Wellness", desc: "\"Is intermittent fasting effective?\" — checked against medical sources it finds. Not medical advice.", query: "Is intermittent fasting effective for weight loss?" },
-              { icon: Newspaper, title: "News & Current Events", desc: "\"What's happening with AI regulation?\" — compared across several outlets.", query: "What are the latest AI regulations in 2026?" },
-              { icon: GraduationCap, title: "Learning & Education", desc: "\"How do mRNA vaccines work?\" — explained with cited sources you can open.", query: "How do mRNA vaccines work?" },
-              { icon: Scale, title: "Legal & Finance", desc: "\"Can my landlord raise rent 20%?\" — with sources to read. Not legal advice.", query: "What are tenant rights for rent increases?" },
-              { icon: Microscope, title: "Deep Research", desc: "\"Quantum computing vs classical for drug discovery\" — multi-source analysis with contradictions surfaced.", query: "Quantum computing advantages for drug discovery" },
-            ].map((item, i) => (
-              <motion.li
-                key={item.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: Math.min(i * 0.07, 0.35) }}
-              >
-                <button
-                  type="button"
-                  className="group text-left w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  onClick={() => navigate(`/results?q=${encodeURIComponent(item.query)}&depth=thorough`)}
-                >
-                  <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-2 group-hover:text-accent transition-colors">{item.title}</h3>
-                  <p className="text-base text-muted-foreground leading-relaxed">{item.desc}</p>
-                </button>
-              </motion.li>
-            ))}
-          </ul>
-
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center mt-10">
-            <Button variant="outline" size="sm" onClick={() => navigate("/playground")} className="gap-2 hover:border-accent/30">
-              <Search className="w-3.5 h-3.5" /> Try it yourself
-            </Button>
           </motion.div>
         </div>
       </section>
@@ -1150,7 +718,7 @@ const Index = () => {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
             <h2 className="text-[2rem] sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6 text-balance">Everything an agent needs.</h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-lg mx-auto text-pretty">
-              13 MCP tools. 6 integrations. Click any to see its API, SDK, and code.
+              MCP tools for search, extraction, answers and sessions. Click one to see its API, SDK and code.
             </p>
           </motion.div>
 
@@ -1166,7 +734,7 @@ const Index = () => {
               // Sessions & Memory
               { title: "Session Create", desc: "Start a persistent research session. Knowledge accumulates across queries.", icon: Brain, mcp: "session_create", endpoint: "POST /session", sdk: "client.session(name)", snippet: `session = client.session("AI safety research")\nr1 = session.ask("What is AI alignment?")\nr2 = session.ask("Who are the key researchers?")\n# r2 has context from r1`, category: "sessions" },
               { title: "Session Recall", desc: "Query accumulated knowledge without new web searches.", icon: Layers, mcp: "session_recall", endpoint: "POST /session/:id/recall", sdk: "session.recall(query)", snippet: `# No new web search — queries memory only\nrecall = session.recall(\n  "What did we learn about alignment?"\n)\nprint(recall.answer)  # From accumulated knowledge`, category: "sessions" },
-              { title: "Session Share", desc: "Share your research session publicly. Anyone can view via URL.", icon: Share2, mcp: "session_share", endpoint: "POST /session/:id/share", sdk: "session.share()", snippet: `share_url = session.share()\nprint(f"Share: {share_url}")\n# Anyone can view all findings + sources`, category: "sessions" },
+              { title: "Session Share", desc: "Share a research session by id, so another agent can fork it.", icon: Share2, mcp: "session_share", endpoint: "POST /session/:id/share", sdk: "session.share()", snippet: `share_url = session.share()\nprint(f"Share: {share_url}")\n# Anyone can view all findings + sources`, category: "sessions" },
               { title: "Session Fork", desc: "Fork a shared session to continue building on someone else's research.", icon: GitFork, mcp: "session_fork", endpoint: "POST /session/share/:id/fork", sdk: "client.fork_session(share_id)", snippet: `# Build on a colleague's research\nforked = client.fork_session("share_abc123")\nresult = forked.ask("What's missing from this?")`, category: "sessions" },
               { title: "Knowledge Export", desc: "Export the claims and sources collected in a session.", icon: Layers, mcp: "session_knowledge", endpoint: "GET /session/:id/knowledge", sdk: "session.knowledge()", snippet: `entries = session.knowledge()\nfor entry in entries:\n  print(f"[{entry.confidence:.0%}] {entry.claim}")\n  for s in entry.sources:\n    print(f"  — {s.url}")`, category: "sessions" },
               // Feedback & Learning
@@ -1352,62 +920,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ===== WHY BROWSE AI ===== */}
-      <section className="py-24 md:py-28 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <h2 className="text-[2rem] sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6 text-balance">Raw LLM vs E2 Evidence Engine</h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-pretty">An LLM answers from memory. E2 checks the answer against sources it finds, then shows you how strong the support looks.</p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="p-6 md:p-8 rounded-xl bg-card">
-              <div className="flex items-center gap-2 mb-5">
-                <h3 className="text-xl font-semibold">Raw LLM</h3>
-              </div>
-              <ul className="space-y-3 text-base text-muted-foreground">
-                {["No live sources; citations can be invented", "No check against sources", "No confidence signal", "Limited to its training data", "Single pass, no depth control", "Claims mixed into unstructured text"].map((item, i) => (
-                  <motion.li key={i} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }} className="flex items-start gap-2.5 py-1">
-                    <Minus aria-hidden="true" className="w-4 h-4 text-muted-foreground shrink-0 mt-1" />
-                    {item}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="p-6 md:p-8 rounded-xl bg-accent/10">
-              <div className="flex items-center gap-2 mb-5">
-                <h3 className="text-xl font-semibold">E2 Evidence Engine</h3>
-              </div>
-              <ul className="space-y-3 text-base">
-                {[
-                  "DeBERTa-v3 NLI models trained on MNLI/FEVER/ANLI",
-                  "Multi-step verification pipeline",
-                  "Atomic claim decomposition + per-claim verification",
-                  "BM25 + dense embedding retrieval with RRF fusion",
-                  "Cross-source consensus + contradiction detection",
-                  "Bayesian domain authority scoring (10K+ domains)",
-                  "8-factor confidence with isotonic calibration",
-                  "Depth-routed: small for fast, base for thorough/deep",
-                ].map((item, i) => (
-                  <motion.li key={i} initial={{ opacity: 0, x: 10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }} className="flex items-start gap-2.5 py-1">
-                    <Check aria-hidden="true" className="w-4 h-4 text-accent shrink-0 mt-1" />
-                    {item}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-          </div>
-
-          <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-8 text-center">
-            <Button variant="outline" size="sm" className="gap-1.5" onClick={() => { setQuery("What causes aurora borealis?"); handleCompare(); }}>
-              <GitCompare className="w-3.5 h-3.5" />
-              Try Compare mode
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
       {/* ===== GET STARTED ===== */}
       <section className="py-24 md:py-28 px-4 sm:px-8 relative">
         <div className="max-w-5xl mx-auto relative">
@@ -1512,18 +1024,7 @@ result = client.ask("What causes aurora borealis?")`}</pre>
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 items-stretch">
-            {/* No account */}
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="p-6 rounded-xl bg-card flex flex-col">
-              <h3 className="text-lg font-semibold mb-4">Website demo</h3>
-              <ul className="space-y-2.5 text-sm flex-1">
-                <li className="flex items-start gap-2"><Check aria-hidden="true" className="w-3.5 h-3.5 text-accent mt-1 shrink-0" /> 1 free query on website</li>
-                <li className="flex items-start gap-2"><Check aria-hidden="true" className="w-3.5 h-3.5 text-accent mt-1 shrink-0" /> All tools + compare mode</li>
-                <li className="flex items-start gap-2"><Check aria-hidden="true" className="w-3.5 h-3.5 text-accent mt-1 shrink-0" /> Standard keyword verification</li>
-                <li className="flex items-start gap-2"><Check aria-hidden="true" className="w-3.5 h-3.5 text-accent mt-1 shrink-0" /> Try instantly — no signup needed</li>
-              </ul>
-            </motion.div>
-
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 items-stretch">
             {/* Free login */}
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="p-6 rounded-xl flex flex-col bg-accent/10">
               <div className="flex items-center justify-between mb-4">

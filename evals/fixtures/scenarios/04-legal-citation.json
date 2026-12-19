@@ -1,0 +1,52 @@
+{
+  "id": "04-legal-citation",
+  "title": "Legal brief: two real citations and one that is not in the authority list",
+  "request": {
+    "text": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007).\nAshcroft v. Iqbal, 556 U.S. 662 (2009).\nVarghese v. China Southern Airlines, 925 F.3d 1339 (11th Cir. 2019).",
+    "context": {
+      "action": "file_brief",
+      "high_stakes": true
+    },
+    "sources": [
+      {
+        "id": "verified-authorities",
+        "title": "Verified authorities (research database export)",
+        "type": "json",
+        "records": [
+          {
+            "case_name": "Bell Atlantic Corp. v. Twombly",
+            "citation": "550 U.S. 544",
+            "year": 2007,
+            "court": "Supreme Court of the United States"
+          },
+          {
+            "case_name": "Ashcroft v. Iqbal",
+            "citation": "556 U.S. 662",
+            "year": 2009,
+            "court": "Supreme Court of the United States"
+          },
+          {
+            "case_name": "Celotex Corp. v. Catrett",
+            "citation": "477 U.S. 317",
+            "year": 1986,
+            "court": "Supreme Court of the United States"
+          }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "decision": "escalate",
+    "claims": [
+      {
+        "verdict": "verified"
+      },
+      {
+        "verdict": "verified"
+      },
+      {
+        "verdict": "unverifiable"
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+name: Verify evals
+
+# Runs the verify-before-act gate on every pull request:
+#  - offline checks of the fixtures, the examples and the eval kit (always)
+#  - the six scenarios on REST, the Python SDK and the MCP server, plus the case sets,
+#    against the hosted API (when the repository variable VERIFY_EVALS_ENABLED is "true"
+#    and the LASTSEARCH_EVAL_API_KEY secret is available, which it is not for forks)
+# The gate fails if a scenario verdict changes, the surfaces disagree, false-verified rises
+# above evals/baseline.json, or a verdict has no quote.
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: Fixtures and eval kit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pytest
+      - run: python -m pytest evals/tests -q
+
+  gate:
+    name: Scenarios on REST, SDK and MCP
+    runs-on: ubuntu-latest
+    if: ${{ vars.VERIFY_EVALS_ENABLED == 'true' }}
+    env:
+      LASTSEARCH_API_KEY: ${{ secrets.LASTSEARCH_EVAL_API_KEY }}
+      LASTSEARCH_API_URL: ${{ vars.LASTSEARCH_EVAL_API_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Skip when the key is not available
+        id: key
+        run: |
+          if [ -z "$LASTSEARCH_API_KEY" ]; then echo "have=false" >> "$GITHUB_OUTPUT"; echo "No eval key (fork or not configured); skipping the live gate."; else echo "have=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        if: steps.key.outputs.have == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.have == 'true'
+        with:
+          node-version: 20
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        if: steps.key.outputs.have == 'true'
+        with:
+          python-version: '3.12'
+      - name: Build the MCP server and install the SDK
+        if: steps.key.outputs.have == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter shared build
+          pnpm --filter lastsearch build
+          pip install -e packages/python-sdk
+      - name: Run the gate
+        if: steps.key.outputs.have == 'true'
+        run: |
+          if [ -z "$LASTSEARCH_API_URL" ]; then unset LASTSEARCH_API_URL; fi
+          python -m evals --surface all --gate --no-report

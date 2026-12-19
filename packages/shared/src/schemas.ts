@@ -143,3 +143,48 @@ export const FeedbackRequestSchema = z.object({
   rating: z.enum(["good", "bad", "wrong"]),
   claimIndex: z.number().int().min(0).optional(),
 });
+
+// ─── verify-before-act ───────────────────────────────────────────────
+const VerifyVerdictSchema = z.enum(["verified", "contradicted", "unverifiable", "partial"]);
+
+export const VerifySourceSchema = z.object({
+  id: z.string().min(1).max(100),
+  title: z.string().max(200).optional(),
+  type: z.enum(["text", "markdown", "csv", "json", "pdf"]).optional(),
+  /** Text, markdown, CSV or JSON as a string. */
+  content: z.string().max(400_000).optional(),
+  /** Structured records passed as JSON (an object or an array of objects). */
+  records: z.unknown().optional(),
+  /** A PDF, base64-encoded. */
+  content_base64: z.string().max(8_000_000).optional(),
+  url: z.string().max(2000).optional(),
+}).refine((s) => s.content !== undefined || s.records !== undefined || s.content_base64 !== undefined, { message: "Each source needs 'content', 'records' or 'content_base64'" });
+
+export const VerifyPolicySchema = z.object({
+  high_stakes: z.object({ block_on: z.array(VerifyVerdictSchema).max(4).optional(), escalate_on: z.array(VerifyVerdictSchema).max(4).optional() }).optional(),
+  default: z.object({ block_on: z.array(VerifyVerdictSchema).max(4).optional(), escalate_on: z.array(VerifyVerdictSchema).max(4).optional() }).optional(),
+  correct_on: z.array(VerifyVerdictSchema).max(4).optional(),
+  min_confidence: z.number().min(0).max(1).optional(),
+});
+
+export const VerifyRequestSchema = z.object({
+  /** Free text the agent is about to act on; checkable sentences become claims. */
+  text: z.string().max(50_000).optional(),
+  /** Claims to check as given. */
+  claims: z.array(z.union([
+    z.string().min(1).max(2000),
+    z.object({ id: z.string().max(100).optional(), text: z.string().min(1).max(2000), high_stakes: z.boolean().optional() }),
+  ])).max(50).optional(),
+  /** The caller's own documents and records for this request. Not stored. */
+  sources: z.array(VerifySourceSchema).max(20).optional(),
+  /** Also check the public web. Default: only when no sources are given. */
+  web: z.boolean().optional(),
+  context: z.object({
+    action: z.string().max(200).optional(),
+    high_stakes: z.boolean().optional(),
+    timezone: z.string().max(64).optional(),
+    currency: z.string().length(3).optional(),
+  }).passthrough().optional(),
+  policy: VerifyPolicySchema.optional(),
+  depth: z.enum(["fast", "thorough"]).optional(),
+}).refine((d) => !!d.text?.trim() || !!d.claims?.length, { message: "Provide 'text' or 'claims'" });
