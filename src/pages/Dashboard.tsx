@@ -115,22 +115,7 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen">
-      <nav className="lg-bar mx-3 mt-3 rounded-full flex items-center justify-between px-3 sm:px-5 py-2">
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/")}>
-            <ArrowLeft className="w-4 h-4" />
-          </Button>
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
-            <img src="/logo.svg" alt="LastSearch" className="w-4 h-4" />
-            <span className="font-semibold text-sm">LastSearch</span>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <UserMenu />
-        </div>
-      </nav>
-
-      <div className="max-w-4xl mx-auto px-6 py-10">
+      <div className="max-w-4xl mx-auto px-6 pt-28 pb-10">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-8">
           <div className="flex items-center gap-3">
             <LayoutDashboard className="w-5 h-5 text-accent animate-float" />

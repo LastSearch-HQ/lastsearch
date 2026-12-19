@@ -10,7 +10,7 @@ interface SEOProps {
 }
 
 const SITE_NAME = "LastSearch";
-const DEFAULT_DESC = "Free research infrastructure for AI agents. Web search with citations, estimated confidence scores, and Clarity, an answer mode that aims to reduce hallucinations. MCP server, REST API, and Python SDK.";
+const DEFAULT_DESC = "Free, open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict.";
 const BASE_URL = "https://lastsearch.ai";
 
 export function SEO({
@@ -21,7 +21,7 @@ export function SEO({
   noindex = false,
   structuredData,
 }: SEOProps) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Research Infra for AI Agents`;
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME}: check it before your agent acts`;
   const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : undefined;
 
   return (

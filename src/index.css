@@ -4,10 +4,15 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 95%;
+    --background: 160 9% 5%;
+    --foreground: 150 8% 94%;
 
-    --card: 0 0% 7%;
+    /* The paper the agent's draft is marked up on, and its ink. */
+    --paper: 140 14% 92%;
+    --paper-ink: 160 14% 10%;
+    --paper-soft: 160 6% 34%;
+
+    --card: 160 7% 8%;
     --card-foreground: 0 0% 95%;
 
     --popover: 0 0% 7%;
@@ -61,6 +66,7 @@
 
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', monospace;
+    font-variant-ligatures: none;
   }
 }
 
@@ -387,3 +393,20 @@ input.liquid-glass-strong, input.liquid-glass { background-image: linear-gradien
 /* secondary text on glass, lifted (must beat the utility layer) */
 .lg-bar .text-muted-foreground,
 .liquid-glass .text-muted-foreground { color: #e4e4e4 !important; }
+
+
+/* ── Marked-up paper: the agent's draft with the engine's marks on it ── */
+.sheet { background: hsl(var(--paper)); color: hsl(var(--paper-ink)); }
+.sheet .soft { color: hsl(var(--paper-soft)); }
+.mark-ok { text-decoration: underline; text-decoration-color: #15803d; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.mark-part { text-decoration: underline wavy; text-decoration-color: #b45309; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.mark-none { text-decoration: underline dotted; text-decoration-color: hsl(var(--paper-soft)); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.mark-bad { text-decoration: underline; text-decoration-color: #b91c1c; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sheet del { color: #b91c1c; text-decoration: line-through; text-decoration-thickness: 2px; }
+.sheet ins { color: #15803d; text-decoration: none; font-weight: 600; margin-left: 0.3em; }
+.mark-q { color: hsl(var(--paper-soft)); font-weight: 700; margin-left: 0.15em; }
+.stamp { display: inline-block; border: 3px solid currentColor; border-radius: 6px; padding: 0.15em 0.6em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-5deg); }
+.stamp-allow { color: #15803d; }
+.stamp-correct { color: #b45309; }
+.stamp-escalate { color: #c2410c; }
+.stamp-block { color: #b91c1c; }

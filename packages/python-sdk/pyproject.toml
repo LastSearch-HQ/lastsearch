@@ -37,6 +37,6 @@ crewai = ["crewai>=0.41.0"]
 
 [project.urls]
 Homepage = "https://lastsearch.ai"
-Documentation = "https://lastsearch.ai/developers"
+Documentation = "https://lastsearch.ai/docs"
 Repository = "https://github.com/lastsearch-hq/lastsearch"
 Discord = "https://discord.gg/s8wj7tBAM"

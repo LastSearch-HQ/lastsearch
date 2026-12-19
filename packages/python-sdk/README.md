@@ -173,10 +173,10 @@ session = client.get_session("session-id-here")
 
 # Share with other agents
 share = session.share()
-print(share.share_id)  # abc123def456
+print(share["share_id"])  # abc123def456
 
 # Another agent forks and continues the research
-forked = client.fork_session(share.share_id)
+forked = client.fork_session(share["share_id"])
 ```
 
 Async sessions work the same way:
@@ -189,7 +189,7 @@ async with AsyncLastSearch(api_key="ls_xxx") as client:
 
     # Share and fork work async too
     share = await session.share()
-    forked = await client.fork_session(share.share_id)
+    forked = await client.fork_session(share["share_id"])
 ```
 
 ## Premium Features (with API Key)
