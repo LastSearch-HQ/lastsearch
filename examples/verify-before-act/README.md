@@ -6,7 +6,7 @@ Check what your agent is about to act on against your own documents and records,
 
 ## Block a bad payment in 5 minutes
 
-**1. Install and set your key** (free at [lastsearch.ai](https://lastsearch.ai)):
+**1. Install and set your key** (create one at [lastsearch.ai](https://lastsearch.ai)):
 
 ```bash
 pip install lastsearch

@@ -153,8 +153,8 @@ export function ApiKeyManager() {
                   </p>
                   <ol className="text-[11px] text-muted-foreground space-y-0.5 list-decimal list-inside">
                     <li>Go to <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">openrouter.ai/keys</a></li>
-                    <li>Sign up (free) and create an API key</li>
-                    <li>Add credits ($5 lasts ~1000 queries)</li>
+                    <li>Sign up and create an API key</li>
+                    <li>Add credits; OpenRouter bills you for model use</li>
                   </ol>
                 </div>
                 <div className="space-y-1.5">
@@ -164,7 +164,7 @@ export function ApiKeyManager() {
                   <ol className="text-[11px] text-muted-foreground space-y-0.5 list-decimal list-inside">
                     <li>Go to <a href="https://app.tavily.com/home" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">app.tavily.com</a></li>
                     <li>Sign up and get your API key</li>
-                    <li>Free tier: 1000 searches/month</li>
+                    <li>Tavily&apos;s own plan limits apply</li>
                   </ol>
                 </div>
               </div>

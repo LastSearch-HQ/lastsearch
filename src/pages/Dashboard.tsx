@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, LayoutDashboard, Activity, History, Settings, Search, FileText, GitCompare, ExternalLink, CheckCircle2, Sparkles, Shield, Key, ArrowRight } from "lucide-react";
+import { ArrowLeft, LayoutDashboard, Activity, History, Settings, Search, FileText, GitCompare, ExternalLink, Sparkles, Shield, Key, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +13,6 @@ import {
   fetchUserStats,
   fetchUserHistory,
   checkWaitlistStatus,
-  joinWaitlist,
   type UserStats,
   type QueryHistoryItem,
 } from "@/lib/api/apiKeys";
@@ -44,9 +43,7 @@ const Dashboard = () => {
   const [stats, setStats] = useState<UserStats | null>(null);
   const [history, setHistory] = useState<QueryHistoryItem[]>([]);
   const [loadingData, setLoadingData] = useState(true);
-  const [onWaitlist, setOnWaitlist] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [joiningWaitlist, setJoiningWaitlist] = useState(false);
 
   const loadAllData = useCallback(async () => {
     try {
@@ -59,29 +56,13 @@ const Dashboard = () => {
       ]);
       if (s) setStats(s);
       setHistory(h as QueryHistoryItem[]);
-      if (wl) {
-        setOnWaitlist(wl.onWaitlist);
-        setIsAdmin(wl.isAdmin);
-      }
+      if (wl) setIsAdmin(wl.isAdmin);
     } catch {
       // Silently fail
     } finally {
       setLoadingData(false);
     }
   }, []);
-
-  const handleJoinWaitlist = async () => {
-    if (!user?.email) return;
-    setJoiningWaitlist(true);
-    try {
-      await joinWaitlist(user.email, "dashboard");
-      setOnWaitlist(true);
-    } catch {
-      // Silently fail
-    } finally {
-      setJoiningWaitlist(false);
-    }
-  };
 
   useEffect(() => {
     if (!loading && !user) {
@@ -120,7 +101,6 @@ const Dashboard = () => {
           <div className="flex items-center gap-3">
             <LayoutDashboard className="w-5 h-5 text-accent animate-float" />
             <h1 className="text-2xl font-bold">Dashboard</h1>
-            <Badge variant="outline" className="text-xs">Free</Badge>
             {isAdmin && (
               <Button
                 variant="outline"
@@ -245,33 +225,6 @@ const Dashboard = () => {
           </div>
 
           <DeleteMyData />
-
-          <Card className="border-amber-400/20 hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
-            <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-amber-400" />
-                Hosted version for teams: interest form
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground mb-4">This is an interest form, not a paid plan. Interested in a hosted version for teams? Register interest and we&apos;ll let you know if it happens. There are no paid plans today; LastSearch is free.</p>
-              {onWaitlist ? (
-                <div className="flex items-center justify-center gap-2 py-2 text-sm text-emerald-400">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  You've registered interest. We'll let you know if a hosted version for teams happens.
-                </div>
-              ) : (
-                <Button
-                  onClick={handleJoinWaitlist}
-                  disabled={joiningWaitlist}
-                  className="w-full"
-                  variant="outline"
-                >
-                  {joiningWaitlist ? "Registering..." : "Register interest"}
-                </Button>
-              )}
-            </CardContent>
-          </Card>
         </motion.div>
       </div>
     </div>

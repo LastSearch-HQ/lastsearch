@@ -29,7 +29,7 @@ const Terms = () => {
           <section className="space-y-3">
             <h2 className="text-lg font-semibold">1. Acceptance of Terms</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              By using LastSearch ("the Service"), including the website at lastsearch.ai, the REST API, MCP server, and Python SDK, you agree to these terms. If you don't agree, don't use the Service. LastSearch is an independent, non-commercial passion project run by an individual developer. It is offered free of charge, as a courtesy, and may change, be rate-limited, or be discontinued at any time without notice. If paid plans are ever offered, their price, billing and cancellation terms will be shown before you can buy.
+              By using LastSearch ("the Service"), including the website at lastsearch.ai, the REST API, MCP server, and Python SDK, you agree to these terms. If you don't agree, don't use the Service. LastSearch is an independent, non-commercial passion project run by an individual developer. It charges nothing, is offered as a courtesy, and may change, be rate-limited, or be discontinued at any time without notice. If paid plans are ever offered, their price, billing and cancellation terms will be shown before you can buy.
             </p>
           </section>
 
@@ -107,7 +107,7 @@ const Terms = () => {
           <section className="space-y-3">
             <h2 className="text-lg font-semibold">8. Open Source License</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              LastSearch uses an open-core model. SDKs, MCP server, integrations, and frontend are licensed under Apache 2.0. The verification engine is a hosted service — free to use via API, source is not publicly available. These Terms of Service apply specifically to the hosted service at lastsearch.ai.
+              LastSearch uses an open-core model. SDKs, MCP server, integrations, and frontend are licensed under Apache 2.0. The verification engine is a hosted service; its source is not publicly available. These Terms of Service apply specifically to the hosted service at lastsearch.ai.
             </p>
           </section>
 
@@ -128,7 +128,7 @@ const Terms = () => {
               We do not sell your data. Your queries are shared only with the service providers listed in section 11, and only to answer them. All improvements are based on aggregate, statistical patterns — not individual query content. Your queries are sent to third-party search and LLM providers solely to process your request. See our <button onClick={() => navigate("/privacy")} className="text-accent hover:underline">Privacy Policy</button> for full details.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              If you need options for keeping data in your own systems, you can register interest through the interest form on the home page; there is no paid plan. The SDKs and MCP server are open-source (Apache 2.0) and can be run locally — but all verification requests are processed by the hosted API.
+              There is no paid plan. The SDKs and MCP server are open-source (Apache 2.0) and can be run locally — but all verification requests are processed by the hosted API.
             </p>
           </section>
 

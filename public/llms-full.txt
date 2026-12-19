@@ -1,6 +1,6 @@
 # LastSearch — Full Documentation
 
-> Open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block with the quote behind each verdict. It also researches the web with citations and estimated confidence scores. A free, non-commercial passion project; results can be wrong and are not professional advice.
+> Open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block with the quote behind each verdict. It also researches the web with citations and estimated confidence scores. A non-commercial hobby project that charges nothing; results can be wrong and are not professional advice.
 
 ## Verify before act
 

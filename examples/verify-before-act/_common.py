@@ -11,7 +11,7 @@ MARK = {"verified": "OK      ", "contradicted": "WRONG   ", "partial": "PARTLY  
 def client() -> LastSearch:
     key = os.environ.get("LASTSEARCH_API_KEY")
     if not key:
-        raise SystemExit("Set LASTSEARCH_API_KEY (get a free key at https://lastsearch.ai).")
+        raise SystemExit("Set LASTSEARCH_API_KEY (create a key at https://lastsearch.ai).")
     return LastSearch(api_key=key, base_url=os.environ.get("LASTSEARCH_API_URL", "https://lastsearch.ai/api"))
 
 

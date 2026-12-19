@@ -21,12 +21,12 @@ class _LastSearchBase(BaseTool):
     def _validate_api_key(self) -> "_LastSearchBase":
         if not self.api_key:
             raise ValueError(
-                "api_key is required. Sign in and get your free API key at https://lastsearch.ai"
+                "api_key is required. Sign in and create an API key at https://lastsearch.ai"
             )
         if not self.api_key.startswith("ls_"):
             raise ValueError(
                 "Invalid API key format — must start with 'ls_'. "
-                "Sign in and get your free API key at https://lastsearch.ai"
+                "Sign in and create an API key at https://lastsearch.ai"
             )
         return self
 
