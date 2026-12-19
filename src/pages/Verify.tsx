@@ -1,12 +1,11 @@
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
-import { SiteFooter } from "@/components/SiteFooter";
-import { VerifyDemo } from "@/components/VerifyDemo";
-import { VERIFY_ORDER as ORDER, VERIFY_MEASURED, VERIFY_REPORT_URL as REPORT_URL } from "@/lib/verifyCopy";
+import { ResultsTable } from "@/components/verify/ResultsTable";
+import { VERIFY_ORDER, VERIFY_MEASURED, VERIFY_REPORT_URL } from "@/lib/verifyCopy";
 
 const EXAMPLES_URL = "https://github.com/lastsearch-hq/lastsearch/tree/main/examples/verify-before-act";
+const H2 = "text-[2rem] sm:text-5xl font-bold tracking-tight leading-[1.05] text-balance";
 
 const REAL = [
   "Checks against sources you send with the request: text, markdown, CSV, text PDFs and JSON records",
@@ -42,104 +41,80 @@ print(result.claims[0].correct_value)  # 30 days`;
 const Verify = () => {
   const navigate = useNavigate();
   return (
-    <div className="min-h-screen">
+    <>
       <SEO
-        title="Verify before act"
-        description="Check what your AI agent is about to act on against your own documents and records. Get allow, correct, escalate or block, with the exact quote each verdict rests on."
+        title="How verify before act works"
+        description="How LastSearch checks an agent's draft against your own documents: the order of the checks, what works today, what does not yet, and what we measured."
         canonical="/verify"
       />
-      <nav className="lg-bar mx-3 mt-3 rounded-full flex items-center justify-between gap-4 px-3 sm:px-5 py-2">
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" aria-label="Back to home" onClick={() => navigate("/")}>
-            <ArrowLeft className="w-4 h-4" />
-          </Button>
-          <button type="button" className="flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate("/")}>
-            <img src="/logo.svg" alt="" width={16} height={16} className="w-4 h-4" />
-            <span className="font-semibold text-sm">LastSearch</span>
-          </button>
-        </div>
-        <div className="flex items-center gap-1">
-          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" onClick={() => navigate("/docs")}>Docs</Button>
-          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" asChild>
-            <a href={EXAMPLES_URL} target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" className="w-4 h-4" /><span className="ml-1">Examples</span></a>
-          </Button>
-        </div>
-      </nav>
-
-      <main>
-        <header className="max-w-5xl mx-auto px-4 sm:px-8 pt-16 md:pt-24 pb-10">
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tighter leading-[1.02] text-balance max-w-3xl">
-            Check it before your agent acts.
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl text-pretty">
-            Pass what the agent is about to pay, send, sign or file, and the documents it should agree with. Get back allow, correct, escalate or block, with the exact quote each verdict rests on.
-          </p>
-        </header>
-
-        <section aria-label="Recorded examples" className="max-w-5xl mx-auto px-4 sm:px-8 pb-24">
-          <VerifyDemo />
-        </section>
-
-        <section aria-labelledby="verify-order" className="max-w-5xl mx-auto px-4 sm:px-8 py-20 grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
-          <h2 id="verify-order" className="text-[2rem] sm:text-5xl font-bold tracking-tight leading-[1.05] text-balance">Rules first. Models last.</h2>
-          <ol className="space-y-6">
-            {ORDER.map((o) => (
-              <li key={o.title}>
-                <h3 className="text-lg font-semibold">{o.title}</h3>
-                <p className="text-muted-foreground leading-relaxed max-w-[60ch]">{o.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section aria-labelledby="verify-code" className="max-w-5xl mx-auto px-4 sm:px-8 py-20">
-          <h2 id="verify-code" className="text-[2rem] sm:text-5xl font-bold tracking-tight leading-[1.05] mb-4 text-balance">One call.</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mb-8">The same check is on the REST API as <code translate="no" className="font-mono text-base">POST /verify</code>, in the Python SDK, and as the <code translate="no" className="font-mono text-base">verify</code> tool in the MCP server.</p>
-          <pre translate="no" className="rounded-xl bg-card p-5 text-sm font-mono leading-relaxed overflow-x-auto"><code>{CODE}</code></pre>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild><a href={EXAMPLES_URL} target="_blank" rel="noopener noreferrer">Six worked examples</a></Button>
-            <Button variant="outline" onClick={() => navigate("/dashboard")}>Get a free API key</Button>
-          </div>
-        </section>
-
-        <section aria-labelledby="verify-measured" className="max-w-5xl mx-auto px-4 sm:px-8 py-20 grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
-          <h2 id="verify-measured" className="text-[2rem] sm:text-5xl font-bold tracking-tight leading-[1.05] text-balance">What we measured</h2>
-          <div className="space-y-5 text-lg leading-relaxed max-w-[60ch]">
-            <p>{VERIFY_MEASURED.headline}</p>
-            <p className="text-muted-foreground">{VERIFY_MEASURED.misses}</p>
-            <p className="text-muted-foreground">
-              {VERIFY_MEASURED.method}{" "}
-              <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Read the full report</a>.
+      <main className="px-5 sm:px-8 pt-32 pb-8">
+        <div className="max-w-5xl mx-auto">
+          <header className="pb-16 md:pb-24">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tighter leading-[1.02] text-balance max-w-3xl">How the check works.</h1>
+            <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl text-pretty">
+              You pass what the agent is about to act on and the documents it should agree with. The check runs in a fixed order and returns a decision, with a quote for every verdict.
             </p>
-          </div>
-        </section>
+          </header>
 
-        <section aria-labelledby="verify-scope" className="max-w-5xl mx-auto px-4 sm:px-8 py-20 grid gap-10 md:grid-cols-2">
-          <div>
-            <h2 id="verify-scope" className="text-2xl font-bold tracking-tight mb-4">Works today</h2>
-            <ul className="space-y-3 text-muted-foreground leading-relaxed list-disc pl-5">
-              {REAL.map((r) => <li key={r}>{r}</li>)}
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight mb-4">Not yet</h2>
-            <ul className="space-y-3 text-muted-foreground leading-relaxed list-disc pl-5">
-              {NOT_YET.map((r) => <li key={r}>{r}</li>)}
-            </ul>
-          </div>
-        </section>
+          <section aria-labelledby="verify-order" className="py-16 grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
+            <h2 id="verify-order" className={`${H2} md:sticky md:top-28 md:self-start`}>Rules first. Models last.</h2>
+            <ol className="space-y-7">
+              {VERIFY_ORDER.map((o) => (
+                <li key={o.title}>
+                  <h3 className="text-xl font-semibold">{o.title}</h3>
+                  <p className="mt-1.5 text-muted-foreground leading-relaxed max-w-[60ch]">{o.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-        <section aria-labelledby="verify-rely" className="max-w-5xl mx-auto px-4 sm:px-8 py-20 grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
-          <h2 id="verify-rely" className="text-[2rem] sm:text-5xl font-bold tracking-tight leading-[1.05] text-balance">Before you rely on it</h2>
-          <div className="space-y-4 text-lg leading-relaxed max-w-[60ch] text-muted-foreground">
-            <p className="text-foreground">This is an automated check, and it can be wrong.</p>
-            <p>"Verified" means a claim matched the quoted source. It does not mean the source is right, or that the action is safe to take.</p>
-            <p>Keep a person in the loop for payments, filings and clinical decisions. This is not financial, medical, legal or other professional advice.</p>
-          </div>
-        </section>
+          <section aria-labelledby="verify-code" className="py-16">
+            <h2 id="verify-code" className={H2}>One call.</h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
+              The same check is on the REST API as <code translate="no" className="font-mono text-base">POST /verify</code>, in the Python SDK, and as the <code translate="no" className="font-mono text-base">verify</code> tool in the MCP server.
+            </p>
+            <pre translate="no" data-ui className="mt-8 rounded-xl bg-card p-5 sm:p-6 text-sm font-mono leading-relaxed overflow-x-auto"><code>{CODE}</code></pre>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild><a href={EXAMPLES_URL} target="_blank" rel="noopener noreferrer">Six worked examples</a></Button>
+              <Button variant="outline" onClick={() => navigate("/docs#verify")}>The request in full</Button>
+            </div>
+          </section>
+
+          <section aria-labelledby="verify-scope" className="py-16 grid gap-10 md:grid-cols-2 md:gap-16">
+            <div>
+              <h2 id="verify-scope" className="text-2xl font-bold tracking-tight mb-4">Works today</h2>
+              <ul className="space-y-3 text-muted-foreground leading-relaxed list-disc pl-5">{REAL.map((r) => <li key={r}>{r}</li>)}</ul>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight mb-4">Not yet</h2>
+              <ul className="space-y-3 text-muted-foreground leading-relaxed list-disc pl-5">{NOT_YET.map((r) => <li key={r}>{r}</li>)}</ul>
+            </div>
+          </section>
+
+          <section aria-labelledby="verify-measured" className="py-16">
+            <h2 id="verify-measured" className={H2}>What we measured.</h2>
+            <div className="mt-6 space-y-4 text-lg leading-relaxed max-w-[62ch]">
+              <p>{VERIFY_MEASURED.headline}</p>
+              <p className="text-muted-foreground">{VERIFY_MEASURED.misses}</p>
+            </div>
+            <div className="mt-10"><ResultsTable /></div>
+            <p className="mt-6 text-muted-foreground max-w-[62ch]">
+              {VERIFY_MEASURED.method}{" "}
+              <a href={VERIFY_REPORT_URL} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-accent">Read the full report</a>
+            </p>
+          </section>
+
+          <section aria-labelledby="verify-rely" className="py-16 grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
+            <h2 id="verify-rely" className={H2}>Before you rely on it.</h2>
+            <div className="space-y-4 text-lg leading-relaxed max-w-[60ch] text-muted-foreground">
+              <p className="text-foreground">This is an automated check, and it can be wrong.</p>
+              <p>"Verified" means a claim matched the quoted source. It does not mean the source is right, or that the action is safe to take.</p>
+              <p>Keep a person in the loop for payments, filings and clinical decisions. This is not financial, medical, legal or other professional advice.</p>
+            </div>
+          </section>
+        </div>
       </main>
-      <SiteFooter />
-    </div>
+    </>
   );
 };
 

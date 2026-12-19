@@ -1,11 +1,15 @@
 # LastSearch
 
-> Research infrastructure for AI agents. Real-time web search with citations and estimated confidence scores. A free, non-commercial passion project; results come from the public internet and are not guaranteed to be true or complete.
+> Open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block with the quote behind each verdict. It also researches the web with citations and estimated confidence scores. A free, non-commercial passion project; results can be wrong and are not professional advice.
 
 LastSearch gives AI agents structured, verifiable web research. Unlike chat-based search engines, it returns JSON with extracted claims, cited sources, confidence scores, and contradiction detection — designed for programmatic evaluation by agents.
 
+## Verify before act
+
+Check what an agent is about to act on (a payment, a reply to a customer, a filing, a memo) against the user's own documents and records before it acts. Send the text or claims and the sources with the request (text, markdown, CSV, JSON records, or a PDF with a text layer; not stored). Each claim comes back verified, contradicted, partial or unverifiable, with the exact quote it rests on. The overall decision is allow, correct, escalate or block. A request can make the decision rules stricter and can never loosen them. Available as MCP tool `verify`, Python `client.verify()` and REST `POST https://lastsearch.ai/api/verify`. Every call needs a free LastSearch API key. This is an automated check and can be wrong: "verified" means a claim matched the quoted source, not that the source is right or the action is safe.
+
 ## Available As
-- MCP Server: `npx lastsearch` (13 tools)
+- MCP Server: `npx lastsearch` (16 tools)
 - REST API: `https://lastsearch.ai/api/browse/*`
 - Python SDK: `pip install lastsearch`
 - LangChain: `pip install langchain-lastsearch`

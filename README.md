@@ -16,7 +16,7 @@ It is also research infrastructure: real-time web search, evidence extraction an
 
 > LastSearch is a free, non-commercial passion project by an independent developer. It searches the public internet and weighs what it finds; sources can be wrong, out of date or biased, so nothing it returns is guaranteed to be true or complete. Confidence scores are automated estimates, not certainty, and the final judgement is yours and your agent's. Not legal, medical, financial or other professional advice. See the [Privacy Policy](https://lastsearch.ai/privacy) and [Terms](https://lastsearch.ai/terms).
 
-[Website](https://lastsearch.ai) · [API Docs](https://lastsearch.ai/developers) · [Alternatives](https://lastsearch.ai/alternatives) · [Discord](https://discord.gg/s8wj7tBAM)
+[Website](https://lastsearch.ai) · [How it works](https://lastsearch.ai/verify) · [Docs](https://lastsearch.ai/docs) · [Discord](https://discord.gg/s8wj7tBAM)
 
 > **Package names:** npm: [`lastsearch`](https://www.npmjs.com/package/lastsearch) · PyPI: [`lastsearch`](https://pypi.org/project/lastsearch/) · LangChain: [`langchain-lastsearch`](https://pypi.org/project/langchain-lastsearch/) — Previously `lastsearch` and `lastsearch`. Old names still work and redirect automatically.
 
@@ -175,7 +175,7 @@ knowledge = session.knowledge()  # Export all accumulated claims
 # Share with other agents or humans
 share = session.share()  # Returns shareId + URL
 # Another agent forks and continues the research
-forked = client.fork_session(share.share_id)
+forked = client.fork_session(share["share_id"])
 ```
 
 ```bash

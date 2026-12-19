@@ -7,9 +7,20 @@ import { LastSearchLogo } from "@/components/LastSearchLogo";
 // carry their limits (sensor not enforcer; attests retrieval, not compliance).
 const RELEASES: Array<{ version: string; date: string; title: string; items: string[]; tag?: string }> = [
   {
+    version: "1.5.0",
+    date: "2026-12-19",
+    tag: "New",
+    title: "Verify before act",
+    items: [
+      "New: verify checks what an agent is about to pay, send, sign or file against your own documents and records, and returns allow, correct, escalate or block with the quote behind each verdict. MCP tool verify, Python SDK client.verify() (SDK 1.4.0), REST POST /verify.",
+      "Measured on our own test sets with documents attached: 189 of 257 verdicts right on the first run over four unseen sets, with 3 claims wrongly marked verified (22 November 2026). The eval kit and reports are in the repository. Web checking is available and not measured yet.",
+      "A request can make the decision rules stricter and can never loosen them.",
+      "Every API call now needs a key. The website is a product page: the search box, playground, comparison pages and share pages are gone.",
+    ],
+  },
+  {
     version: "engine 2026-10-17",
     date: "2026-10-17",
-    tag: "New",
     title: "verify-anything CLI + verification quality: your exact claim, judged against the exact span",
     items: [
       "New: npx verify-anything \"<text | url | file>\" — a one-command claim checker (paste a ChatGPT answer via stdin). Every claim comes back verified / contradicted / unverified with confidence, the source, the reason, and the exact evidence span judged; --verbose shows every source weighed; exit code 1 if anything is contradicted. verify setup registers it as an MCP tool in Claude Desktop, Claude Code, Cursor, Windsurf, Codex and Gemini CLI. Apache-2.0, github.com/LastSearch-HQ/verify.",
@@ -70,7 +81,7 @@ export default function Changelog() {
         description="Every LastSearch release: signed evidence records, content-integrity scanning against prompt injection, live citation health, and the measured numbers behind each."
         canonical="/changelog"
       />
-      <main className="max-w-3xl mx-auto px-6 py-16">
+      <main className="max-w-3xl mx-auto px-6 pt-32 pb-16">
         <div className="flex items-center gap-3 mb-4">
           <LastSearchLogo className="w-8 h-8" />
           <h1 className="text-3xl font-bold">What's new</h1>

@@ -8,17 +8,8 @@ const Terms = () => {
 
   return (
     <div className="min-h-screen">
-      <nav className="lg-bar mx-3 mt-3 rounded-full flex items-center gap-4 px-3 sm:px-5 py-2">
-        <Button variant="ghost" size="icon" onClick={() => navigate("/")}>
-          <ArrowLeft className="w-4 h-4" />
-        </Button>
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
-          <img src="/logo.svg" alt="LastSearch" className="w-4 h-4" />
-          <span className="font-semibold text-sm">LastSearch</span>
-        </div>
-      </nav>
 
-      <div className="max-w-3xl mx-auto px-6 py-12 space-y-8">
+      <div className="max-w-3xl mx-auto px-6 pt-32 pb-12 space-y-8">
         <div>
           <h1 className="text-2xl font-bold mb-2">Terms of Service</h1>
           <p className="text-sm text-muted-foreground">Last updated: December 19, 2026</p>

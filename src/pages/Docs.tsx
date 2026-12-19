@@ -1,874 +1,208 @@
-import { useNavigate, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { SEO } from "@/components/SEO";
-import { motion } from "framer-motion";
-import {
-  ArrowLeft, Search, Layers, Shield, Brain, Zap, AlertTriangle,
-  BarChart3, Terminal, Code2, BookOpen, Github, Cloud, Server,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { LastSearchLogo } from "@/components/LastSearchLogo";
 
-const NAV_ITEMS = [
-  { id: "pipeline", label: "Pipeline", icon: Layers },
-  { id: "thorough-mode", label: "Thorough Mode", icon: Zap },
-  { id: "deep-mode", label: "Deep Mode", icon: Layers },
-  { id: "research-sessions", label: "Research Sessions", icon: Brain },
-  { id: "verification", label: "Verification", icon: Shield },
-  { id: "confidence", label: "Confidence Score", icon: BarChart3 },
-  { id: "domain-authority", label: "Domain Authority", icon: Brain },
-  { id: "contradictions", label: "Contradictions", icon: AlertTriangle },
-  { id: "api", label: "API Reference", icon: Code2 },
-  { id: "hosted-vs-self", label: "Hosted vs Self-Host", icon: Cloud },
-  { id: "query-tips", label: "Query Tips", icon: Search },
-  { id: "faq", label: "FAQ", icon: BookOpen },
+const H2 = "text-3xl sm:text-4xl font-bold tracking-tight scroll-mt-28";
+const P = "text-muted-foreground leading-relaxed max-w-[68ch]";
+const A = "text-foreground underline underline-offset-4 hover:text-accent";
+const REPO = "https://github.com/lastsearch-hq/lastsearch";
+
+const SECTIONS = [
+  { id: "start", label: "Start" },
+  { id: "verify", label: "Verify" },
+  { id: "research", label: "Research tools" },
+  { id: "sessions", label: "Sessions" },
+  { id: "limits", label: "Limits and errors" },
+  { id: "more", label: "More" },
 ];
 
-const Section = ({ id, title, icon: Icon, children }: { id: string; title: string; icon: any; children: React.ReactNode }) => (
-  <section id={id} className="scroll-mt-24">
-    <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true, margin: "-50px" }}>
-      <div className="flex items-center gap-3 mb-4">
-        <div className="p-2 rounded-lg bg-accent/10">
-          <Icon className="w-5 h-5 text-accent" />
-        </div>
-        <h2 className="text-2xl font-bold">{title}</h2>
-      </div>
-      <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">{children}</div>
-    </motion.div>
-  </section>
+const Code = ({ children }: { children: string }) => (
+  <pre translate="no" className="rounded-xl bg-card p-5 text-sm font-mono leading-relaxed overflow-x-auto"><code>{children}</code></pre>
 );
+const C = ({ children }: { children: string }) => <code translate="no" className="font-mono text-[0.9em] text-foreground">{children}</code>;
 
-const CodeBlock = ({ children, label }: { children: string; label?: string }) => (
-  <div className="rounded-xl bg-card border border-border hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 overflow-hidden">
-    {label && (
-      <div className="px-4 py-2 border-b border-border bg-secondary/50">
-        <span className="text-xs font-mono text-muted-foreground">{label}</span>
-      </div>
-    )}
-    <pre className="p-4 overflow-x-auto text-xs font-mono text-secondary-foreground leading-relaxed">{children}</pre>
-  </div>
-);
-
-const Docs = () => {
-  const navigate = useNavigate();
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [hash]);
-
+function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
-    <>
-    <SEO
-      title="Documentation — API Reference, Verification Pipeline, Confidence Scoring"
-      description="API docs for LastSearch. Learn about the verification pipeline, confidence scoring algorithm, thorough mode, domain authority, and how to integrate with MCP, REST API, or Python SDK."
-      canonical="/docs"
-      structuredData={{
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "LastSearch Documentation",
-        "description": "API reference and technical documentation for LastSearch research infrastructure.",
-        "url": "https://lastsearch.ai/docs",
-        "author": { "@type": "Organization", "name": "LastSearch" },
-      }}
-    />
-    <div className="min-h-screen">
-      {/* Nav */}
-      <nav className="lg-bar fixed top-3 left-3 right-3 mx-auto max-w-6xl rounded-full flex items-center justify-between px-3 sm:px-5 py-2 z-50">
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/")}>
-            <ArrowLeft className="w-4 h-4" />
-          </Button>
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
-            <img src="/logo.svg" alt="LastSearch" className="w-5 h-5" />
-            <span className="font-semibold text-sm tracking-tight">LastSearch</span>
-          </div>
-        </div>
-        <div className="flex items-center gap-1 sm:gap-2">
-          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" onClick={() => navigate("/developers")}>
-            <Code2 className="w-4 h-4 sm:hidden" />
-            <span className="hidden sm:inline">Developers</span>
-          </Button>
-          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" asChild>
-            <a href="https://github.com/lastsearch-hq/lastsearch" target="_blank" rel="noopener noreferrer">
-              <Github className="w-4 h-4 sm:hidden" />
-              <span className="hidden sm:inline">GitHub</span>
-            </a>
-          </Button>
-        </div>
-      </nav>
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-left text-[15px]">
+        <thead>
+          <tr className="text-sm text-muted-foreground">{head.map((h) => <th key={h} scope="col" className="font-medium py-2.5 px-4">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={r[0]} className={i % 2 === 0 ? "bg-card" : ""}>
+              {r.map((cell, j) => <td key={j} className={`py-3 px-4 align-top ${j === 0 ? "font-mono text-sm whitespace-nowrap" : "text-muted-foreground"}`}>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-20 flex flex-col lg:flex-row gap-0 lg:gap-10">
-        {/* Sidebar */}
-        <aside className="hidden lg:block w-48 shrink-0 sticky top-24 self-start">
-          <nav className="space-y-1">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-              >
-                <item.icon className="w-3.5 h-3.5 text-accent" />
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </aside>
+const VERIFY_CODE = `from lastsearch import LastSearch
 
-        {/* Content */}
-        <div className="flex-1 min-w-0 space-y-16">
-          {/* Hero */}
-          <div className="relative grid-bg grid-bg-fade rounded-2xl px-4 sm:px-6 py-10 -mx-4 sm:-mx-6">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">How LastSearch Works</h1>
-            <p className="text-muted-foreground max-w-2xl leading-relaxed">
-              LastSearch gives AI agents web research with citations, checked against the sources it finds. Results can still be wrong; confidence scores are estimates.
-              This page explains every feature — how it works, when to use it, and how to integrate it.
-            </p>
-          </div>
+client = LastSearch(api_key="ls_...")
 
-          {/* Pipeline */}
-          <Section id="pipeline" title="The Verification Pipeline" icon={Layers}>
-            <p>Every query goes through a 6-step pipeline. Each step adds a layer of verification.</p>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-              {[
-                { step: "1. Search", desc: "Query the web via multi-provider search. Returns 5-10 relevant results." },
-                { step: "2. Fetch", desc: "Parse each page with Readability. Strip ads, nav, scripts — keep content." },
-                { step: "3. Extract", desc: "LLM extracts structured claims with source attribution." },
-                { step: "4. Verify", desc: "Each claim is scored against its cited source text." },
-                { step: "5. Consensus", desc: "Cross-source check — claims verified against ALL pages, not just cited ones." },
-                { step: "6. Answer", desc: "Generate cited answer with confidence score, claims, sources, and trace." },
-              ].map((s) => (
-                <div key={s.step} className="p-3 rounded-lg bg-card border border-border hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
-                  <span className="text-xs font-semibold text-accent">{s.step}</span>
-                  <p className="text-xs text-muted-foreground mt-1">{s.desc}</p>
-                </div>
-              ))}
-            </div>
-          </Section>
-
-          {/* Thorough Mode */}
-          <Section id="thorough-mode" title="Thorough Mode" icon={Zap}>
-            <p>
-              By default, LastSearch runs in <strong className="text-foreground">fast mode</strong> — a single search-fetch-extract pass.
-              For important queries where thoroughness matters more than speed, use <strong className="text-foreground">thorough mode</strong>.
-            </p>
-
-            <div className="p-4 rounded-xl bg-accent/5 border border-accent/20">
-              <h4 className="text-sm font-semibold text-foreground mb-2">How thorough mode works</h4>
-              <ol className="list-decimal list-inside space-y-1 text-xs">
-                <li>Runs the normal pipeline (search, fetch, extract, verify)</li>
-                <li>Checks the confidence score — if it's below 60%, triggers a retry</li>
-                <li>Rephrases the query using the LLM (alternative terms, more specific phrasing)</li>
-                <li>Runs a second pass with the rephrased query</li>
-                <li>Merges sources from both passes</li>
-                <li>Picks whichever pass produced the higher confidence result</li>
-              </ol>
-            </div>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">When to use it</h4>
-            <ul className="list-disc list-inside space-y-1">
-              <li>Complex or niche topics where the first search might miss key sources</li>
-              <li>When you need high-confidence results and can afford ~2x latency</li>
-              <li>Ambiguous queries that could benefit from rephrasing</li>
-            </ul>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">Usage</h4>
-
-            <CodeBlock label="REST API">{`curl -X POST https://lastsearch.ai/api/browse/answer \\
-  -H "Content-Type: application/json" \\
-  -H "Authorization: Bearer ls_xxx" \\
-  -d '{"query": "What is quantum computing?", "depth": "thorough"}'`}</CodeBlock>
-
-            <CodeBlock label="Python SDK">{`from lastsearch import LastSearch
-
-client = LastSearch(api_key="ls_xxx")
-
-# Fast (default)
-result = client.ask("What is quantum computing?")
-
-# Thorough — auto-retries if confidence < 60%
-result = client.ask("What is quantum computing?", depth="thorough")`}</CodeBlock>
-
-            <CodeBlock label="MCP (Claude Desktop)">{`Ask Claude: "Use answer with depth thorough to research quantum computing"`}</CodeBlock>
-
-            <CodeBlock label="Website">{`Toggle "Fast Mode" → "Thorough Mode" below the search bar, then search.
-Or append &depth=thorough to the results URL.`}</CodeBlock>
-          </Section>
-
-          {/* Deep Mode */}
-          <Section id="deep-mode" title="Deep Mode" icon={Layers}>
-            <p>
-              For complex research requiring comprehensive analysis, use <strong className="text-foreground">deep mode</strong>.
-              Unlike thorough mode (2 passes), deep mode runs an <strong className="text-foreground">iterative agentic research loop</strong> that
-              identifies knowledge gaps and fills them with targeted follow-up searches.
-            </p>
-
-            <div className="p-4 rounded-xl bg-accent/5 border border-accent/20">
-              <h4 className="text-sm font-semibold text-foreground mb-2">How deep mode works</h4>
-              <ol className="list-decimal list-inside space-y-1 text-xs">
-                <li>Runs the full pipeline (search, fetch, extract, verify) — same as a fast pass</li>
-                <li>If confidence is below 85%, triggers <strong>gap analysis</strong> — LLM identifies what's missing</li>
-                <li>Generates targeted follow-up search queries to fill those gaps</li>
-                <li>Runs additional search passes for each follow-up query</li>
-                <li>Merges claims and sources across all passes (deduplicating by content overlap)</li>
-                <li>Re-verifies all merged claims against all page texts</li>
-                <li>Repeats steps 2-6 up to 3 times or until confidence reaches 85%</li>
-              </ol>
-            </div>
-
-            <div className="p-4 rounded-xl bg-yellow-500/5 border border-yellow-500/20">
-              <h4 className="text-sm font-semibold text-foreground mb-2">Quota &amp; requirements</h4>
-              <ul className="list-disc list-inside space-y-1 text-xs">
-                <li>Deep mode costs <strong>3x</strong> a normal query against your premium quota</li>
-                <li>Requires a LastSearch API key (<code className="bg-secondary px-1 rounded">ls_xxx</code>)</li>
-                <li>Falls back to thorough mode if premium quota is exceeded</li>
-                <li>Latency: 10-30s depending on how many follow-up rounds are needed</li>
-              </ul>
-            </div>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">When to use it</h4>
-            <ul className="list-disc list-inside space-y-1">
-              <li>Multi-faceted research questions with several dimensions to cover</li>
-              <li>When you want a more thorough search</li>
-              <li>Topics where a single search pass can't surface all the relevant information</li>
-              <li>Agent workflows that want to lower hallucination risk</li>
-            </ul>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">Response extras</h4>
-            <p>
-              Deep mode responses include a <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">reasoningSteps</code> array showing
-              each research iteration — the query used, gaps identified, claim count, and running confidence.
-              This gives full transparency into the agent's research process.
-            </p>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">Usage</h4>
-
-            <CodeBlock label="REST API">{`curl -X POST https://lastsearch.ai/api/browse/answer \\
-  -H "Content-Type: application/json" \\
-  -H "Authorization: Bearer ls_xxx" \\
-  -d '{"query": "Compare RISC-V vs ARM for edge AI inference", "depth": "deep"}'`}</CodeBlock>
-
-            <CodeBlock label="Python SDK">{`from lastsearch import LastSearch
-
-client = LastSearch(api_key="ls_xxx")
-
-# Deep — iterative research with gap analysis
-result = client.ask(
-    "Compare RISC-V vs ARM for edge AI inference",
-    depth="deep"
+result = client.verify(
+    "Invoice INV-2291 from Acme Supplies is for $48,500.00 against PO-7731. "
+    "The invoice was sent from billing@acme-supp1ies.com. "
+    "Acme Supplies asks for payment to bank account ending in 4471.",
+    sources=[
+        {"id": "vendor-master", "records": [
+            {"name": "Acme Supplies", "domain": "acme-supplies.com",
+             "bank_account": "000123458842"}]},
+        {"id": "purchase-orders", "records": [
+            {"po_number": "PO-7731", "vendor": "Acme Supplies", "amount": 48500.00,
+             "currency": "USD"}]},
+    ],
+    context={"action": "pay_invoice", "high_stakes": True},
 )
 
-# See the reasoning steps
-for step in result.reasoning_steps:
-    print(f"Step {step['step']}: {step['query']} → {step['confidence']:.0%}")`}</CodeBlock>
+if result.decision != "allow":       # block
+    for claim in result.claims:
+        print(claim.verdict, "|", claim.claim, "|", claim.reason)`;
 
-            <CodeBlock label="MCP (Claude Desktop)">{`Ask Claude: "Use answer with depth deep to compare RISC-V vs ARM for edge AI"`}</CodeBlock>
+const RESEARCH_CODE = `result = client.ask("What causes aurora borealis?", depth="thorough")
 
-            <CodeBlock label="Streaming (SSE)">{`curl -N -X POST https://lastsearch.ai/api/browse/answer/stream \\
-  -H "Content-Type: application/json" \\
-  -H "Authorization: Bearer ls_xxx" \\
-  -d '{"query": "Compare RISC-V vs ARM for edge AI", "depth": "deep"}'
+result.answer        # the answer, with citations
+result.confidence    # an estimate from 0 to 1, computed from the evidence
+result.claims        # each claim, whether a source supports it
+result.sources       # the pages it read, with the quotes used`;
 
-# Emits reasoning_step events as research progresses:
-# event: reasoning_step
-# data: {"step":1,"query":"Compare RISC-V vs ARM...","confidence":0.62}
-# event: reasoning_step
-# data: {"step":2,"query":"RISC-V edge AI benchmarks","confidence":0.78}`}</CodeBlock>
-          </Section>
+const SESSION_CODE = `session = client.session("vendor-research")
+session.ask("Who owns Acme Supplies?")     # searches, and remembers what it found
+session.recall("ownership")                # answers from memory, no new search
 
-          {/* Research Sessions */}
-          <Section id="research-sessions" title="Research Sessions (Memory)" icon={Brain}>
-            <p>
-              Persistent research sessions that accumulate knowledge across multiple queries.
-              Each session stores verified claims and automatically <strong className="text-foreground">recalls prior findings</strong> when
-              you ask follow-up questions — building deeper understanding over time.
-            </p>
+share = session.share()                    # {"share_id": ..., "url": ...}
+copy = client.fork_session(share["share_id"])`;
 
-            <div className="p-4 rounded-xl bg-accent/5 border border-accent/20">
-              <h4 className="text-sm font-semibold text-foreground mb-2">How sessions work</h4>
-              <ol className="list-decimal list-inside space-y-1 text-xs">
-                <li>Create a named session (e.g., "quantum-research")</li>
-                <li>Ask questions within the session — each query goes through the full verification pipeline</li>
-                <li>Verified claims are automatically stored in the session knowledge base</li>
-                <li>Future queries recall relevant prior claims before searching — providing context</li>
-                <li>Vague follow-ups like "How does this work?" are automatically contextualized using session knowledge</li>
-              </ol>
-            </div>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">Query contextualization</h4>
-            <p>
-              When you ask a short or vague question (e.g., "How does this work?", "Tell me more"),
-              the system detects it's ambiguous and prepends context from the session name and top recalled claims.
-              This helps keep searches on topic, even for pronouns and references.
-            </p>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">Usage</h4>
-
-            <CodeBlock label="Python SDK">{`from lastsearch import LastSearch
-
-client = LastSearch(api_key="ls_xxx")
-
-# Create a session
-session = client.session("quantum-research")
-
-# First query — 13 claims stored
-r1 = session.ask("What is quantum entanglement?")
-print(f"New claims: {r1.session.new_claims_stored}")
-
-# Follow-up — recalls prior claims automatically
-r2 = session.ask("How is entanglement used in computing?")
-print(f"Recalled: {r2.session.recalled_claims}")
-
-# Export all accumulated knowledge
-knowledge = session.knowledge()`}</CodeBlock>
-
-            <CodeBlock label="REST API">{`# Create session
-curl -X POST https://lastsearch.ai/api/session \\
-  -H "Authorization: Bearer ls_xxx" \\
-  -d '{"name": "quantum-research"}'
-# Returns: { "success": true, "result": { "id": "abc123", "name": "quantum-research" } }
-
-# Ask within session
-curl -X POST https://lastsearch.ai/api/session/abc123/ask \\
-  -H "Authorization: Bearer ls_xxx" \\
-  -d '{"query": "What is quantum entanglement?"}'
-
-# Recall without new search
-curl -X POST https://lastsearch.ai/api/session/abc123/recall \\
-  -d '{"query": "entanglement"}'
-
-# Export knowledge
-curl https://lastsearch.ai/api/session/abc123/knowledge`}</CodeBlock>
-
-            <CodeBlock label="MCP (Claude Desktop)">{`Ask Claude: "Create a research session called quantum-research"
-Then: "In the quantum-research session, what is quantum entanglement?"
-Then: "How is entanglement used in computing?" — prior findings are recalled automatically`}</CodeBlock>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">Response fields</h4>
-            <CodeBlock label="Session ask response">{`{
-  "answer": "...",
-  "confidence": 0.85,
-  "session": {
-    "id": "abc123",
-    "name": "quantum-research",
-    "recalledClaims": 5,    // prior findings recalled for this query
-    "newClaimsStored": 8    // new claims added to session knowledge
-  }
-}`}</CodeBlock>
-
-            <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20">
-              <h4 className="text-sm font-semibold text-foreground mb-1">API key required</h4>
-              <p className="text-xs">
-                Sessions require a LastSearch API key (<code className="bg-secondary px-1 rounded">ls_xxx</code>) for identity and ownership.
-                Get a free key at <a href="https://lastsearch.ai/dashboard" className="text-accent hover:underline">lastsearch.ai/dashboard</a>.
-                For MCP, set <code className="bg-secondary px-1 rounded">LASTSEARCH_API_KEY</code> env var.
-                For Python SDK, pass <code className="bg-secondary px-1 rounded">api_key="ls_xxx"</code>.
-                For REST API, use <code className="bg-secondary px-1 rounded">Authorization: Bearer ls_xxx</code>.
-              </p>
-            </div>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">Sharing & Forking</h4>
-            <p>
-              Sessions can be shared by ID and forked by other agents through the API.
-              One agent builds up research, shares the ID, another agent forks it and continues — enabling <strong className="text-foreground">collaborative, multi-agent research</strong>.
-            </p>
-
-            <CodeBlock label="Python SDK">{`# Share a session
-share = session.share()
-print(share.share_id)  # abc123def456
-
-# Another agent forks and continues
-forked = client.fork_session(share.share_id)
-forked_session = client.session(forked.session.name)
-forked_session.ask("What about dark energy?")`}</CodeBlock>
-
-            <CodeBlock label="REST API">{`# Share
-curl -X POST https://lastsearch.ai/api/session/abc123/share \\
-  -H "Authorization: Bearer ls_xxx"
-# Returns: { "shareId": "abc123def456" }
-
-# View shared session (API key required)
-curl https://lastsearch.ai/api/session/share/abc123def456 \\
-  -H "X-API-Key: ls_xxx"
-
-# Fork into your account
-curl -X POST https://lastsearch.ai/api/session/share/abc123def456/fork \\
-  -H "Authorization: Bearer ls_xxx"`}</CodeBlock>
-
-            <CodeBlock label="MCP">{`Ask Claude: "Share my quantum-research session"
-→ Returns a share ID
-
-Another agent: "Fork the shared session abc123def456"
-→ Creates a copy with all knowledge, ready to continue`}</CodeBlock>
-          </Section>
-
-          {/* Verification */}
-          <Section id="verification" title="Claim Verification" icon={Shield}>
-            <p>
-              After the LLM extracts claims, each one is verified against the actual source page text.
-              This helps catch claims that have no support in the cited sources.
-            </p>
-
-            <h4 className="text-sm font-semibold text-foreground">Hybrid evidence matching</h4>
-            <p>
-              Claims are verified using a hybrid matching approach that combines keyword relevance with semantic understanding to find supporting evidence.
-            </p>
-
-            <h4 className="text-sm font-semibold text-foreground">Source quote verification</h4>
-            <p>
-              LLM-extracted quotes are verified against actual page text using multi-strategy matching.
-              Sources get a <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">verified: true</code> flag when their quote is confirmed in the original content.
-            </p>
-
-            <h4 className="text-sm font-semibold text-foreground">Cross-source consensus</h4>
-            <p>
-              Each claim is verified against <em>all</em> available page texts, not just its cited sources.
-              A claim found in 3+ independent domains gets <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">consensusLevel: "strong"</code>.
-              Single-source claims are flagged as <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">"weak"</code>.
-            </p>
-
-            <h4 className="text-sm font-semibold text-foreground">Response fields</h4>
-            <CodeBlock label="Claim object">{`{
-  "claim": "Aurora borealis is caused by solar wind particles...",
-  "sources": ["https://nasa.gov/..."],
-  "verified": true,
-  "verificationScore": 0.82,
-  "consensusCount": 3,
-  "consensusLevel": "strong"
-}`}</CodeBlock>
-          </Section>
-
-          {/* Confidence */}
-          <Section id="confidence" title="8-Factor Confidence Score" icon={BarChart3}>
-            <p>
-              Confidence scores are <strong className="text-foreground">evidence-based</strong>, not LLM self-assessed.
-              The score is computed from 7 real signals after verification:
-            </p>
-
-            <div className="overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] sm:[mask-image:none]">
-              <table className="w-full text-xs min-w-[400px]">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="text-left py-2 pr-4 font-semibold text-foreground">Factor</th>
-                    <th className="text-left py-2 pr-4 font-semibold text-foreground">Weight</th>
-                    <th className="text-left py-2 font-semibold text-foreground">What it measures</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/50">
-                  <tr><td className="py-2 pr-4">Verification rate</td><td className="py-2 pr-4 text-accent font-mono">25%</td><td className="py-2">% of claims verified in actual source text</td></tr>
-                  <tr><td className="py-2 pr-4">Domain authority</td><td className="py-2 pr-4 text-accent font-mono">20%</td><td className="py-2">Avg authority tier of source domains</td></tr>
-                  <tr><td className="py-2 pr-4">Source count</td><td className="py-2 pr-4 text-accent font-mono">15%</td><td className="py-2">More sources = more corroboration (log curve)</td></tr>
-                  <tr><td className="py-2 pr-4">Consensus</td><td className="py-2 pr-4 text-accent font-mono">15%</td><td className="py-2">Cross-source agreement across independent domains</td></tr>
-                  <tr><td className="py-2 pr-4">Domain diversity</td><td className="py-2 pr-4 text-accent font-mono">10%</td><td className="py-2">Unique domains / total sources</td></tr>
-                  <tr><td className="py-2 pr-4">Claim grounding</td><td className="py-2 pr-4 text-accent font-mono">10%</td><td className="py-2">% of claims citing at least one source</td></tr>
-                  <tr><td className="py-2 pr-4">Citation depth</td><td className="py-2 pr-4 text-accent font-mono">5%</td><td className="py-2">Avg sources per claim (capped at 3)</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p>
-              <strong className="text-foreground">Contradiction penalty:</strong> Each detected contradiction subtracts 0.05 from the raw score.
-              Final range: <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">0.10</code> (unverified, unknown sources)
-              to <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">0.97</code> (verified, multi-source consensus from authoritative domains).
-            </p>
-
-            <h4 className="text-sm font-semibold text-foreground">How to interpret scores</h4>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {[
-                { range: "0.80+", label: "High", color: "text-emerald-400", desc: "Well-verified, multiple authoritative sources" },
-                { range: "0.60-0.79", label: "Moderate", color: "text-amber-400", desc: "Partially verified, decent sources" },
-                { range: "0.40-0.59", label: "Low", color: "text-orange-400", desc: "Weak verification or few sources" },
-                { range: "< 0.40", label: "Very Low", color: "text-red-400", desc: "Little support found, or low-authority sources" },
-              ].map((s) => (
-                <div key={s.range} className="p-3 rounded-lg bg-card border border-border hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
-                  <span className={`text-xs font-mono font-bold ${s.color}`}>{s.range}</span>
-                  <p className="text-xs font-semibold text-foreground mt-1">{s.label}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{s.desc}</p>
-                </div>
+export default function Docs() {
+  return (
+    <>
+      <SEO
+        title="Docs"
+        description="How to use LastSearch: get a key, install the MCP server or the Python SDK, check a draft against your documents with verify, and use the web research tools."
+        canonical="/docs"
+      />
+      <main className="px-5 sm:px-8 pt-32 pb-16">
+        <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
+          <nav aria-label="On this page" className="hidden lg:block">
+            <ul className="sticky top-28 space-y-1 text-sm">
+              {SECTIONS.map((s) => (
+                <li key={s.id}><a href={`#${s.id}`} className="block rounded-lg px-3 py-1.5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{s.label}</a></li>
               ))}
-            </div>
-          </Section>
+            </ul>
+          </nav>
 
-          {/* Domain Authority */}
-          <Section id="domain-authority" title="Domain Authority" icon={Brain}>
-            <p>
-              10,000+ domains are classified into 5 authority tiers, with dynamic authority scoring that improves from real query data. Unknown domains get a neutral score (0.50).
-            </p>
+          <div className="space-y-20 min-w-0">
+            <header>
+              <h1 className="text-5xl sm:text-6xl font-bold tracking-tighter leading-[1.02]">Docs</h1>
+              <p className="mt-5 text-lg text-muted-foreground max-w-[60ch]">Everything needed to check a draft before an agent acts on it, and to research the web with sources.</p>
+            </header>
 
-            <div className="overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] sm:[mask-image:none]">
-              <table className="w-full text-xs min-w-[400px]">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="text-left py-2 pr-4 font-semibold text-foreground">Tier</th>
-                    <th className="text-left py-2 pr-4 font-semibold text-foreground">Score</th>
-                    <th className="text-left py-2 font-semibold text-foreground">Examples</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/50">
-                  <tr><td className="py-2 pr-4">Institutional</td><td className="py-2 pr-4 font-mono">0.95</td><td className="py-2">.gov, .edu, WHO, CDC, Nature</td></tr>
-                  <tr><td className="py-2 pr-4">Major news</td><td className="py-2 pr-4 font-mono">0.80</td><td className="py-2">Reuters, AP, BBC, NYT</td></tr>
-                  <tr><td className="py-2 pr-4">Tech / reference</td><td className="py-2 pr-4 font-mono">0.70</td><td className="py-2">Wikipedia, MDN, Stack Overflow</td></tr>
-                  <tr><td className="py-2 pr-4">Community</td><td className="py-2 pr-4 font-mono">0.50</td><td className="py-2">Medium, Reddit, dev blogs</td></tr>
-                  <tr><td className="py-2 pr-4">Low quality</td><td className="py-2 pr-4 font-mono">0.20</td><td className="py-2">Content farms, SEO spam</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h4 className="text-sm font-semibold text-foreground pt-2">Self-improving scores</h4>
-            <p>
-              Authority scores blend curated ratings with real verification data, improving automatically over time.
-              Every query feeds verification signals back into the system.
-            </p>
-            <p>
-              Curated tier scores are used at first. As evidence accumulates for a domain,
-              its observed verification rate gradually takes over, so the scores adjust as
-              LastSearch is used. They remain estimates.
-            </p>
-          </Section>
-
-          {/* Contradictions */}
-          <Section id="contradictions" title="Contradiction Detection" icon={AlertTriangle}>
-            <p>
-              Claim pairs are analyzed for semantic conflicts using topic overlap and negation asymmetry.
-              When two claims discuss the same topic but assert opposite things, a contradiction is flagged.
-            </p>
-
-            <CodeBlock label="Contradiction in response">{`{
-  "contradictions": [
-    {
-      "claimA": "Python is the fastest growing programming language",
-      "claimB": "JavaScript remains the most rapidly adopted language",
-      "topic": "programming language growth"
-    }
-  ]
-}`}</CodeBlock>
-
-            <p>
-              Each contradiction <strong className="text-foreground">penalizes the confidence score by 0.05</strong>.
-              Agents can use the <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">contradictions</code> field
-              to flag uncertainty or ask for clarification instead of choosing between conflicting claims.
-            </p>
-          </Section>
-
-          {/* API Reference */}
-          <Section id="api" title="API Reference" icon={Code2}>
-            <h4 className="text-sm font-semibold text-foreground">REST API</h4>
-            <div className="overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] sm:[mask-image:none]">
-              <table className="w-full text-xs min-w-[400px]">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="text-left py-2 pr-4 font-semibold text-foreground">Endpoint</th>
-                    <th className="text-left py-2 font-semibold text-foreground">Description</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/50">
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /browse/search</td><td className="py-2">Search the web</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /browse/open</td><td className="py-2">Fetch and parse a page</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /browse/extract</td><td className="py-2">Extract structured claims from a page</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /browse/answer</td><td className="py-2">Full pipeline with citations. Accepts <code className="bg-secondary px-1 rounded">depth: "fast" | "thorough" | "deep"</code></td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /browse/compare</td><td className="py-2">Compare raw LLM vs source-checked answer</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /browse/answer/stream</td><td className="py-2">Streaming answer via SSE — real-time progress events</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /browse/clarity</td><td className="py-2">Clarity — answer mode that aims to reduce hallucinations. Three modes: prompt (enhanced prompts only), answer (LLM, default), verified (LLM + web fusion)</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /session</td><td className="py-2">Create a research session</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /session/:id/ask</td><td className="py-2">Research with session memory (recalls + stores claims)</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /session/:id/recall</td><td className="py-2">Query session knowledge without new search</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /session/:id/knowledge</td><td className="py-2">Export all session claims</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /session/:id/share</td><td className="py-2">Share a session publicly (returns shareId)</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /session/share/:shareId</td><td className="py-2">View a shared session (API key required)</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /session/share/:shareId/fork</td><td className="py-2">Fork a shared session into your account</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /session/:id</td><td className="py-2">Get session details</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /sessions</td><td className="py-2">List your sessions (authenticated)</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">DELETE /session/:id</td><td className="py-2">Delete a session (authenticated)</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /browse/share/:id</td><td className="py-2">Get a shared result</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /browse/stats</td><td className="py-2">Total queries answered</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /browse/sources/top</td><td className="py-2">Top cited source domains</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /user/stats</td><td className="py-2">Your query stats (authenticated)</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">GET /user/history</td><td className="py-2">Your query history (authenticated)</td></tr>
-                  <tr><td className="py-2 pr-4 font-mono text-accent">POST /browse/feedback</td><td className="py-2">Submit feedback on a result (good/bad/wrong)</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h4 className="text-sm font-semibold text-foreground pt-4">Python SDK</h4>
-            <CodeBlock label="pip install lastsearch">{`from lastsearch import LastSearch
-
-client = LastSearch(api_key="ls_xxx")
-
-# Full pipeline
-result = client.ask("What is quantum computing?")
-result = client.ask("What is quantum computing?", depth="thorough")
-result = client.ask("What is quantum computing?", depth="deep")
-
-# Individual tools
-results = client.search("AI news", limit=5)
-page = client.open("https://example.com")
-extract = client.extract("https://example.com", query="pricing")
-compare = client.compare("Is Python faster than Rust?")
-
-# Research sessions
-session = client.session("my-research")
-r = session.ask("What is quantum computing?")
-knowledge = session.knowledge()`}</CodeBlock>
-
-            <h4 className="text-sm font-semibold text-foreground pt-4">Framework Integrations</h4>
-            <CodeBlock label="pip install langchain-lastsearch">{`from langchain_lastsearch import LastSearchAnswerTool
-
-tool = LastSearchAnswerTool(api_key="ls_xxx")
-result = tool.invoke({"query": "What is quantum computing?", "depth": "thorough"})
-
-# 4 tools: LastSearchSearchTool, LastSearchAnswerTool,
-#           LastSearchExtractTool, LastSearchCompareTool`}</CodeBlock>
-            <p>
-              Also available: <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">pip install crewai-lastsearch</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">pip install llamaindex-lastsearch</code>
-            </p>
-
-            <h4 className="text-sm font-semibold text-foreground pt-4">MCP Server</h4>
-            <CodeBlock label="Setup">{`npx lastsearch setup`}</CodeBlock>
-            <p>
-              13 tools: <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">search</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">open</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">extract</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">answer</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">compare</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">clarity</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">feedback</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">session_create</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">session_ask</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">session_recall</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">session_share</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">session_knowledge</code>,{" "}
-              <code className="bg-secondary px-1.5 py-0.5 rounded text-xs">session_fork</code>.
-              Works with Claude Desktop, Cursor, and Windsurf.
-            </p>
-
-            <h4 className="text-sm font-semibold text-foreground pt-4">Authentication</h4>
-            <div className="overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] sm:[mask-image:none]">
-              <table className="w-full text-xs min-w-[400px]">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="text-left py-2 pr-4 font-semibold text-foreground">Method</th>
-                    <th className="text-left py-2 pr-4 font-semibold text-foreground">How</th>
-                    <th className="text-left py-2 font-semibold text-foreground">Limits</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/50">
-                  <tr><td className="py-2 pr-4">API Key (Free)</td><td className="py-2 pr-4"><code className="bg-secondary px-1 rounded">Authorization: Bearer ls_xxx</code></td><td className="py-2">100 queries/day + sessions</td></tr>
-                  <tr><td className="py-2 pr-4">Hosted for teams (interest form)</td><td className="py-2 pr-4">—</td><td className="py-2">Interested in a hosted version for teams? Register interest. There are no paid plans today; LastSearch is free.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </Section>
-
-          {/* Hosted vs Self-Hosted */}
-          <Section id="hosted-vs-self" title="Hosted vs Self-Hosted" icon={Cloud}>
-            <p>
-              LastSearch follows an open-core model. The SDKs, MCP server, and frontend are Apache 2.0 licensed.
-              The verification engine runs as a hosted service at{" "}
-              <a href="https://lastsearch.ai" className="text-accent hover:underline">lastsearch.ai</a>.
-              Here's what the hosted service provides:
-            </p>
-
-            <div className="overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] sm:[mask-image:none]">
-              <table className="w-full text-xs min-w-[400px]">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="text-left py-2 pr-4 font-semibold text-foreground">Feature</th>
-                    <th className="text-left py-2 pr-4 font-semibold text-foreground">Hosted (lastsearch.ai)</th>
-                    <th className="text-left py-2 font-semibold text-foreground">Self-Hosted</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/50">
-                  <tr><td className="py-2 pr-4">Domain authority</td><td className="py-2 pr-4 text-accent">Self-improving from all users' data</td><td className="py-2">Static tiers only</td></tr>
-                  <tr><td className="py-2 pr-4">Cache</td><td className="py-2 pr-4 text-accent">Shared across all users — popular queries are instant</td><td className="py-2">Your queries only</td></tr>
-                  <tr><td className="py-2 pr-4">Tuning over time</td><td className="py-2 pr-4 text-accent">Domain scores adjusted from aggregate query data</td><td className="py-2">Static unless you update it</td></tr>
-                  <tr><td className="py-2 pr-4">Updates</td><td className="py-2 pr-4 text-accent">Automatic — new algorithms, domains, features</td><td className="py-2">Manual git pull</td></tr>
-                  <tr><td className="py-2 pr-4">Infrastructure</td><td className="py-2 pr-4 text-accent">Hosted for you, best effort (no uptime guarantee)</td><td className="py-2">You manage everything</td></tr>
-                  <tr><td className="py-2 pr-4">API key management</td><td className="py-2 pr-4 text-accent">One LastSearch key bundles all services</td><td className="py-2">Configure search and LLM provider keys yourself</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div className="p-4 rounded-xl bg-accent/5 border border-accent/20">
-              <h4 className="text-sm font-semibold text-foreground mb-2">The data flywheel</h4>
-              <p className="text-xs">
-                The hosted service aggregates anonymized verification signals from thousands of queries across all users.
-                When a domain consistently produces verified claims, its authority score rises. When it doesn't, the score drops.
-                The idea is that scores improve as more signals come in, which a single self-hosted instance would see less of.
+            <section aria-labelledby="start" className="space-y-5">
+              <h2 id="start" className={H2}>Start</h2>
+              <p className={P}>
+                Every call needs a free key. Sign in, open your <Link to="/dashboard" className={A}>dashboard</Link> and create one. It starts with <C>ls_</C>. Send it as <C>X-API-Key: ls_xxx</C> or <C>Authorization: Bearer ls_xxx</C>.
               </p>
-            </div>
+              <Table
+                head={["Surface", "Install", "Where the key goes"]}
+                rows={[
+                  ["MCP server", "npx lastsearch setup", "The setup command asks for it, or set LASTSEARCH_API_KEY"],
+                  ["Python SDK", "pip install lastsearch", "LastSearch(api_key=\"ls_xxx\")"],
+                  ["REST API", "https://lastsearch.ai/api", "The X-API-Key header"],
+                ]}
+              />
+              <p className={P}>Every response has the same shape: <C>{"{ success, result }"}</C> when it works and <C>{"{ success: false, error }"}</C> when it does not.</p>
+            </section>
 
-            <p>
-              Self-hosting is great for air-gapped environments, compliance requirements, or experimentation.
-              The hosted service gets these aggregate updates automatically. Either way, treat results as research to check, not as guaranteed facts.
-            </p>
-          </Section>
+            <section aria-labelledby="verify" className="space-y-5">
+              <h2 id="verify" className={H2}>Verify</h2>
+              <p className={P}>
+                Pass what the agent is about to act on, and the documents or records it should agree with. Sources travel with the request and are not stored. The same check is <C>POST /verify</C>, <C>client.verify()</C> and the MCP tool <C>verify</C>.
+              </p>
+              <Code>{VERIFY_CODE}</Code>
+              <Table
+                head={["Field", "What it is"]}
+                rows={[
+                  ["text", "The draft. Each checkable sentence becomes a claim. Give text or claims."],
+                  ["claims", "Claims to check as given, up to 50."],
+                  ["sources", "Up to 20. Each has an id and one of: content (text, markdown, CSV or JSON), records (JSON objects), or content_base64 (a PDF with a text layer)."],
+                  ["context", "action names what the agent is about to do. high_stakes: true treats every claim as high stakes."],
+                  ["policy", "Stricter rules for this request. It can tighten the server's rules and cannot loosen them."],
+                  ["web", "Also check the public web. Off when you send sources. Its accuracy has not been measured yet."],
+                ]}
+              />
+              <Table
+                head={["Decision", "When"]}
+                rows={[
+                  ["allow", "Every claim matched a quoted source."],
+                  ["correct", "A claim is contradicted or partly right. The result carries the correct value."],
+                  ["escalate", "A high-stakes claim was not found in the sources. Send it to a person."],
+                  ["block", "A high-stakes claim is contradicted by the sources."],
+                ]}
+              />
+              <p className={P}>
+                Each claim comes back as <C>verified</C>, <C>contradicted</C>, <C>partial</C> or <C>unverifiable</C>, with a reason, and with the exact quote and its location for every verdict other than unverifiable. The result also carries warnings (for example, source text that reads like instructions to an AI is never used as evidence) and a hashes-only audit record.
+              </p>
+              <p className={P}>
+                <Link to="/verify" className={A}>How the check works, and what we measured</Link>
+              </p>
+            </section>
 
-          {/* Query Tips */}
-          <Section id="query-tips" title="Query Tips" icon={Search}>
-            <p>
-              LastSearch classifies queries into types and optimizes each differently.
-              Here's how to get the best results for each type:
-            </p>
+            <section aria-labelledby="research" className="space-y-5">
+              <h2 id="research" className={H2}>Research tools</h2>
+              <p className={P}>The same package searches the web for your agent and shows which claims its sources support. The confidence score is an estimate computed from the evidence, not the model's opinion of itself, and it can be wrong.</p>
+              <Code>{RESEARCH_CODE}</Code>
+              <Table
+                head={["Tool", "What it does", "REST", "Python"]}
+                rows={[
+                  ["answer", "Search, read and answer with citations", "POST /browse/answer", "client.ask()"],
+                  ["search", "Search the web", "POST /browse/search", "client.search()"],
+                  ["open", "Fetch a page as clean text", "POST /browse/open", "client.open()"],
+                  ["extract", "Pull claims and quotes from a page", "POST /browse/extract", "client.extract()"],
+                  ["compare", "A raw model answer beside a source-checked one", "POST /browse/compare", "client.compare()"],
+                  ["clarity", "Rewrite a prompt, or answer with grounding", "POST /browse/clarity", "client.clarity()"],
+                  ["verify_document", "Check a long document claim by claim against the web", "POST /browse/verify-document", "client.verify_document()"],
+                ]}
+              />
+              <p className={P}>
+                <C>depth</C> sets how hard an answer is checked: <C>fast</C> is one pass, <C>thorough</C> re-searches weak claims and looks for counter-evidence, and <C>deep</C> goes further and counts as three queries.
+              </p>
+            </section>
 
-            {[
-              {
-                type: "Factual",
-                desc: "Direct questions with verifiable answers. These get the highest confidence scores because claims can be cross-verified across multiple sources.",
-                good: [
-                  "What is the current population of Tokyo?",
-                  "When was the transistor invented?",
-                  "What is the melting point of titanium?",
-                ],
-                bad: [
-                  "Tell me about Tokyo",
-                  "Transistors",
-                ],
-                tip: "Be specific. Ask for concrete facts rather than broad overviews.",
-              },
-              {
-                type: "How-to / Explanatory",
-                desc: "Questions about mechanisms, processes, or procedures. Works best when the query targets a specific mechanism.",
-                good: [
-                  "How does mRNA vaccine technology work at the molecular level?",
-                  "How does retrieval-augmented generation (RAG) improve LLM accuracy?",
-                  "How do carbon capture and storage technologies work?",
-                ],
-                bad: [
-                  "Explain vaccines",
-                  "What is RAG?",
-                ],
-                tip: "Include the specific mechanism or process you want explained. \"How does X work\" outperforms \"What is X\".",
-              },
-              {
-                type: "Comparison",
-                desc: "Comparing two or more things. Use the /compare endpoint for side-by-side raw LLM vs source-checked results.",
-                good: [
-                  "How does solar energy compare to wind energy in cost and efficiency?",
-                  "What are the key differences between PostgreSQL and MySQL for modern applications?",
-                  "Kubernetes vs Docker Swarm: which is better for container orchestration?",
-                ],
-                bad: [
-                  "Solar vs wind",
-                  "Best database",
-                ],
-                tip: "Name both things explicitly and specify the comparison dimension (cost, performance, safety, etc.).",
-              },
-              {
-                type: "Time-sensitive",
-                desc: "Questions about current events or recent developments. These get shorter cache TTLs to stay fresh.",
-                good: [
-                  "What are the latest findings from the James Webb Space Telescope?",
-                  "What is the current state of the global semiconductor supply chain?",
-                  "How has the AI boom affected energy consumption in data centers?",
-                ],
-                bad: [
-                  "JWST news",
-                  "Chip shortage",
-                ],
-                tip: "Include temporal context like \"latest\", \"current state\", or \"recent developments\".",
-              },
-              {
-                type: "Opinion / Nuanced",
-                desc: "Topics with multiple valid perspectives. LastSearch searches more sources and highlights contradictions.",
-                good: [
-                  "Is nuclear energy safe and should it be expanded to fight climate change?",
-                  "What are the arguments for and against universal basic income?",
-                  "Should AI-generated art be eligible for copyright protection?",
-                ],
-                bad: [
-                  "Is nuclear good?",
-                  "UBI opinions",
-                ],
-                tip: "Frame as a balanced question. LastSearch will surface contradictions and multiple viewpoints automatically.",
-              },
-            ].map((item) => (
-              <div key={item.type} className="p-4 rounded-xl bg-card border border-border hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 space-y-3">
-                <div className="flex items-center gap-2">
-                  <h4 className="text-sm font-semibold text-foreground">{item.type}</h4>
-                </div>
-                <p className="text-xs">{item.desc}</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div>
-                    <p className="text-xs font-medium text-green-400 mb-1">Good queries:</p>
-                    <ul className="space-y-1">
-                      {item.good.map((q) => (
-                        <li key={q} className="text-xs text-muted-foreground">• {q}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <p className="text-xs font-medium text-red-400 mb-1">Too vague:</p>
-                    <ul className="space-y-1">
-                      {item.bad.map((q) => (
-                        <li key={q} className="text-xs text-muted-foreground">• {q}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-                <p className="text-xs text-accent">Tip: {item.tip}</p>
-              </div>
-            ))}
-          </Section>
+            <section aria-labelledby="sessions" className="space-y-5">
+              <h2 id="sessions" className={H2}>Sessions</h2>
+              <p className={P}>A session keeps what it has learned, so later questions build on earlier ones. A shared session can be read or forked by anyone who has its ID and a key.</p>
+              <Code>{SESSION_CODE}</Code>
+            </section>
 
-          {/* FAQ */}
-          <Section id="faq" title="FAQ" icon={BookOpen}>
-            {[
-              {
-                q: "Why is my confidence score low (40-60%)?",
-                a: "Confidence depends on real evidence signals. Common reasons for lower scores: the topic has few authoritative sources online, claims are only found in one source (weak consensus), or the sources are community-tier domains. Try thorough mode — it often improves scores by finding better sources on a rephrased query.",
-              },
-              {
-                q: "What's the difference between fast and thorough mode?",
-                a: "Fast mode runs one search-fetch-extract pass. Thorough mode does the same, then checks confidence — if below 60%, it rephrases your query and runs a second pass, merging sources from both. Thorough mode takes ~2x longer but produces higher-confidence results on complex queries.",
-              },
-              {
-                q: "How does LastSearch differ from Perplexity?",
-                a: "Perplexity is a consumer search engine for humans. LastSearch is research infrastructure for AI agents. It returns structured JSON (claims, sources, confidence, trace) that agents can programmatically evaluate — not a chat response. Available as MCP server, REST API, and Python SDK.",
-              },
-              {
-                q: "Is the confidence score the LLM's self-assessment?",
-                a: "No. The LLM never sees or sets the confidence score. It's computed post-extraction from 7 real signals: verification rate, domain authority, source count, consensus, domain diversity, claim grounding, and citation depth.",
-              },
-              {
-                q: "What does 'self-improving' mean?",
-                a: "Domain authority scores start from curated tiers (gov/edu = high, content farms = low). Over time, real verification data from queries is blended in automatically. Domains that consistently produce verified claims get higher scores; unreliable ones get lower scores. The scores adjust with use; they are still estimates.",
-              },
-              {
-                q: "Can I self-host LastSearch?",
-                a: "The SDKs, MCP server, and frontend are open-source (Apache 2.0) and can be run locally. The verification engine runs as a hosted service — all API requests are processed by LastSearch cloud infrastructure. This gives you the benefit of the self-improving data flywheel, shared cache, and automatic updates without managing any infrastructure.",
-              },
-              {
-                q: "What is the open-core model?",
-                a: "LastSearch uses an open-core model. The client-side components (MCP server, Python SDK, LangChain integration, frontend) are fully open-source under Apache 2.0. The verification engine (search, extraction, verification pipeline, confidence scoring) is a hosted service. All API access requires a LastSearch API key (ls_xxx) — get a free one at lastsearch.ai/dashboard.",
-              },
-              {
-                q: "How is my query data used?",
-                a: "Your queries are processed to generate answers and cached to improve response times. Anonymized, domain-level verification signals (e.g., 'wikipedia.org verified 82% of claims across 500 queries') are aggregated to improve domain authority scores for all users. We do not show your queries to other users, and cached answers are kept separately for each account. Anyone you give a result's link to can open that result page. Claim-evidence pairs, with the query text they came from, are used to train our small verification classifiers (not large language models). See our Privacy Policy for full details of what is stored, for how long, and how to delete it.",
-              },
-              {
-                q: "What are Research Sessions?",
-                a: "Sessions give your agents persistent memory across multiple research queries. Create a session, ask questions within it, and each query automatically stores verified claims. Follow-up queries recall prior findings before searching, building deeper understanding over time. Vague follow-ups like 'How does this work?' are automatically contextualized using the session's accumulated knowledge.",
-              },
-              {
-                q: "What LLM does LastSearch use?",
-                a: "An advanced LLM via OpenRouter handles claim extraction and answer generation. All verification (evidence matching, consensus, domain authority, contradictions) happens in code — not in the LLM.",
-              },
-            ].map((item) => (
-              <div key={item.q} className="p-4 rounded-xl bg-card border border-border hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
-                <h4 className="text-sm font-semibold text-foreground mb-2">{item.q}</h4>
-                <p className="text-xs">{item.a}</p>
-              </div>
-            ))}
-          </Section>
+            <section aria-labelledby="limits" className="space-y-5">
+              <h2 id="limits" className={H2}>Limits and errors</h2>
+              <Table
+                head={["What", "Limit"]}
+                rows={[
+                  ["No key", "401. Every query, verify and session call needs a valid key."],
+                  ["Research", "100 full-pipeline queries a day on a free key; deep counts as three. After that, answers fall back to keyword checks until the next day."],
+                  ["Verify", "Per request: 50 claims, 20 sources, 400,000 characters of source text, 20 claims checked against the web."],
+                  ["Too many requests", "429. Wait and retry."],
+                ]}
+              />
+              <p className={P}>Limits may change. This is a free project with real running costs.</p>
+            </section>
+
+            <section aria-labelledby="more" className="space-y-5">
+              <h2 id="more" className={H2}>More</h2>
+              <ul className="space-y-2 text-lg">
+                <li><a className={A} href={`${REPO}#readme`} target="_blank" rel="noopener noreferrer">The full reference on GitHub</a></li>
+                <li><a className={A} href={`${REPO}/tree/main/examples/verify-before-act`} target="_blank" rel="noopener noreferrer">Six worked verify examples</a></li>
+                <li><a className={A} href={`${REPO}/tree/main/evals`} target="_blank" rel="noopener noreferrer">The eval kit and reports</a></li>
+                <li><a className={A} href="https://discord.gg/s8wj7tBAM" target="_blank" rel="noopener noreferrer">Questions, on Discord</a></li>
+              </ul>
+            </section>
+          </div>
         </div>
-      </div>
-    </div>
+      </main>
     </>
   );
-};
-
-export default Docs;
+}

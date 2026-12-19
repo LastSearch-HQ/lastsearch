@@ -11,21 +11,17 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { SiteFooter } from "./components/SiteFooter";
+import { SiteNav } from "./components/SiteNav";
 
 // Lazy-load all pages for route-based code splitting
 const Index = lazy(() => import("./pages/Index"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Admin = lazy(() => import("./pages/Admin"));
-const Developers = lazy(() => import("./pages/Developers"));
-const Recipes = lazy(() => import("./pages/Recipes"));
-const Scorecard = lazy(() => import("./pages/Scorecard"));
 const Verify = lazy(() => import("./pages/Verify"));
 const Changelog = lazy(() => import("./pages/Changelog"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
-const Alternatives = lazy(() => import("./pages/Alternatives"));
-const AlternativeDetail = lazy(() => import("./pages/AlternativeDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -46,6 +42,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
+          <SiteNav />
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Index />} />
@@ -58,16 +55,16 @@ const App = () => (
               <Route path="/sessions" element={<Navigate to="/" replace />} />
               <Route path="/session/share/:shareId" element={<Navigate to="/" replace />} />
               <Route path="/admin" element={<Admin />} />
-              <Route path="/developers" element={<Developers />} />
-              <Route path="/recipes" element={<Recipes />} />
-              <Route path="/scorecard" element={<Scorecard />} />
+              <Route path="/developers" element={<Navigate to="/docs" replace />} />
+              <Route path="/recipes" element={<Navigate to="/docs" replace />} />
+              <Route path="/scorecard" element={<Navigate to="/verify" replace />} />
               <Route path="/verify" element={<Verify />} />
               <Route path="/changelog" element={<Changelog />} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
-              <Route path="/alternatives" element={<Alternatives />} />
-              <Route path="/alternatives/:slug" element={<AlternativeDetail />} />
+              <Route path="/alternatives" element={<Navigate to="/" replace />} />
+              <Route path="/alternatives/:slug" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <SiteFooter />

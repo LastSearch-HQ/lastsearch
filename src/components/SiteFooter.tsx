@@ -7,13 +7,9 @@ const linkClass =
   "rounded-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const INTERNAL_LINKS = [
-  { to: "/verify", label: "Verify" },
+  { to: "/verify", label: "How it works" },
   { to: "/docs", label: "Docs" },
-  { to: "/developers", label: "Developers" },
-  { to: "/recipes", label: "Recipes" },
   { to: "/changelog", label: "Changelog" },
-  { to: "/scorecard", label: "Scorecard" },
-  { to: "/alternatives", label: "Alternatives" },
 ];
 
 const LEGAL_LINKS = [
@@ -24,7 +20,7 @@ const LEGAL_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="bg-card px-4 sm:px-8 py-16 sm:py-20">
-      <div className="max-w-5xl mx-auto grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
+      <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
         <div className="space-y-5">
           <Link to="/" className="inline-flex items-center gap-2 rounded-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <img src="/logo.svg" alt="" width={20} height={20} className="w-5 h-5" />

@@ -71,7 +71,7 @@ npx pnpm --filter lastsearch build  # Build MCP only
 - **No demo tier in production (2026-12-19):** the engine returns 401 without a key on every query, verify, session, suggestion, feedback, stored-result and shared-session route. The demo tier remains in code behind `DEMO_MODE=1` (engine env), which is not set.
 - **API keys:** All API access requires a LastSearch API key (`ls_xxx` prefix).
 
-- **Site is a product page (2026-12-19):** the website runs no queries. Search box, playground, results, compare, sessions and share pages were removed and their URLs redirect to `/`. The verify demo replays recorded engine output (`src/data/verifyScenarios.json`) and makes no engine calls. Sign-in, dashboard (keys) and `/admin` remain. The full earlier site is kept at git tag `site-full-2026-12`.
+- **Site is a product page (2026-12-19):** the website runs no queries. Search box, playground, results, compare, sessions and share pages were removed and their URLs redirect to `/`. The verify demo replays recorded engine output (`src/data/verifyScenarios.json`) and makes no engine calls. Sign-in, dashboard (keys) and `/admin` remain. The full earlier site is kept at git tag `site-full-2026-12`. The site is deliberately small: Home, How it works (`/verify`), Docs, Changelog, plus dashboard, admin, privacy and terms. Developers, recipes, alternatives and scorecard pages were removed (they redirect). Design idea: the agent's draft as a marked-up sheet of paper with the decision stamped on it; do not add sections or pages without removing something.
 
 ## Environment variables
 
@@ -107,9 +107,12 @@ LASTSEARCH_API_KEY        — LastSearch API key (ls_xxx) for MCP server
 - `packages/python-sdk/lastsearch/client.py` — Python SDK (sync + async clients)
 - `evals/` — verify-before-act eval harness, fixtures and reports (`python -m evals`)
 - `examples/verify-before-act/` — quickstart and the six scenario examples
-- `src/pages/Index.tsx` — Landing page
-- `src/pages/Developers.tsx` — Developer page (roadmap, code examples)
-- `src/pages/Verify.tsx` — Verify before act product page (recorded demo only)
+- `src/pages/Index.tsx` — Home: the verify-before-act product page
+- `src/pages/Verify.tsx` — "How it works": order of checks, works today / not yet, measured results
+- `src/pages/Docs.tsx` — The short docs (start, verify, research tools, sessions, limits)
+- `src/pages/Changelog.tsx` — Release notes
+- `src/components/verify/` — recorded cases, the marked-up sheet, case board, results table
+- `src/components/SiteNav.tsx` — the one nav bar, rendered from `App.tsx` on every page
 - `src/lib/verifyCopy.ts` — verify copy and measured numbers shared by the home and verify pages
 
 > Engine files (routes, verification, confidence, NLI) are in the lastsearch-engine private repo.
@@ -136,8 +139,9 @@ Every time a new feature is implemented, go through this checklist before consid
 
 ### 3. Documentation (if feature is user-facing)
 - [ ] `README.md` — Update feature list, verification pipeline description, API examples
-- [ ] `src/pages/Index.tsx` — Landing page pipeline steps, "Why LastSearch" section, example JSON output
-- [ ] `src/pages/Developers.tsx` — Roadmap items (mark Done/update descriptions), code examples
+- [ ] `src/pages/Index.tsx` — Home page, only if the feature changes what the product is; keep it short
+- [ ] `src/pages/Docs.tsx` — the one place for reference detail
+- [ ] `src/pages/Changelog.tsx` — add a release entry
 - [ ] `apps/mcp/README.md` — MCP tool docs if tool params changed
 - [ ] `packages/python-sdk/README.md` — Python SDK usage examples if method signatures changed
 

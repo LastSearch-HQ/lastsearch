@@ -19,3 +19,35 @@ export const VERIFY_MEASURED = {
   misses: "Most of the misses were the engine answering \"not found\" when the source did hold the answer. It leans towards stopping over guessing. Those sets have since been used to improve the rules, so they no longer count as unseen.",
   method: "Measured on 22 November 2026 with our own test sets, against attached documents only. Your documents will differ, and your results may too.",
 };
+
+/** Rows for the results table. From evals/reports/2026-11-24.md and the first-contact run. */
+export const VERIFY_RESULTS: Array<{ when: string; note: string; rows: Array<{ set: string; right: string; wrong: string }> }> = [
+  {
+    when: "22 Nov 2026",
+    note: "First run, on sets the engine had never seen",
+    rows: [{ set: "Four holdout sets together", right: "189 of 257", wrong: "3" }],
+  },
+  {
+    when: "24 Nov 2026",
+    note: "Latest report, after those sets were used to improve the rules",
+    rows: [
+      { set: "Six scenarios, on REST, SDK and MCP", right: "6 of 6 on each", wrong: "0" },
+      { set: "Adversarial set", right: "94 of 95", wrong: "0" },
+      { set: "Holdout set 1", right: "71 of 74", wrong: "0" },
+      { set: "Holdout set 2", right: "64 of 67", wrong: "0" },
+      { set: "Holdout set 3", right: "59 of 61", wrong: "0" },
+      { set: "Holdout set 4", right: "35 of 55", wrong: "0" },
+      { set: "Claims checked against the web", right: "Not measured yet", wrong: "Not measured yet" },
+    ],
+  },
+];
+
+export type VerifyDecision = "allow" | "correct" | "escalate" | "block";
+
+/** One line per decision, used wherever a decision is shown. */
+export const DECISIONS: Record<VerifyDecision, { label: string; detail: string; block: string }> = {
+  allow: { label: "Allow", detail: "Every claim matched a quoted source.", block: "bg-accent text-accent-foreground" },
+  correct: { label: "Correct", detail: "Fix the values, then go ahead.", block: "bg-amber-400 text-black" },
+  escalate: { label: "Escalate", detail: "Not confirmed. Send it to a person first.", block: "bg-orange-400 text-black" },
+  block: { label: "Block", detail: "Stop. A claim contradicts your sources.", block: "bg-red-500 text-white" },
+};

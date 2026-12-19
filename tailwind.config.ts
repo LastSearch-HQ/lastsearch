@@ -22,6 +22,8 @@ export default {
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
+        paper: "hsl(var(--paper))",
+        "paper-ink": "hsl(var(--paper-ink))",
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
