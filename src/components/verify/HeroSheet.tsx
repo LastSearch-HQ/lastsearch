@@ -30,7 +30,7 @@ export function HeroSheet() {
         {SHOWN.map((item, n) => (
           <div
             key={item.id} aria-hidden={n !== i}
-            className={`col-start-1 row-start-1 transition-[opacity,visibility] duration-[1600ms] ease-in-out ${n === i ? "opacity-100 visible" : "opacity-0 invisible"}`}
+            className={`col-start-1 row-start-1 sheet-fade ${n === i ? "opacity-100 visible" : "opacity-0 invisible"}`}
           >
             <Sheet key={n === i ? "on" : "off"} item={item} size="lg" live={n === i} className="h-full text-left" />
           </div>
