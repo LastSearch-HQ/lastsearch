@@ -24,13 +24,15 @@ export function HeroSheet() {
 
   return (
     <div className="relative mx-auto w-full max-w-[34rem]">
-      <div className="grid">
+      <div aria-hidden="true" className="sheet-under absolute inset-0 rounded-xl -rotate-3 translate-y-2" />
+      <div aria-hidden="true" className="sheet-under-2 absolute inset-0 rounded-xl rotate-2 translate-y-1" />
+      <div className="relative grid">
         {SHOWN.map((item, n) => (
           <div
             key={item.id} aria-hidden={n !== i}
-            className={`col-start-1 row-start-1 transition-opacity duration-[1600ms] ease-in-out ${n === i ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+            className={`col-start-1 row-start-1 transition-[opacity,visibility] duration-[1600ms] ease-in-out ${n === i ? "opacity-100 visible" : "opacity-0 invisible"}`}
           >
-            <Sheet item={item} size="lg" className="h-full text-left" />
+            <Sheet key={n === i ? "on" : "off"} item={item} size="lg" live={n === i} className="h-full text-left" />
           </div>
         ))}
       </div>

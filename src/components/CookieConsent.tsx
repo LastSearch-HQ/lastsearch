@@ -32,27 +32,23 @@ export function CookieConsent() {
   if (!open || consent) return null;
 
   return (
-    <div role="dialog" aria-live="polite" aria-label="Privacy choices" className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4">
-      <div className="mx-auto max-w-3xl rounded-2xl liquid-glass-strong p-4 sm:p-5 space-y-4">
-        <div className="space-y-1">
-          <p className="text-sm font-medium">Your privacy choices</p>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            LastSearch only uses strictly necessary storage to run (your sign-in session and UI preferences). With your permission we also
-            use PostHog and Vercel Analytics to understand how the site is used. Nothing optional runs until you choose. You can change
-            your mind any time from “Cookie settings” in the footer. See the{" "}
-            <Link to="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>.
-          </p>
-        </div>
-        <label className="flex items-center justify-between gap-4 rounded-lg border border-border px-3 py-2 text-xs">
+    <div role="dialog" aria-live="polite" aria-label="Privacy choices" className="fixed bottom-3 left-3 right-3 sm:right-auto sm:bottom-4 sm:left-4 z-50 sm:max-w-sm">
+      <div className="rounded-xl bg-secondary p-4 space-y-3">
+        <p className="font-semibold">Your privacy choices</p>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          LastSearch stores only what it needs to run. With your permission it also uses PostHog and Vercel Analytics to see how the site is used. Nothing optional runs until you choose, and you can change this from "Cookie settings" in the footer.{" "}
+          <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">Privacy Policy</Link>
+        </p>
+        <label className="flex items-center justify-between gap-4 rounded-lg bg-background px-3 py-2 text-sm">
           <span>
             <span className="font-medium text-foreground">Analytics</span>
-            <span className="block text-muted-foreground">Page views and feature usage. Off until you turn it on.</span>
+            <span className="block text-muted-foreground">Off until you turn it on.</span>
           </span>
           <Switch checked={analytics} onCheckedChange={setAnalytics} aria-label="Allow analytics" />
         </label>
-        <div className="flex flex-col sm:flex-row gap-2 sm:justify-end">
+        <div className="grid grid-cols-3 gap-2">
           <Button size="sm" onClick={() => setConsent({ analytics: false })}>Reject all</Button>
-          <Button variant="outline" size="sm" onClick={() => setConsent({ analytics })}>Save choices</Button>
+          <Button variant="outline" size="sm" className="bg-background" onClick={() => setConsent({ analytics })}>Save</Button>
           <Button size="sm" onClick={() => setConsent({ analytics: true })}>Accept all</Button>
         </div>
       </div>

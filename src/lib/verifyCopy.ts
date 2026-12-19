@@ -49,5 +49,5 @@ export const DECISIONS: Record<VerifyDecision, { label: string; detail: string; 
   allow: { label: "Allow", detail: "Every claim matched a quoted source.", block: "bg-accent text-accent-foreground" },
   correct: { label: "Correct", detail: "Fix the values, then go ahead.", block: "bg-amber-400 text-black" },
   escalate: { label: "Escalate", detail: "Not confirmed. Send it to a person first.", block: "bg-orange-400 text-black" },
-  block: { label: "Block", detail: "Stop. A claim contradicts your sources.", block: "bg-red-500 text-white" },
+  block: { label: "Block", detail: "Stop. A claim contradicts your sources.", block: "bg-red-600 text-white" },
 };

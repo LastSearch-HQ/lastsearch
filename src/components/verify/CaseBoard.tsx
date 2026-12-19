@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Check, CircleDashed, CircleHelp, ChevronDown, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { DECISIONS } from "@/lib/verifyCopy";
 import { CASES, RECORDED_ON, VERDICT_LABEL, type Source, type Verdict } from "./cases";
 import { Sheet } from "./Sheet";
 
-const ICON: Record<Verdict, { icon: typeof Check; tone: string }> = {
-  verified: { icon: Check, tone: "text-accent" },
-  contradicted: { icon: X, tone: "text-red-400" },
-  partial: { icon: CircleDashed, tone: "text-amber-400" },
-  unverifiable: { icon: CircleHelp, tone: "text-muted-foreground" },
+const TONE: Record<Verdict, string> = {
+  verified: "text-accent",
+  contradicted: "text-red-400",
+  partial: "text-amber-400",
+  unverifiable: "text-muted-foreground",
 };
 
 const body = (s: Source) => (s.records ? JSON.stringify(s.records, null, 2) : s.content ?? "");
@@ -20,7 +20,7 @@ export function CaseBoard() {
   const [open, setOpen] = useState(0);
 
   return (
-    <div data-ui>
+    <div>
       <ul className="space-y-1">
         {CASES.map((item, i) => {
           const d = DECISIONS[item.result.decision];
@@ -52,8 +52,8 @@ export function CaseBoard() {
                     <div className="grid gap-6 lg:grid-cols-2 lg:gap-10 px-5 sm:px-6 pb-6 pt-2">
                       <div className="space-y-3">
                         <Sheet item={item} className="min-h-[15rem]" />
-                        <div className="text-sm text-muted-foreground">
-                          <p className="mb-1.5">Checked against</p>
+                        <div className="text-muted-foreground">
+                          <p className="mb-1.5 text-sm">Checked against</p>
                           <div className="space-y-1.5">
                             {item.request.sources.map((s) => (
                               <details key={s.id} className="rounded-lg bg-background group">
@@ -62,34 +62,31 @@ export function CaseBoard() {
                                   <span className="text-muted-foreground group-open:hidden">show</span>
                                   <span className="text-muted-foreground hidden group-open:inline">hide</span>
                                 </summary>
-                                <pre translate="no" className="px-3 pb-3 text-[13px] font-mono whitespace-pre-wrap break-words max-h-52 overflow-y-auto">{body(s)}</pre>
+                                <pre translate="no" className="px-3 pb-3 text-sm whitespace-pre-wrap break-words max-h-52 overflow-y-auto"><code>{body(s)}</code></pre>
                               </details>
                             ))}
                           </div>
                         </div>
                       </div>
                       <div>
-                        <p className="text-lg mb-5">{d.detail}</p>
-                        <ul className="space-y-5">
-                          {item.result.claims.map((c, j) => {
-                            const v = ICON[c.verdict];
-                            return (
-                              <li key={j} className="space-y-1.5">
-                                <p className={`flex items-center gap-1.5 text-sm font-semibold ${v.tone}`}>
-                                  <v.icon aria-hidden="true" className="w-4 h-4 shrink-0" /> {VERDICT_LABEL[c.verdict]}
-                                </p>
+                        <p className="text-xl font-semibold mb-6">{d.detail}</p>
+                        <dl className="space-y-6">
+                          {item.result.claims.map((c, j) => (
+                            <div key={j} className="grid gap-x-5 gap-y-1 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+                              <dt className={`font-semibold ${TONE[c.verdict]}`}>{VERDICT_LABEL[c.verdict]}</dt>
+                              <dd className="space-y-1.5 min-w-0">
                                 <p>{c.claim}</p>
-                                <p className="text-sm text-muted-foreground break-words">{c.reason}</p>
-                                {c.sources.slice(0, 1).map((s, k) => (
-                                  <blockquote key={k} className="border-l-2 border-accent/60 pl-3 text-sm text-muted-foreground">
-                                    <span translate="no" className="font-mono text-[13px] text-foreground break-words">{s.quote}</span>
-                                    <span className="block mt-0.5">{s.title ?? s.url_or_doc_id}{s.locator ? `, ${s.locator}` : ""}</span>
+                                <p className="text-muted-foreground break-words">{c.reason}</p>
+                                {c.sources.slice(0, 1).map((src, k) => (
+                                  <blockquote key={k} className="border-l-2 border-accent/60 pl-3 text-muted-foreground">
+                                    <code translate="no" className="text-sm text-foreground break-words">{src.quote}</code>
+                                    <span className="block text-sm mt-0.5">{src.title ?? src.url_or_doc_id}{src.locator ? `, ${src.locator}` : ""}</span>
                                   </blockquote>
                                 ))}
-                              </li>
-                            );
-                          })}
-                        </ul>
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
                       </div>
                     </div>
                   </motion.div>
@@ -99,7 +96,7 @@ export function CaseBoard() {
           );
         })}
       </ul>
-      <p className="mt-4 text-sm text-muted-foreground max-w-3xl">
+      <p className="mt-4 px-2 sm:px-0 text-sm text-muted-foreground max-w-[65ch]">
         Recorded engine output, {RECORDED_ON}. "Verified" means the claim matched the quoted source, not that the source is right or the action is safe.
       </p>
     </div>

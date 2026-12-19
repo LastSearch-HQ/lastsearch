@@ -403,10 +403,21 @@ input.liquid-glass-strong, input.liquid-glass { background-image: linear-gradien
 .mark-none { text-decoration: underline dotted; text-decoration-color: hsl(var(--paper-soft)); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .mark-bad { text-decoration: underline; text-decoration-color: #b91c1c; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .sheet del { color: #b91c1c; text-decoration: line-through; text-decoration-thickness: 2px; }
-.sheet ins { color: #15803d; text-decoration: none; font-weight: 600; margin-left: 0.3em; }
+.sheet ins { color: #166534; text-decoration: none; font-weight: 600; margin-left: 0.3em; }
 .mark-q { color: hsl(var(--paper-soft)); font-weight: 700; margin-left: 0.15em; }
 .stamp { display: inline-block; border: 3px solid currentColor; border-radius: 6px; padding: 0.15em 0.6em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-5deg); }
 .stamp-allow { color: #15803d; }
 .stamp-correct { color: #b45309; }
 .stamp-escalate { color: #c2410c; }
 .stamp-block { color: #b91c1c; }
+/* The stamp comes down on the sheet when its case is shown. */
+@keyframes stamp-land {
+  0% { opacity: 0; transform: rotate(-11deg) scale(1.7); }
+  60% { opacity: 1; transform: rotate(-4deg) scale(0.96); }
+  100% { opacity: 1; transform: rotate(-5deg) scale(1); }
+}
+.stamp-live { animation: stamp-land 420ms cubic-bezier(0.2, 0.9, 0.3, 1) 500ms both; }
+@media (prefers-reduced-motion: reduce) { .stamp-live { animation: none; } }
+/* Blank sheets under the top one, so the hero reads as paper on a desk. */
+.sheet-under { background: hsl(var(--paper)); filter: brightness(0.62); }
+.sheet-under-2 { background: hsl(var(--paper)); filter: brightness(0.8); }
