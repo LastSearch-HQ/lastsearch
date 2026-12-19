@@ -40,7 +40,7 @@ Sign in at [lastsearch.ai](https://lastsearch.ai) to create a key.
 npx lastsearch setup
 ```
 
-This auto-configures Claude Desktop. You'll need a LastSearch API key — get one free at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
+This auto-configures Claude Desktop. You'll need a LastSearch API key. Create one at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard) from your own OpenRouter and Tavily keys.
 
 ## Manual Setup
 
@@ -138,7 +138,7 @@ Clients send `Authorization: Bearer <LASTSEARCH_HTTP_TOKEN>` with every request.
 | `session_fork` | Fork a shared session to continue the research |
 | `feedback` | Submit accuracy feedback on a result |
 
-> **Note:** All tools require a LastSearch API key (`ls_xxx`). Get a free one at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
+> **Note:** All tools require a LastSearch API key (`ls_xxx`). Create one at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
 
 ## Verify before act
 
@@ -250,4 +250,4 @@ Apache 2.0
 
 This package sends your requests (queries, URLs and documents you ask it to verify) and your LastSearch API key to the hosted LastSearch API at lastsearch.ai. Queries and results are stored there and used, in aggregate and without identifiers, to improve verification, as described in the [Privacy Policy](https://lastsearch.ai/privacy). The package itself collects no telemetry. Use of the hosted API is subject to the [Terms](https://lastsearch.ai/terms).
 
-LastSearch is a free, non-commercial passion project run by an individual developer. Answers, citations and confidence scores are AI-generated research, not professional advice; verify anything important against primary sources.
+LastSearch is a non-commercial hobby project by an independent developer, built to learn more while contributing to open source. It charges nothing. Answers, citations and confidence scores are AI-generated research, not professional advice; verify anything important against primary sources.

@@ -14,7 +14,7 @@ Agent's draft + your sources → LastSearch verify → allow | correct | escalat
 
 It is also research infrastructure: real-time web search, evidence extraction and cited answers with an estimated confidence score.
 
-> LastSearch is a free, non-commercial passion project by an independent developer. It searches the public internet and weighs what it finds; sources can be wrong, out of date or biased, so nothing it returns is guaranteed to be true or complete. Confidence scores are automated estimates, not certainty, and the final judgement is yours and your agent's. Not legal, medical, financial or other professional advice. See the [Privacy Policy](https://lastsearch.ai/privacy) and [Terms](https://lastsearch.ai/terms).
+> LastSearch is a non-commercial hobby project by an independent developer, built to learn more while contributing to open source. It charges nothing. It searches the public internet and weighs what it finds; sources can be wrong, out of date or biased, so nothing it returns is guaranteed to be true or complete. Confidence scores are automated estimates, not certainty, and the final judgement is yours and your agent's. Not legal, medical, financial or other professional advice. See the [Privacy Policy](https://lastsearch.ai/privacy) and [Terms](https://lastsearch.ai/terms).
 
 [Website](https://lastsearch.ai) · [How it works](https://lastsearch.ai/verify) · [Docs](https://lastsearch.ai/docs) · [Discord](https://discord.gg/s8wj7tBAM)
 
@@ -351,7 +351,7 @@ pnpm dev:web    # Run the frontend locally (API calls go to lastsearch.ai)
 
 ## API Keys
 
-All API access requires a LastSearch API key (`ls_xxx`). Sign up for free at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
+All API access requires a LastSearch API key (`ls_xxx`). Create one at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
 
 | Method | How | Verification | Limits |
 |--------|-----|-------------|--------|
@@ -658,7 +658,7 @@ This project uses an open-core model:
 | Component | License | What it means |
 |-----------|---------|---------------|
 | SDKs, MCP server, integrations, frontend (this repo) | [Apache 2.0](LICENSE) | Use freely, modify, redistribute |
-| Verification engine (separate private repo) | BSL 1.1 | Hosted service — free to use via API, but source is not public. Converts to Apache 2.0 on 2030-03-25 |
+| Verification engine (separate private repo) | BSL 1.1 | Hosted service; source is not public. Converts to Apache 2.0 on 2030-03-25 |
 
 See the [LICENSE](LICENSE) file for details on this repository.
 

@@ -9,11 +9,11 @@ from pydantic import BaseModel, Field
 
 
 _KEY_ERROR = (
-    "api_key is required. Sign in and get your free API key at https://lastsearch.ai"
+    "api_key is required. Sign in and create an API key at https://lastsearch.ai"
 )
 _KEY_FORMAT_ERROR = (
     "Invalid API key format — must start with 'ls_'. "
-    "Sign in and get your free API key at https://lastsearch.ai"
+    "Sign in and create an API key at https://lastsearch.ai"
 )
 
 

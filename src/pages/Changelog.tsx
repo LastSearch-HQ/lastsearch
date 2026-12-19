@@ -7,6 +7,15 @@ import { LastSearchLogo } from "@/components/LastSearchLogo";
 // carry their limits (sensor not enforcer; attests retrieval, not compliance).
 const RELEASES: Array<{ version: string; date: string; title: string; items: string[]; tag?: string }> = [
   {
+    version: "1.5.1",
+    date: "2026-12-19",
+    title: "Wording",
+    items: [
+      "Package pages, setup prompts and error messages now say how a key is made: from your own OpenRouter and Tavily keys, which bill you for model and search use. Python SDK 1.4.1; LangChain, CrewAI and LlamaIndex packages 1.0.2.",
+      "The interest form for a hosted version is removed from the dashboard.",
+    ],
+  },
+  {
     version: "1.5.0",
     date: "2026-12-19",
     tag: "New",

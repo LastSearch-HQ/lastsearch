@@ -59,7 +59,7 @@ LastSearch is **research infrastructure for AI agents** — every answer comes w
 
 ## Get API Key
 
-- **Free**: Get a LastSearch key at [lastsearch.ai](https://lastsearch.ai)
+Create a LastSearch key at [lastsearch.ai](https://lastsearch.ai). It is made from your own OpenRouter and Tavily keys, so those providers bill you for model and search use.
 
 ## Links
 

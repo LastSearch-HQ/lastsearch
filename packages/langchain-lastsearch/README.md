@@ -102,25 +102,13 @@ result = executor.invoke({"input": "What are the latest findings on mRNA vaccine
 print(result["output"])
 ```
 
-## Why LastSearch over Tavily/Exa?
-
-| Feature | LastSearch | Tavily | Exa |
-|---|---|---|---|
-| Claim verification | Yes | No | No |
-| Evidence-based confidence scores | Yes | No | No |
-| Cross-source consensus | Yes | No | No |
-| Contradiction detection | Yes | No | No |
-| Deep research mode | Yes | No | Yes |
-| Open source (Apache 2.0) | Yes | No | No |
-| Free tier | 100 verified/day | 1K search/mo | Limited |
-
 ## Get an API Key
 
 1. Go to [lastsearch.ai](https://lastsearch.ai)
 2. Sign in with GitHub
-3. Your `ls_xxx` key is on the dashboard
+3. Add your own OpenRouter and Tavily keys; the dashboard gives you one `ls_xxx` key back
 
-Your `ls_xxx` key is on the dashboard.
+Those providers bill you for model and search use.
 
 ## Links
 
@@ -139,4 +127,4 @@ Apache 2.0
 
 This package sends your requests (queries, URLs and documents you ask it to verify) and your LastSearch API key to the hosted LastSearch API at lastsearch.ai. Queries and results are stored there and used, in aggregate and without identifiers, to improve verification, as described in the [Privacy Policy](https://lastsearch.ai/privacy). The package itself collects no telemetry. Use of the hosted API is subject to the [Terms](https://lastsearch.ai/terms).
 
-LastSearch is a free, non-commercial passion project run by an individual developer. Answers, citations and confidence scores are AI-generated research, not professional advice; verify anything important against primary sources.
+LastSearch is a non-commercial hobby project by an independent developer, built to learn more while contributing to open source. It charges nothing. Answers, citations and confidence scores are AI-generated research, not professional advice; verify anything important against primary sources.
