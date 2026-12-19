@@ -32,7 +32,7 @@ This project spans **two repositories**. Always consider both when making change
 - **Auth/key changes** → both repos (engine auth middleware + MCP/SDK client code)
 - **Version bumps** → public repo only (MCP package.json + index.ts, Python SDK pyproject.toml + __init__.py)
 
-**All API access requires a LastSearch key (`ls_xxx`).** There is no BYOK (bring your own keys) mode. The engine handles all search and LLM calls server-side.
+**All API access requires a LastSearch key (`ls_xxx`).** A key is created in the dashboard from the user's own Tavily and OpenRouter keys (stored encrypted); the engine runs that user's search and LLM calls with them, so provider costs are the user's. Site and README copy says "runs on your own keys". Do not advertise "free", a free tier, or the daily premium quota (owner, 2026-12-19); the quota still exists in the engine and in the `quota` response field.
 
 ## Key commands
 

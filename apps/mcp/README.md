@@ -18,7 +18,7 @@ Every answer includes:
 - **Source quotes** verified against actual page text
 - **Atomic claim decomposition** — compound facts split and verified independently
 - **Execution trace** with timing
-- **3 depth modes** — `"fast"` (default), `"thorough"` (auto-retry with rephrased queries), `"deep"` (premium multi-step agentic research: iterative think-search-extract-evaluate cycles with gap analysis, up to 4 steps, targets 0.85 confidence — requires LastSearch key + sign-in, 3x quota cost, falls back to thorough when exhausted)
+- **3 depth modes** — `"fast"` (default), `"thorough"` (auto-retry with rephrased queries), `"deep"` (premium multi-step agentic research: iterative think-search-extract-evaluate cycles with gap analysis, up to 4 steps, targets 0.85 confidence — requires LastSearch key + sign-in, falls back to thorough when exhausted)
 
 ### Premium Features (with `LASTSEARCH_API_KEY`)
 
@@ -27,12 +27,12 @@ Users with a LastSearch API key (`ls_xxx`) get enhanced verification:
 - **Semantic reranking** — evidence matched by meaning, not just keywords
 - **Multi-provider search** — parallel search across multiple sources for broader coverage
 - **Multi-pass consistency** — claims cross-checked across independent extraction passes
-- **Deep reasoning mode** — multi-step agentic research with iterative think-search-extract-evaluate cycles, gap analysis, and cross-step claim merging (up to 4 steps, 3x quota cost, 100 deep queries/day)
+- **Deep reasoning mode** — multi-step agentic research with iterative think-search-extract-evaluate cycles, gap analysis, and cross-step claim merging (up to 4 steps)
 - **Research Sessions** — persistent memory across queries
 
-Free LastSearch key users get a generous daily quota (100 premium queries/day, or ~33 deep queries/day at 3x cost each). When exceeded, queries gracefully fall back to keyword verification (deep falls back to thorough). Quota resets every 24 hours.
+A LastSearch key is created from your own OpenRouter and Tavily keys, so model and search use is billed to you by those providers.
 
-Sign up at [lastsearch.ai](https://lastsearch.ai) for a free API key — 100 premium queries/day with full verification pipeline.
+Sign in at [lastsearch.ai](https://lastsearch.ai) to create a key.
 
 ## Quick Start
 

@@ -144,12 +144,12 @@ class LastSearch:
     ):
         if not api_key:
             raise ValueError(
-                "api_key is required. Sign in and get your free API key at https://lastsearch.ai"
+                "api_key is required. Sign in and get an API key at https://lastsearch.ai"
             )
         if not api_key.startswith("ls_"):
             raise ValueError(
                 "Invalid API key format — must start with 'ls_'. "
-                "Sign in and get your free API key at https://lastsearch.ai"
+                "Sign in and get an API key at https://lastsearch.ai"
             )
 
         self._headers = _build_headers(api_key)
@@ -582,12 +582,12 @@ class AsyncLastSearch:
     ):
         if not api_key:
             raise ValueError(
-                "api_key is required. Sign in and get your free API key at https://lastsearch.ai"
+                "api_key is required. Sign in and get an API key at https://lastsearch.ai"
             )
         if not api_key.startswith("ls_"):
             raise ValueError(
                 "Invalid API key format — must start with 'ls_'. "
-                "Sign in and get your free API key at https://lastsearch.ai"
+                "Sign in and get an API key at https://lastsearch.ai"
             )
 
         self._headers = _build_headers(api_key)

@@ -42,7 +42,7 @@ export function SiteFooter() {
             <a href="/third-party-licenses.txt" className={linkClass}>Licences</a>
             <a href="/fonts/OFL.txt" className={linkClass}>Font licence</a>
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Domain ranking data:{" "}
             <a href="https://majestic.com/reports/majestic-million" target="_blank" rel="noopener noreferrer" className="hover:text-foreground underline underline-offset-2">The Majestic Million</a>{" "}
             by Majestic, licensed under{" "}

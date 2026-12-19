@@ -163,7 +163,7 @@ All external API calls (search providers, LLM, page fetching) automatically retr
 
 Persistent research sessions that accumulate knowledge across multiple queries. Later queries automatically recall prior verified claims, building deeper understanding over time.
 
-> **Sessions require a LastSearch API key (`ls_xxx`)** for identity and ownership. Get a free key at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard). For MCP, set `LASTSEARCH_API_KEY` env var. For Python SDK, pass `api_key="ls_xxx"`. For REST API, use `Authorization: Bearer ls_xxx`.
+> **Sessions require a LastSearch API key (`ls_xxx`)** for identity and ownership. Get a key at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard). For MCP, set `LASTSEARCH_API_KEY` env var. For Python SDK, pass `api_key="ls_xxx"`. For REST API, use `Authorization: Bearer ls_xxx`.
 
 ```python
 # Python SDK
@@ -314,7 +314,7 @@ Or manually add to your MCP config:
 }
 ```
 
-> Get a free API key at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
+> Get an API key at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
 
 ### REST API
 
@@ -355,10 +355,9 @@ All API access requires a LastSearch API key (`ls_xxx`). Sign up for free at [la
 
 | Method | How | Verification | Limits |
 |--------|-----|-------------|--------|
-| **LastSearch API Key** (Free) | `Authorization: Bearer ls_xxx` | Full premium — semantic verification, multi-provider, multi-pass consistency | Generous quota with graceful fallback |
-| **Hosted for teams** (interest form) | — | — | An interest form, not a paid plan: interested in a hosted version for teams? [Register interest](https://lastsearch.ai/#waitlist). There are no paid plans today; LastSearch is free. |
+| **LastSearch API Key** | `Authorization: Bearer ls_xxx` | Full pipeline: semantic verification, multi-provider search, multi-pass consistency | Created from your own OpenRouter and Tavily keys |
 
-The free tier includes 100 premium queries/day (or ~33 deep queries/day at 3x cost each). When the quota is reached, queries gracefully fall back to keyword verification (or deep falls back to thorough) — still works, just basic matching. Quota resets every 24 hours.
+A LastSearch key is created from your own OpenRouter and Tavily keys, so model and search use is billed to you by those providers.
 
 API responses include quota info when using a LastSearch key:
 ```json

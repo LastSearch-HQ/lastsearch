@@ -10,7 +10,7 @@ interface SEOProps {
 }
 
 const SITE_NAME = "LastSearch";
-const DEFAULT_DESC = "Free, open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict.";
+const DEFAULT_DESC = "Open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict.";
 const BASE_URL = "https://lastsearch.ai";
 
 export function SEO({

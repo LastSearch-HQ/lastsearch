@@ -92,16 +92,16 @@ const Index = () => {
             <p className="mt-6 mx-auto max-w-2xl text-lg md:text-xl text-muted-foreground text-pretty">
               LastSearch checks what an AI agent is about to pay, send, sign or file against your own documents. It answers allow, correct, escalate or block, with the quote behind each verdict.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-x-10 gap-y-4 text-[15px] text-muted-foreground">
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-x-10 gap-y-4 text-base text-muted-foreground">
               <span>Open source, Apache 2.0</span>
               <button
                 type="button" onClick={() => copy("npx lastsearch setup", "hero")}
                 className="inline-flex items-center gap-3 rounded-lg bg-foreground text-background px-5 h-12 font-medium transition-transform hover:scale-[1.02] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                <code translate="no" className="font-mono text-[15px]">npx lastsearch setup</code>
+                <code translate="no" className="text-base">npx lastsearch setup</code>
                 <span className="inline-flex items-center gap-1.5 text-sm opacity-70"><CopyState on={copied === "hero"} /></span>
               </button>
-              <span>Free key, no card</span>
+              <span>Runs on your own keys</span>
             </div>
           </motion.div>
         </section>
@@ -122,14 +122,14 @@ const Index = () => {
           <div className="max-w-6xl mx-auto">
             <motion.div {...rise} className="max-w-md">
               <h2 id="rules-heading" className={H2}>Rules first. Models last.</h2>
-              <p className="mt-5 text-lg text-muted-foreground">Every claim goes through the same fixed order, and nothing is guessed.</p>
+              <p className="mt-5 text-lg md:text-xl text-muted-foreground">Every claim goes through the same fixed order, and nothing is guessed.</p>
             </motion.div>
             <motion.div {...rise} className="mt-12"><RulesDiagram /></motion.div>
             <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
               {STEPS.map((s, i) => (
                 <motion.li key={s.name} {...rise} transition={{ duration: 0.5, delay: i * 0.08 }}>
                   <h3 className="text-xl font-bold">{s.name}</h3>
-                  <p className="mt-2 text-muted-foreground leading-relaxed">{s.body}</p>
+                  <p className="mt-2 text-muted-foreground leading-relaxed max-w-[40ch]">{s.body}</p>
                 </motion.li>
               ))}
             </ol>
@@ -143,7 +143,7 @@ const Index = () => {
               Measured, <span className="md:block md:pl-[16.66%] text-muted-foreground">not promised.</span>
             </motion.h2>
             <motion.div {...rise} className="mt-[72px]"><ResultsTable /></motion.div>
-            <p className="mt-6 max-w-3xl text-muted-foreground">
+            <p className="mt-6 max-w-[65ch] text-muted-foreground">
               Our own test sets, with documents attached to each request. Yours will differ, and so may your results.{" "}
               <Link to="/verify" className="text-foreground underline underline-offset-4 hover:text-accent">How it works and where it stops</Link>
             </p>
@@ -155,7 +155,7 @@ const Index = () => {
           <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-12 lg:gap-12 items-start">
             <motion.div {...rise} className="lg:col-span-5">
               <h2 id="web-heading" className={H2}>Web research, with sources.</h2>
-              <p className="mt-5 text-lg text-muted-foreground">
+              <p className="mt-5 text-lg md:text-xl text-muted-foreground">
                 The same package searches the web for your agent. It returns an answer with its sources, the claims they support, any contradictions between them, and an estimated confidence score.
               </p>
               <Button variant="outline" className="mt-7 gap-2" onClick={() => navigate("/docs#research")}>
@@ -163,7 +163,7 @@ const Index = () => {
               </Button>
             </motion.div>
             <motion.figure {...rise} data-ui className="lg:col-span-7 rounded-xl bg-card overflow-hidden">
-              <pre translate="no" className="p-5 sm:p-6 text-[13px] sm:text-sm font-mono leading-relaxed overflow-x-auto"><code>{WEB_SAMPLE}</code></pre>
+              <pre translate="no" className="p-5 sm:p-6 text-sm leading-relaxed whitespace-pre-wrap break-words"><code>{WEB_SAMPLE}</code></pre>
               <figcaption className="px-5 sm:px-6 pb-5 text-sm text-muted-foreground">An example response, shortened. The score is an estimate, not a measure of truth.</figcaption>
             </motion.figure>
           </div>
@@ -181,8 +181,8 @@ const Index = () => {
                     <span className="block text-muted-foreground">{it.note}</span>
                   </dt>
                   <dd className="flex items-center gap-3 min-w-0">
-                    <code translate="no" className="flex-1 min-w-0 font-mono text-sm sm:text-[15px] overflow-x-auto whitespace-nowrap py-2">{it.cmd}</code>
-                    <Button variant="ghost" size="sm" className="gap-1.5 shrink-0" onClick={() => copy(it.cmd, it.id)}><CopyState on={copied === it.id} /></Button>
+                    <code translate="no" className="flex-1 min-w-0 text-sm sm:text-base break-words py-2">{it.cmd}</code>
+                    <Button variant="ghost" size="sm" className="shrink-0" onClick={() => copy(it.cmd, it.id)}><span aria-live="polite">{copied === it.id ? "Copied" : "Copy"}</span></Button>
                   </dd>
                 </motion.div>
               ))}
@@ -194,17 +194,17 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Free: the one light field on the page */}
-        <section aria-labelledby="free-heading" className="bg-paper text-paper-ink px-5 sm:px-8 py-24 md:py-32">
-          <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-2 md:gap-16 items-center">
-            <motion.h2 {...rise} id="free-heading" className="text-6xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.95]">Free to use.</motion.h2>
+        {/* Your keys: the one light field on the page */}
+        <section aria-labelledby="keys-heading" className="bg-paper text-paper-ink px-5 sm:px-8 py-24 md:py-32">
+          <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
+            <motion.h2 {...rise} id="keys-heading" className="text-6xl sm:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.95]">Runs on your keys.</motion.h2>
             <motion.div {...rise}>
               <p className="text-lg md:text-xl leading-relaxed">
-                No card and no paid plans. A free key includes 100 full-pipeline research queries a day; after that, answers fall back to keyword checks until the next day.
+                You add your own OpenRouter and Tavily keys in the dashboard and get one LastSearch key back. Those providers bill you for the model and search use. LastSearch charges nothing and takes no payment details.
               </p>
-              <p className="mt-4 text-[hsl(var(--paper-soft))]">Limits may change. This is a hobby project with real running costs.</p>
+              <p className="mt-4 text-[hsl(var(--paper-soft))]">Checking a draft against documents you send makes no model or search calls.</p>
               <Button onClick={getKey} className="mt-7 gap-2 bg-paper-ink text-paper hover:bg-paper-ink/90">
-                <Key aria-hidden="true" className="w-4 h-4" /> {user ? "Your keys" : "Get a free key"}
+                <Key aria-hidden="true" className="w-4 h-4" /> {user ? "Your keys" : "Get a key"}
               </Button>
             </motion.div>
           </div>
@@ -212,12 +212,13 @@ const Index = () => {
 
         {/* Before you rely on it */}
         <section aria-labelledby="rely-heading" className="px-5 sm:px-8 py-24 md:py-32">
-          <div className="max-w-6xl mx-auto grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
+          <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
             <motion.h2 {...rise} id="rely-heading" className={H2}>Before you rely on it.</motion.h2>
-            <motion.div {...rise} className="space-y-4 text-lg leading-relaxed text-muted-foreground max-w-[60ch]">
+            <motion.div {...rise} className="space-y-4 text-lg md:text-xl leading-relaxed text-muted-foreground max-w-[60ch]">
               <p className="text-foreground">This is an automated check, and it can be wrong.</p>
               <p>"Verified" means a claim matched the quoted source. It does not mean the source is right, or that the action is safe to take. Keep a person in the loop for payments, filings and clinical decisions.</p>
               <p>Nothing here is legal, medical, financial or other professional advice.</p>
+              <p>This is a hobby project, built to learn more while contributing to open source.</p>
             </motion.div>
           </div>
         </section>

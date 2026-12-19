@@ -110,6 +110,7 @@ const Verify = () => {
               <p className="text-foreground">This is an automated check, and it can be wrong.</p>
               <p>"Verified" means a claim matched the quoted source. It does not mean the source is right, or that the action is safe to take.</p>
               <p>Keep a person in the loop for payments, filings and clinical decisions. This is not financial, medical, legal or other professional advice.</p>
+              <p>This is a hobby project, built to learn more while contributing to open source.</p>
             </div>
           </section>
         </div>

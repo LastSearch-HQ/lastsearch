@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0a0a0a" />
     <meta name="color-scheme" content="dark" />
     <title>LastSearch: check it before your agent acts</title>
-    <meta name="description" content="Free, open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict. MCP server, Python SDK, REST API." />
+    <meta name="description" content="Open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict. MCP server, Python SDK, REST API." />
     <meta name="keywords" content="LastSearch, lastsearch.ai, lastsearch, lastsearch, lastsearch, lastsearch, grounded intelligence, source-checked research, langchain-lastsearch, crewai-lastsearch, llamaindex-lastsearch, AI agent research, MCP server for AI, web search API, search with citations, AI research infrastructure, LLM citation tool, claim checking API, Python SDK, LangChain tools, CrewAI tools, LlamaIndex tools, Claude MCP server, agent framework, confidence scoring, clarity, reduce LLM hallucinations, prompt grounding, chain of verification, hallucination detection, pip install lastsearch, npx lastsearch" />
     <meta name="author" content="LastSearch" />
     <link rel="canonical" href="https://lastsearch.ai/" />
@@ -18,7 +18,7 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="LastSearch: check it before your agent acts" />
-    <meta property="og:description" content="Free, open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict. MCP server, Python SDK, REST API." />
+    <meta property="og:description" content="Open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict. MCP server, Python SDK, REST API." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LastSearch" />
     <meta property="og:url" content="https://lastsearch.ai" />
@@ -29,7 +29,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="LastSearch: check it before your agent acts" />
-    <meta name="twitter:description" content="Free, open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict. MCP server, Python SDK, REST API." />
+    <meta name="twitter:description" content="Open-source package for AI agents. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict. MCP server, Python SDK, REST API." />
     <meta name="twitter:image" content="https://lastsearch.ai/og-image.png" />
 
     <!-- Structured Data: Software Application -->
@@ -83,7 +83,7 @@
           "name": "What is LastSearch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "LastSearch (lastsearch.ai) is free, open source research infrastructure for AI agents, run as a non-commercial passion project. It provides real-time web search with citations and estimated confidence scores. Sources can be wrong or out of date, so results are not guaranteed to be true or complete. Available as an MCP server, REST API, and Python SDK."
+            "text": "LastSearch (lastsearch.ai) is an open-source package for AI agents, run as a non-commercial hobby project. It checks what an agent is about to pay, send, sign or file against your own documents and returns allow, correct, escalate or block, with the quote behind each verdict. It also researches the web with citations and estimated confidence scores. It is an automated check and can be wrong."
           }
         },
         {
@@ -99,23 +99,23 @@
           "name": "What integrations does LastSearch support?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "LastSearch supports MCP (Model Context Protocol) for Claude and other AI assistants, a REST API for any HTTP client, and a Python SDK (pip install lastsearch or pip install lastsearch) for Python applications. Install the MCP server with npm: npx lastsearch or npx lastsearch."
+            "text": "LastSearch supports MCP (Model Context Protocol) for Claude and other AI assistants, a REST API for any HTTP client, and a Python SDK (pip install lastsearch) for Python applications. Install the MCP server with: npx lastsearch setup."
           }
         },
         {
           "@type": "Question",
-          "name": "What is Clarity?",
+          "name": "What decisions does a check return?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Clarity is LastSearch's answer mode that aims to reduce hallucinations. Two modes: (1) Default — fast LLM-only answer using grounding prompt techniques (no internet), (2) Verified — also runs the web search pipeline and combines both into one answer with sources. Returns answer, claims (with origin tracking: llm/source/confirmed), confidence, and techniques applied. Use via POST /browse/clarity, clarity MCP tool, or client.clarity() in the Python SDK."
+            "text": "Allow when every claim matched a quoted source, correct when a claim is contradicted or partly right and the sources give the right value, escalate when a high-stakes claim was not found in the sources, and block when a high-stakes claim is contradicted. A request can make these rules stricter and can never loosen them."
           }
         },
         {
           "@type": "Question",
-          "name": "Is LastSearch free and open source?",
+          "name": "Is LastSearch open source, and what does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "LastSearch follows an open-core model. SDKs, MCP server, and integrations are open source under Apache 2.0. The verification engine is source-available and runs as a managed service. Free API keys available — sign up at lastsearch.ai."
+            "text": "The MCP server, Python SDK and integrations are open source under Apache 2.0; the verification engine is source-available and runs as a hosted service. LastSearch charges nothing. Every call needs a LastSearch key, which you create from your own OpenRouter and Tavily keys, and those providers bill you for the model and search use."
           }
         }
       ]

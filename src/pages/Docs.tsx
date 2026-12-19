@@ -103,7 +103,7 @@ export default function Docs() {
             <section aria-labelledby="start" className="space-y-5">
               <h2 id="start" className={H2}>Start</h2>
               <p className={P}>
-                Every call needs a free key. Sign in, open your <Link to="/dashboard" className={A}>dashboard</Link> and create one. It starts with <C>ls_</C>. Send it as <C>X-API-Key: ls_xxx</C> or <C>Authorization: Bearer ls_xxx</C>.
+                Every call needs a LastSearch key. Sign in, open your <Link to="/dashboard" className={A}>dashboard</Link>, add your own OpenRouter and Tavily keys, and it gives you one key that starts with <C>ls_</C>. Those providers bill you for the model and search use. Send it as <C>X-API-Key: ls_xxx</C> or <C>Authorization: Bearer ls_xxx</C>.
               </p>
               <Table
                 head={["Surface", "Install", "Where the key goes"]}
@@ -167,7 +167,7 @@ export default function Docs() {
                 ]}
               />
               <p className={P}>
-                <C>depth</C> sets how hard an answer is checked: <C>fast</C> is one pass, <C>thorough</C> re-searches weak claims and looks for counter-evidence, and <C>deep</C> goes further and counts as three queries.
+                <C>depth</C> sets how hard an answer is checked: <C>fast</C> is one pass, <C>thorough</C> re-searches weak claims and looks for counter-evidence, and <C>deep</C> goes further and takes longer.
               </p>
             </section>
 
@@ -183,12 +183,11 @@ export default function Docs() {
                 head={["What", "Limit"]}
                 rows={[
                   ["No key", "401. Every query, verify and session call needs a valid key."],
-                  ["Research", "100 full-pipeline queries a day on a free key; deep counts as three. After that, answers fall back to keyword checks until the next day."],
                   ["Verify", "Per request: 50 claims, 20 sources, 400,000 characters of source text, 20 claims checked against the web."],
                   ["Too many requests", "429. Wait and retry."],
                 ]}
               />
-              <p className={P}>Limits may change. This is a free project with real running costs.</p>
+              <p className={P}>Limits may change.</p>
             </section>
 
             <section aria-labelledby="more" className="space-y-5">

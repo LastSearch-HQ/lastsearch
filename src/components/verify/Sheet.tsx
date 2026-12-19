@@ -46,17 +46,17 @@ function MarkedText({ item }: { item: Case }) {
 }
 
 /** One case as a sheet of paper: who is acting, the marked draft and the decision stamped on it. */
-export function Sheet({ item, size = "md", className = "" }: { item: Case; size?: "md" | "lg"; className?: string }) {
+export function Sheet({ item, size = "md", className = "", live = false }: { item: Case; size?: "md" | "lg"; className?: string; live?: boolean }) {
   const d = DECISIONS[item.result.decision];
   return (
-    <div data-ui className={`sheet rounded-xl flex flex-col ${size === "lg" ? "p-6 sm:p-8 text-[17px]" : "p-5 sm:p-6 text-base"} ${className}`}>
+    <div data-ui className={`sheet rounded-xl flex flex-col ${size === "lg" ? "p-6 sm:p-8" : "p-5 sm:p-6"} text-base ${className}`}>
       <p className="soft text-sm mb-4 flex flex-wrap gap-x-2">
         <span className="font-semibold text-paper-ink">{item.agent}</span>
         <span>is about to {item.label.charAt(0).toLowerCase() + item.label.slice(1)}</span>
       </p>
       <MarkedText item={item} />
       <p className="mt-auto pt-6 flex justify-end">
-        <span className={`stamp stamp-${item.result.decision} ${size === "lg" ? "text-2xl" : "text-xl"}`}>{d.label}</span>
+        <span className={`stamp stamp-${item.result.decision} ${live ? "stamp-live" : ""} text-xl`}>{d.label}</span>
       </p>
     </div>
   );

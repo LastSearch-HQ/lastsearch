@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Github, Key, LogIn, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,11 +20,23 @@ export function SiteNav() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
   const [loginOpen, setLoginOpen] = useState(false);
+  // Out of the way while reading down the page, back as soon as you scroll up.
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setHidden(y > 240 && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const getKey = () => (user ? navigate("/dashboard#api-keys") : setLoginOpen(true));
 
   return (
     <>
-      <header className="fixed inset-x-3 top-3 z-50 mx-auto max-w-6xl">
+      <header className={`fixed inset-x-3 top-3 z-50 mx-auto max-w-6xl transition-transform duration-300 focus-within:translate-y-0 ${hidden ? "-translate-y-[160%]" : "translate-y-0"}`}>
         <nav aria-label="Main" className="lg-bar rounded-full flex items-center justify-between gap-2 pl-4 pr-2 py-2">
           <Link to="/" className="flex items-center gap-2 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <img src="/logo.svg" alt="" width={20} height={20} className="w-5 h-5" />
@@ -48,7 +60,7 @@ export function SiteNav() {
             </DropdownMenu>
             <Button size="sm" className="gap-1.5 rounded-full" onClick={getKey}>
               <Key aria-hidden="true" className="w-4 h-4" />
-              <span>{user ? "Your keys" : "Get a free key"}</span>
+              <span>{user ? "Your keys" : "Get a key"}</span>
             </Button>
             {!loading && (user ? <UserMenu /> : (
               <Button variant="ghost" size="sm" className="gap-1.5 rounded-full text-muted-foreground hidden sm:inline-flex" onClick={() => setLoginOpen(true)}>
