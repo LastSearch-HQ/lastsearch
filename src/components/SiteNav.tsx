@@ -37,7 +37,7 @@ export function SiteNav() {
   return (
     <>
       <header className={`fixed inset-x-3 top-3 z-50 mx-auto max-w-6xl transition-transform duration-300 focus-within:translate-y-0 ${hidden ? "-translate-y-[160%]" : "translate-y-0"}`}>
-        <nav aria-label="Main" className="lg-bar rounded-full flex items-center justify-between gap-2 pl-4 pr-2 py-2">
+        <nav aria-label="Main" className="rounded-full bg-secondary flex items-center justify-between gap-2 pl-4 pr-2 py-2">
           <Link to="/" className="flex items-center gap-2 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <img src="/logo.svg" alt="" width={20} height={20} className="w-5 h-5" />
             <span className="font-semibold tracking-tight">LastSearch</span>
