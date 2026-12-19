@@ -43,14 +43,14 @@ const Terms = () => {
           <section className="space-y-3">
             <h2 className="text-lg font-semibold">3. Accounts</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Using the API needs a free API key, which needs an account. The website itself does not run queries. Creating an account gives you access to API key management, query history, and higher usage limits. You are responsible for maintaining the security of your account and API keys. You must be at least 16 years old (or the age of digital consent where you live, if higher) to create an account or use the Service. The Service is not directed at children, and we will delete any account we learn belongs to someone under that age.
+              Using the API needs a LastSearch API key, which needs an account and your own Tavily and OpenRouter keys. The website itself does not run queries. Creating an account gives you access to API key management, query history, and higher usage limits. You are responsible for maintaining the security of your account and API keys. You must be at least 16 years old (or the age of digital consent where you live, if higher) to create an account or use the Service. The Service is not directed at children, and we will delete any account we learn belongs to someone under that age.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-lg font-semibold">4. API Keys & Usage</h2>
             <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
-              <li>All API access requires a LastSearch API key (ls_xxx). Free keys include 100 premium queries/day.</li>
+              <li>All API access requires a LastSearch API key (ls_xxx).</li>
               <li>To create a key you provide your own Tavily and OpenRouter API keys, which are used to run your queries with those providers. Your use of them is also subject to those providers' terms.</li>
               <li>LastSearch API keys (ls_xxx) are personal and should not be shared publicly.</li>
               <li>We reserve the right to revoke API keys that are abused or used in violation of these terms.</li>

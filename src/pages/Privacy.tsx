@@ -126,7 +126,7 @@ const Privacy = () => {
             <div className="space-y-2">
               <H3>Waitlist</H3>
               <P>
-                If you join a waitlist, we store the email address you give us and where you signed up. <B>Purpose:</B> telling you when access
+                If you joined a waitlist (the form was removed from the site on 19 December 2026), we store the email address you give us and where you signed up. <B>Purpose:</B> telling you when access
                 opens. <B>Legal basis:</B> consent. We will not send you marketing email unless you have opted in, and every such email will carry
                 an unsubscribe link and our postal address. <B>Retention:</B> until you ask us to remove it or access opens.
               </P>

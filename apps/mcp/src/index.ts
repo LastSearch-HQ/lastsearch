@@ -113,7 +113,7 @@ if (args.includes("--help") || args.includes("-h")) {
     evidence        Signed evidence record for a previous answer
 
   Quick Setup:
-    1. Sign in at https://lastsearch.ai and generate a free API key
+    1. Sign in at https://lastsearch.ai and generate an API key
     2. Run: npx lastsearch setup
     3. Restart Claude Desktop
 `);
@@ -177,7 +177,7 @@ function validateEnv() {
     console.error(`
   lastsearch: Missing LASTSEARCH_API_KEY
 
-  A LastSearch API key is required. Sign in and get your free key at https://lastsearch.ai
+  A LastSearch API key is required. Sign in and get a key at https://lastsearch.ai
 
   Quick fix: run 'npx lastsearch setup' to configure automatically.
 `);

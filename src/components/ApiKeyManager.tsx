@@ -141,11 +141,11 @@ export function ApiKeyManager() {
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); handleCreate(); }}>
             <p className="text-sm text-muted-foreground">
               Generate a LastSearch API key to use with MCP, Python SDK, REST API, and CLI.
-              Add your OpenRouter and Tavily keys to use the full verification pipeline without the daily allowance.
+              It is created from your own OpenRouter and Tavily keys, which run your queries with those providers.
             </p>
 
             <div className="p-4 rounded-lg bg-accent/5 border border-accent/20 space-y-3">
-              <h4 className="text-xs font-semibold text-foreground">Step 1: Get your free API keys</h4>
+              <h4 className="text-xs font-semibold text-foreground">Step 1: Get your provider keys</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <p className="text-xs text-muted-foreground">

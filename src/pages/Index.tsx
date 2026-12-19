@@ -101,7 +101,7 @@ const Index = () => {
                 <code translate="no" className="font-mono text-[15px]">npx lastsearch setup</code>
                 <span className="inline-flex items-center gap-1.5 text-sm opacity-70"><CopyState on={copied === "hero"} /></span>
               </button>
-              <span>Free key, no card</span>
+              <span>Runs on your own keys</span>
             </div>
           </motion.div>
         </section>
@@ -194,17 +194,17 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Free: the one light field on the page */}
-        <section aria-labelledby="free-heading" className="bg-paper text-paper-ink px-5 sm:px-8 py-24 md:py-32">
+        {/* Your keys: the one light field on the page */}
+        <section aria-labelledby="keys-heading" className="bg-paper text-paper-ink px-5 sm:px-8 py-24 md:py-32">
           <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-2 md:gap-16 items-center">
-            <motion.h2 {...rise} id="free-heading" className="text-6xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.95]">Free to use.</motion.h2>
+            <motion.h2 {...rise} id="keys-heading" className="text-6xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.95]">Runs on your keys.</motion.h2>
             <motion.div {...rise}>
               <p className="text-lg md:text-xl leading-relaxed">
-                No card and no paid plans. A free key includes 100 full-pipeline research queries a day; after that, answers fall back to keyword checks until the next day.
+                You add your own OpenRouter and Tavily keys in the dashboard and get one LastSearch key back. Those providers bill you for the model and search use. LastSearch charges nothing and takes no payment details.
               </p>
-              <p className="mt-4 text-[hsl(var(--paper-soft))]">Limits may change. This is a hobby project with real running costs.</p>
+              <p className="mt-4 text-[hsl(var(--paper-soft))]">Checking a draft against documents you send makes no model or search calls.</p>
               <Button onClick={getKey} className="mt-7 gap-2 bg-paper-ink text-paper hover:bg-paper-ink/90">
-                <Key aria-hidden="true" className="w-4 h-4" /> {user ? "Your keys" : "Get a free key"}
+                <Key aria-hidden="true" className="w-4 h-4" /> {user ? "Your keys" : "Get a key"}
               </Button>
             </motion.div>
           </div>
@@ -218,6 +218,7 @@ const Index = () => {
               <p className="text-foreground">This is an automated check, and it can be wrong.</p>
               <p>"Verified" means a claim matched the quoted source. It does not mean the source is right, or that the action is safe to take. Keep a person in the loop for payments, filings and clinical decisions.</p>
               <p>Nothing here is legal, medical, financial or other professional advice.</p>
+              <p>This is a hobby project, built to learn more while contributing to open source.</p>
             </motion.div>
           </div>
         </section>

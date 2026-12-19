@@ -48,7 +48,7 @@ export function SiteNav() {
             </DropdownMenu>
             <Button size="sm" className="gap-1.5 rounded-full" onClick={getKey}>
               <Key aria-hidden="true" className="w-4 h-4" />
-              <span>{user ? "Your keys" : "Get a free key"}</span>
+              <span>{user ? "Your keys" : "Get a key"}</span>
             </Button>
             {!loading && (user ? <UserMenu /> : (
               <Button variant="ghost" size="sm" className="gap-1.5 rounded-full text-muted-foreground hidden sm:inline-flex" onClick={() => setLoginOpen(true)}>

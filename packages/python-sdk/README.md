@@ -26,7 +26,7 @@ for source in result.sources:
 thorough = client.ask("What is quantum computing?", depth="thorough")
 
 # Deep mode — multi-step agentic research with iterative gap analysis (requires LastSearch key + sign-in)
-# Runs think→search→extract→evaluate cycles (up to 4 steps), 3x quota cost
+# Runs think→search→extract→evaluate cycles (up to 4 steps)
 deep = client.ask("Compare CRISPR approaches", depth="deep")
 for step in deep.reasoning_steps or []:
     print(f"  Step {step.step}: {step.query} ({step.confidence:.0%})")
@@ -113,7 +113,7 @@ async with AsyncLastSearch(api_key="ls_xxx") as client:
     result = await client.ask("What is quantum computing?")
     # Thorough mode works with async too
     thorough = await client.ask("What is quantum computing?", depth="thorough")
-    # Deep mode — multi-step agentic research (requires LastSearch key + sign-in, 3x quota cost)
+    # Deep mode — multi-step agentic research (requires LastSearch key + sign-in)
     deep = await client.ask("Complex research question", depth="deep")
 ```
 
@@ -139,7 +139,7 @@ Events: `trace` (progress), `sources` (discovered early), `token` (streamed answ
 
 Persistent research sessions that accumulate knowledge across multiple queries. Later queries recall prior knowledge — faster, cheaper, more coherent.
 
-> **Sessions require a LastSearch API key** (`api_key="ls_xxx"`) for identity and ownership. Get a free API key at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
+> **Sessions require a LastSearch API key** (`api_key="ls_xxx"`) for identity and ownership. Get an API key at [lastsearch.ai/dashboard](https://lastsearch.ai/dashboard).
 
 ```python
 from lastsearch import LastSearch
@@ -199,13 +199,13 @@ Users with a LastSearch API key (`ls_xxx`) get enhanced verification:
 - **Semantic reranking** — evidence matched by meaning, not just keywords
 - **Multi-provider search** — parallel search across multiple sources for broader coverage
 - **Multi-pass consistency** — claims cross-checked across independent extraction passes (in thorough mode)
-- **Deep reasoning mode** — premium multi-step agentic research with iterative think-search-extract-evaluate cycles, gap analysis, and cross-step claim merging (up to 4 steps, targets 0.85 confidence, 3x quota cost, 100 deep queries/day). Falls back to thorough when quota is exhausted
+- **Deep reasoning mode** — premium multi-step agentic research with iterative think-search-extract-evaluate cycles, gap analysis, and cross-step claim merging (up to 4 steps, targets 0.85 confidence). Falls back to thorough when quota is exhausted
 - **Token streaming** — per-token answer delivery via SSE for real-time UI
 - **Research Sessions** — persistent memory across queries
 
-Free LastSearch key users get a generous daily quota (100 premium queries/day, or ~33 deep queries/day at 3x cost each). When exceeded, queries gracefully fall back to keyword verification (deep falls back to thorough) — still works, just basic matching. Quota resets every 24 hours. Check `client.last_quota` after any API call for current usage.
+A LastSearch key is created from your own OpenRouter and Tavily keys, so model and search use is billed to you by those providers.
 
-Sign in at [lastsearch.ai](https://lastsearch.ai) for a free LastSearch key to unlock premium features.
+Sign in at [lastsearch.ai](https://lastsearch.ai) to create a key.
 
 ## Contradictions
 
