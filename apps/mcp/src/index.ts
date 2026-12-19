@@ -291,7 +291,7 @@ function registerTools(server: McpServer) {
       web: z.boolean().optional().describe("Also check the public web for claims the sources do not settle. Default: only when no sources are given."),
       context: z.object({
         action: z.string().max(200).optional().describe("What you are about to do, e.g. pay_invoice"),
-        high_stakes: z.boolean().optional().describe("Treat every claim as high-stakes: any contradicted or unverifiable claim blocks"),
+        high_stakes: z.boolean().optional().describe("Treat every claim as high-stakes: a contradicted claim blocks and an unverifiable one escalates to a person"),
         timezone: z.string().max(64).optional().describe("IANA time zone for reading dates, e.g. America/Los_Angeles"),
         currency: z.string().length(3).optional().describe("Currency to assume for amounts written without one"),
       }).optional(),

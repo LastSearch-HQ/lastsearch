@@ -29,7 +29,7 @@ const CODE = `from lastsearch import LastSearch
 client = LastSearch(api_key="ls_...")
 
 result = client.verify(
-    "You can return the headphones for a full refund within 90 days.",
+    "You can return the headphones for a full refund within 90 days of delivery.",
     sources=[{"id": "refund-policy",
               "content": "Refunds are accepted within 30 days of delivery."}],
     context={"action": "send_support_reply"},

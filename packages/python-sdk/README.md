@@ -67,7 +67,7 @@ client.feedback(result_id=result.share_id, rating="good")
 
 ## Verify before act
 
-Check what an agent is about to act on against your own documents and records. The result is a decision (`allow`, `correct` or `block`) and, per claim, a verdict with the quote it rests on.
+Check what an agent is about to act on against your own documents and records. The result is a decision (`allow`, `correct`, `escalate` or `block`) and, per claim, a verdict with the quote it rests on.
 
 ```python
 from lastsearch import LastSearch, VerifySource
@@ -88,7 +88,7 @@ claim.sources[0].quote             # "Refunds are accepted within 30 days of del
 # files: .json, .csv, .md, .txt, or a text .pdf
 sources = [VerifySource.from_file("vendors.json"), VerifySource.from_file("po-7731.pdf")]
 
-# every claim high-stakes: a contradicted or unverifiable claim blocks
+# every claim high-stakes: a contradicted claim blocks, an unverifiable one escalates to a person
 result = client.verify(draft, sources=sources, context={"action": "pay_invoice", "high_stakes": True})
 if not result.allowed:
     ...
