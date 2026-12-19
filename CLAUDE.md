@@ -12,7 +12,7 @@ LastSearch is open-source research infrastructure for AI agents. It gives agents
 apps/mcp/          — MCP server (npm: lastsearch)
 packages/shared/   — Shared types, schemas, constants
 packages/python-sdk/ — Python SDK (PyPI: lastsearch)
-src/               — Vite + React frontend (landing, developers, playground pages)
+src/               — Vite + React frontend (product page, verify, developers, docs, dashboard, admin)
 ```
 
 > The verification engine (Fastify REST API) has been moved to a separate private repository: [lastsearch-hq/lastsearch-engine](https://github.com/lastsearch-hq/lastsearch-engine). The public repo's frontend proxies `/api/*` requests to the hosted engine.
@@ -71,6 +71,8 @@ npx pnpm --filter lastsearch build  # Build MCP only
 - **Demo rate limit:** 1 query/hour per IP for unauthenticated users.
 - **API keys:** All API access requires a LastSearch API key (`ls_xxx` prefix). Demo mode on the website uses server-side keys with rate limits.
 
+- **Site is a product page (2026-12-19):** the website runs no queries. Search box, playground, results, compare, sessions and share pages were removed and their URLs redirect to `/`. The verify demo replays recorded engine output (`src/data/verifyScenarios.json`) and makes no engine calls. Sign-in, dashboard (keys) and `/admin` remain. The full earlier site is kept at git tag `site-full-2026-12`.
+
 ## Environment variables
 
 For this public repo (MCP server + frontend only):
@@ -107,7 +109,8 @@ LASTSEARCH_API_KEY        — LastSearch API key (ls_xxx) for MCP server
 - `examples/verify-before-act/` — quickstart and the six scenario examples
 - `src/pages/Index.tsx` — Landing page
 - `src/pages/Developers.tsx` — Developer page (roadmap, code examples)
-- `src/pages/Playground.tsx` — Interactive playground
+- `src/pages/Verify.tsx` — Verify before act product page (recorded demo only)
+- `src/lib/verifyCopy.ts` — verify copy and measured numbers shared by the home and verify pages
 
 > Engine files (routes, verification, confidence, NLI) are in the lastsearch-engine private repo.
 

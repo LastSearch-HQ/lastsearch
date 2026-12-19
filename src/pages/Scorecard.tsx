@@ -150,8 +150,8 @@ export default function Scorecard() {
         </p>
 
         <div className="mt-12 flex gap-3">
-          <button onClick={() => navigate("/playground")} className="px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium">
-            Try it in the playground
+          <button onClick={() => navigate("/docs")} className="px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium">
+            Install the package
           </button>
           <button onClick={() => navigate("/developers")} className="px-5 py-2.5 rounded-lg border border-border text-sm font-medium">
             See the pipeline

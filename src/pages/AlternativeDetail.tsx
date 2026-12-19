@@ -463,15 +463,14 @@ const AlternativeDetail = () => {
             transition={{ delay: 0.3 }}
             className="terminal-card gradient-border text-center py-8 px-6 space-y-4 rounded-lg border border-accent/15 bg-accent/5 hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5"
           >
-            <h2 className="text-2xl font-bold">Try it yourself</h2>
+            <h2 className="text-2xl font-bold">Use it in your agent</h2>
             <p className="text-muted-foreground max-w-lg mx-auto">
-              Run your own queries through LastSearch and see answers with sources
-              with claim verification, confidence scores, and verified sources.
+              Install the MCP server or the Python SDK, add a free key, and your agent gets answers with sources, claim checks and an estimated confidence score.
             </p>
             <div className="flex items-center justify-center gap-3">
-              <Button onClick={() => navigate("/playground")} className="glow-pulse">
+              <Button onClick={() => navigate("/developers")} className="glow-pulse">
                 <Terminal className="w-4 h-4 mr-1.5 text-accent" />
-                Playground
+                Get started
               </Button>
               <Button variant="outline" onClick={() => navigate("/docs")}>
                 <BookOpen className="w-4 h-4 mr-1.5 text-accent bg-accent/10 rounded" />

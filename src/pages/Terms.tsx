@@ -21,7 +21,7 @@ const Terms = () => {
       <div className="max-w-3xl mx-auto px-6 py-12 space-y-8">
         <div>
           <h1 className="text-2xl font-bold mb-2">Terms of Service</h1>
-          <p className="text-sm text-muted-foreground">Last updated: November 4, 2026</p>
+          <p className="text-sm text-muted-foreground">Last updated: December 19, 2026</p>
         </div>
 
         <div className="prose prose-invert prose-sm max-w-none space-y-6">
@@ -52,7 +52,7 @@ const Terms = () => {
           <section className="space-y-3">
             <h2 className="text-lg font-semibold">3. Accounts</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              You may use the Service without an account (subject to demo rate limits). Creating an account gives you access to API key management, query history, and higher usage limits. You are responsible for maintaining the security of your account and API keys. You must be at least 16 years old (or the age of digital consent where you live, if higher) to create an account or use the Service. The Service is not directed at children, and we will delete any account we learn belongs to someone under that age.
+              You may call the API without an account (subject to demo rate limits). The website itself does not run queries. Creating an account gives you access to API key management, query history, and higher usage limits. You are responsible for maintaining the security of your account and API keys. You must be at least 16 years old (or the age of digital consent where you live, if higher) to create an account or use the Service. The Service is not directed at children, and we will delete any account we learn belongs to someone under that age.
             </p>
           </section>
 
@@ -77,7 +77,7 @@ const Terms = () => {
               <li>Reverse engineer the hosted verification engine</li>
               <li>Overwhelm the Service with excessive automated requests beyond reasonable use</li>
               <li>Submit queries containing other people's personal data, or content you have no right to share</li>
-              <li>Use shared result pages to publish infringing, defamatory, or unlawful material</li>
+              <li>Use shared results to publish infringing, defamatory, or unlawful material</li>
             </ul>
           </section>
 
@@ -85,9 +85,9 @@ const Terms = () => {
             <h2 className="text-lg font-semibold">6. Your Content and Shared Pages</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               You keep whatever rights you have in the queries and documents you submit. You give us a licence to store, process and display them to
-              operate the Service as described in these Terms and the Privacy Policy. Every result has a link ID that is returned with the answer; anyone with that link can view
-              the result page until you delete the result or your data, or ask us to remove it. Research sessions are private until you share them; a
-              session share link works until you revoke it (<code className="text-xs bg-secondary px-1 py-0.5 rounded">DELETE /session/:id/share</code>), delete the session, or delete your data. Shared pages contain short quotations from third-party web sources,
+              operate the Service as described in these Terms and the Privacy Policy. Every result has an ID that is returned with the answer; anyone with that ID can retrieve
+              the result through the API until you delete the result or your data, or ask us to remove it. The website no longer shows result or session pages. Research sessions are private until you share them; a
+              session share ID works until you revoke it (<code className="text-xs bg-secondary px-1 py-0.5 rounded">DELETE /session/:id/share</code>), delete the session, or delete your data. Shared results contain short quotations from third-party web sources,
               each attributed and linked to its origin.
             </p>
           </section>
@@ -95,7 +95,7 @@ const Terms = () => {
           <section className="space-y-3">
             <h2 className="text-lg font-semibold">7. Copyright Complaints</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              We respect intellectual property rights. If you believe material available through the Service, including a shared page, infringes
+              We respect intellectual property rights. If you believe material available through the Service, including a shared result, infringes
               your copyright, send a notice to our designated copyright agent at 
               <a href="mailto:shreyassaw@gmail.com?subject=Copyright%20notice" className="text-accent hover:underline">shreyassaw@gmail.com</a> with
               the subject "Copyright notice", including:

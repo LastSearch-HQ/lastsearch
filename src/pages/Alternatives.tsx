@@ -465,15 +465,14 @@ const Alternatives = () => {
             className="relative text-center py-12 space-y-4 rounded-2xl grid-bg grid-bg-fade"
           >
             <div className="hero-glow" />
-            <h2 className="text-2xl font-bold text-shimmer inline-block">Try it yourself</h2>
+            <h2 className="text-2xl font-bold text-shimmer inline-block">Use it in your agent</h2>
             <p className="text-muted-foreground max-w-lg mx-auto">
-              Run your own queries through LastSearch and see answers with sources
-              with claim verification, confidence scores, and verified sources.
+              Install the MCP server or the Python SDK, add a free key, and your agent gets answers with sources, claim checks and an estimated confidence score.
             </p>
             <div className="flex items-center justify-center gap-3">
-              <Button className="glow-pulse" onClick={() => navigate("/playground")}>
+              <Button className="glow-pulse" onClick={() => navigate("/developers")}>
                 <Terminal className="w-4 h-4 mr-1.5" />
-                Playground
+                Get started
               </Button>
               <Button variant="outline" className="hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5" onClick={() => navigate("/docs")}>
                 <BookOpen className="w-4 h-4 mr-1.5" />

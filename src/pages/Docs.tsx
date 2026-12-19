@@ -88,10 +88,6 @@ const Docs = () => {
           </div>
         </div>
         <div className="flex items-center gap-1 sm:gap-2">
-          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" onClick={() => navigate("/playground")}>
-            <Terminal className="w-4 h-4 sm:hidden" />
-            <span className="hidden sm:inline">Playground</span>
-          </Button>
           <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" onClick={() => navigate("/developers")}>
             <Code2 className="w-4 h-4 sm:hidden" />
             <span className="hidden sm:inline">Developers</span>
@@ -376,13 +372,13 @@ Then: "How is entanglement used in computing?" — prior findings are recalled a
 
             <h4 className="text-sm font-semibold text-foreground pt-2">Sharing & Forking</h4>
             <p>
-              Sessions can be shared publicly and forked by other agents or humans.
-              One agent builds up research, shares the link, another agent forks it and continues — enabling <strong className="text-foreground">collaborative, multi-agent research</strong>.
+              Sessions can be shared by ID and forked by other agents through the API.
+              One agent builds up research, shares the ID, another agent forks it and continues — enabling <strong className="text-foreground">collaborative, multi-agent research</strong>.
             </p>
 
             <CodeBlock label="Python SDK">{`# Share a session
 share = session.share()
-print(share.url)  # https://lastsearch.ai/session/share/abc123def456
+print(share.share_id)  # abc123def456
 
 # Another agent forks and continues
 forked = client.fork_session(share.share_id)
@@ -402,7 +398,7 @@ curl -X POST https://lastsearch.ai/api/session/share/abc123def456/fork \\
   -H "Authorization: Bearer ls_xxx"`}</CodeBlock>
 
             <CodeBlock label="MCP">{`Ask Claude: "Share my quantum-research session"
-→ Returns a share URL
+→ Returns a share ID
 
 Another agent: "Fork the shared session abc123def456"
 → Creates a copy with all knowledge, ready to continue`}</CodeBlock>

@@ -17,7 +17,6 @@ const processors: [string, string, string][] = [
   ["OpenRouter (Google Gemini, OpenAI embeddings)", "Language-model processing of your query and fetched page text", "United States"],
   ["Tavily, Brave Search, Exa", "Web search for your query text", "United States"],
   ["Hugging Face", "Re-ranking: claim text and source passages are scored by a hosted model (premium tiers)", "United States"],
-  ["Google", "Search suggestions: the text you type in the search box is sent to Google's suggestion service", "United States"],
   ["Perplexity, You.com", "Compare feature only: your query is sent to the provider you choose to compare against", "United States"],
   ["Internet Archive (Wayback Machine)", "Citation checks: cited URLs (not your query) are looked up in the archive on thorough/deep runs", "United States"],
   ["GitHub, Google", "Sign-in providers (only when you choose them)", "United States"],
@@ -50,7 +49,7 @@ const Privacy = () => {
       <div className="max-w-3xl mx-auto px-6 py-12 space-y-8">
         <div>
           <h1 className="text-2xl font-bold mb-2">Privacy Policy</h1>
-          <p className="text-sm text-muted-foreground">Last updated: November 4, 2026 · Policy version 3</p>
+          <p className="text-sm text-muted-foreground">Last updated: December 19, 2026 · Policy version 3</p>
         </div>
 
         <div className="prose prose-invert prose-sm max-w-none space-y-6">
@@ -105,14 +104,14 @@ const Privacy = () => {
             <div className="space-y-2">
               <H3>Queries and results</H3>
               <P>
-                <B>Your queries and results are stored on our servers.</B> When you submit a query through lastsearch.ai, the REST API, the MCP server
-                or the Python SDK, we store the query text, the full result (answer, claims, sources, confidence scores) and metadata (timestamp,
+                <B>Your queries and results are stored on our servers.</B> When you submit a query through the REST API, the MCP server
+                or the Python SDK (the website itself no longer runs queries), we store the query text, the full result (answer, claims, sources, confidence scores) and metadata (timestamp,
                 depth, client type). For signed-in users these are linked to your account and shown in your history. Please do not put personal
                 data about yourself or others into queries; we treat query text as content, not as a profile. <B>Legal basis:</B> contract (providing
                 the service) and our legitimate interest in improving verification accuracy, as described under "How query data improves the
                 service". <B>Retention:</B> while your account is active, or until you delete the result or your data. Queries made without an account
                 are stored without an account link and are kept until we remove them; you can ask us to delete a specific result by sending its
-                link.
+                ID.
               </P>
             </div>
             <div className="space-y-2">

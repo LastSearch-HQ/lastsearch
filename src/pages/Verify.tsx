@@ -4,16 +4,9 @@ import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VerifyDemo } from "@/components/VerifyDemo";
+import { VERIFY_ORDER as ORDER, VERIFY_MEASURED, VERIFY_REPORT_URL as REPORT_URL } from "@/lib/verifyCopy";
 
-const REPORT_URL = "https://github.com/lastsearch-hq/lastsearch/blob/main/evals/reports/2026-11-24.md";
 const EXAMPLES_URL = "https://github.com/lastsearch-hq/lastsearch/tree/main/examples/verify-before-act";
-
-const ORDER = [
-  { title: "Exact values first", body: "Amounts, percentages, dates, periods, account numbers, domains, ids and legal citations are read as typed values and compared exactly. A lookalike domain such as acme-supp1ies.com is named as one." },
-  { title: "Then your records", body: "Yes/no and status fields in JSON or CSV records are checked against what the text says about them." },
-  { title: "Then plain statements", body: "Sentences are matched to your documents by a strict wording rule. If nothing in the sources states it, the answer is \"not found\", never a guess." },
-  { title: "Then the decision", body: "Fixed rules turn the verdicts into allow, correct, escalate or block. For high-stakes actions the default blocks on anything contradicted, and sends anything not found to a person." },
-];
 
 const REAL = [
   "Checks against sources you send with the request: text, markdown, CSV, text PDFs and JSON records",
@@ -83,7 +76,7 @@ const Verify = () => {
           </p>
         </header>
 
-        <section aria-label="Live demo" className="max-w-5xl mx-auto px-4 sm:px-8 pb-24">
+        <section aria-label="Recorded examples" className="max-w-5xl mx-auto px-4 sm:px-8 pb-24">
           <VerifyDemo />
         </section>
 
@@ -112,14 +105,10 @@ const Verify = () => {
         <section aria-labelledby="verify-measured" className="max-w-5xl mx-auto px-4 sm:px-8 py-20 grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
           <h2 id="verify-measured" className="text-[2rem] sm:text-5xl font-bold tracking-tight leading-[1.05] text-balance">What we measured</h2>
           <div className="space-y-5 text-lg leading-relaxed max-w-[60ch]">
-            <p>
-              On four sets of documents the engine had never been run on, its first run got 189 of 257 verdicts right (74%). It marked 3 claims as verified that should not have been.
-            </p>
+            <p>{VERIFY_MEASURED.headline}</p>
+            <p className="text-muted-foreground">{VERIFY_MEASURED.misses}</p>
             <p className="text-muted-foreground">
-              Most of the misses were the engine answering "not found" when the source did hold the answer. It leans towards stopping over guessing. Those sets have since been used to improve the rules, so they no longer count as unseen.
-            </p>
-            <p className="text-muted-foreground">
-              Measured on 22 November 2026 with our own test sets, against attached documents only. Your documents will differ, and your results may too.{" "}
+              {VERIFY_MEASURED.method}{" "}
               <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Read the full report</a>.
             </p>
           </div>

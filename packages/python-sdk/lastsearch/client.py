@@ -545,7 +545,7 @@ class SessionClient:
         share_id = data.get("shareId", "")
         return {
             "share_id": share_id,
-            "url": f"https://lastsearch.ai/session/share/{share_id}",
+            "url": f"https://lastsearch.ai/api/session/share/{share_id}",
         }
 
     def delete(self) -> None:
@@ -843,7 +843,7 @@ class AsyncSessionClient:
         share_id = data.get("shareId", "")
         return {
             "share_id": share_id,
-            "url": f"https://lastsearch.ai/session/share/{share_id}",
+            "url": f"https://lastsearch.ai/api/session/share/{share_id}",
         }
 
     async def delete(self) -> None:

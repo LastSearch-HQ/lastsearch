@@ -261,7 +261,7 @@ result = await async_client.answer("query")
 
 Two options:
 1. **LastSearch API Key**: Get a `ls_xxx` key from the dashboard — usage tracked per key
-2. **Demo mode**: No auth needed — 1 query/hour per IP
+2. **Demo mode** (API only): No auth needed — 1 query/hour per IP
 
 ## Self-Hosting
 
@@ -280,7 +280,6 @@ Optional: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (persistence).
 
 - Website: https://lastsearch.ai
 - Documentation: https://lastsearch.ai/docs
-- Playground: https://lastsearch.ai/playground
 - GitHub: https://github.com/lastsearch-hq/lastsearch
 - npm: https://www.npmjs.com/package/lastsearch (renamed from lastsearch, old name still works)
 - PyPI: https://pypi.org/project/lastsearch/ (renamed from lastsearch, old name still works)

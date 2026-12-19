@@ -10,15 +10,10 @@ import { ConsentedAnalytics } from "@/components/ConsentedAnalytics";
 import { CookieConsent } from "@/components/CookieConsent";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ScrollToTop } from "./components/ScrollToTop";
-import { PendingForkRedirect } from "./components/PendingForkRedirect";
 import { SiteFooter } from "./components/SiteFooter";
 
 // Lazy-load all pages for route-based code splitting
 const Index = lazy(() => import("./pages/Index"));
-const Results = lazy(() => import("./pages/Results"));
-const Compare = lazy(() => import("./pages/Compare"));
-const Share = lazy(() => import("./pages/Share"));
-const Playground = lazy(() => import("./pages/Playground"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Admin = lazy(() => import("./pages/Admin"));
 const Developers = lazy(() => import("./pages/Developers"));
@@ -29,8 +24,6 @@ const Changelog = lazy(() => import("./pages/Changelog"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
-const Sessions = lazy(() => import("./pages/Sessions"));
-const SharedSession = lazy(() => import("./pages/SharedSession"));
 const Alternatives = lazy(() => import("./pages/Alternatives"));
 const AlternativeDetail = lazy(() => import("./pages/AlternativeDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -53,18 +46,17 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
-          <PendingForkRedirect />
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Index />} />
-              <Route path="/results" element={<Results />} />
+              <Route path="/results" element={<Navigate to="/" replace />} />
               <Route path="/migrate" element={<Navigate to="/changelog" replace />} />
-              <Route path="/compare" element={<Compare />} />
-              <Route path="/share/:id" element={<Share />} />
-              <Route path="/playground" element={<Playground />} />
+              <Route path="/compare" element={<Navigate to="/" replace />} />
+              <Route path="/share/:id" element={<Navigate to="/" replace />} />
+              <Route path="/playground" element={<Navigate to="/" replace />} />
               <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/sessions" element={<Sessions />} />
-              <Route path="/session/share/:shareId" element={<SharedSession />} />
+              <Route path="/sessions" element={<Navigate to="/" replace />} />
+              <Route path="/session/share/:shareId" element={<Navigate to="/" replace />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/developers" element={<Developers />} />
               <Route path="/recipes" element={<Recipes />} />

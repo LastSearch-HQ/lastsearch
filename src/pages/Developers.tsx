@@ -186,10 +186,6 @@ const Developers = () => {
             <img src="/logo.svg" alt="Home" className="w-4 h-4 sm:hidden" />
             <span className="hidden sm:inline">Home</span>
           </Button>
-          <Button variant="ghost" size="sm" className="text-muted-foreground text-xs" onClick={() => navigate("/playground")}>
-            <Terminal className="w-4 h-4 sm:hidden" />
-            <span className="hidden sm:inline">Playground</span>
-          </Button>
           <Button variant="ghost" size="sm" className="text-foreground text-xs font-medium" onClick={() => navigate("/developers")}>
             <Rocket className="w-4 h-4 sm:hidden" />
             <span className="hidden sm:inline">Developers</span>
@@ -419,26 +415,12 @@ const Developers = () => {
               <Code2 className="w-5 h-5 text-accent" />
               <h2 className="text-sm font-semibold uppercase tracking-wider">How to Use It</h2>
             </div>
-            <h3 className="text-2xl md:text-3xl font-bold mb-8">Four ways to get started</h3>
+            <h3 className="text-2xl md:text-3xl font-bold mb-8">Three ways to get started</h3>
 
             <div className="space-y-6">
               <div className="p-5 rounded-xl bg-card border border-border hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
                 <div className="flex items-center gap-2 mb-2">
                   <Badge variant="outline" className="text-[10px]">1</Badge>
-                  <span className="font-semibold">Web — Try it now</span>
-                </div>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Go to the playground page, type a question, and see the full evidence pipeline in action.
-                  No signup needed. Sign in to get a free API key for 100 queries/day.
-                </p>
-                <Button variant="outline" size="sm" className="gap-1.5" onClick={() => navigate("/playground")}>
-                  Open Playground <ArrowRight className="w-3.5 h-3.5" />
-                </Button>
-              </div>
-
-              <div className="p-5 rounded-xl bg-card border border-border hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
-                <div className="flex items-center gap-2 mb-2">
-                  <Badge variant="outline" className="text-[10px]">2</Badge>
                   <span className="font-semibold">MCP Server — For AI assistants</span>
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">
@@ -453,7 +435,7 @@ const Developers = () => {
 
               <div className="p-5 rounded-xl bg-card border border-border hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
                 <div className="flex items-center gap-2 mb-2">
-                  <Badge variant="outline" className="text-[10px]">3</Badge>
+                  <Badge variant="outline" className="text-[10px]">2</Badge>
                   <span className="font-semibold">Python SDK — For agents & scripts</span>
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">
@@ -473,7 +455,7 @@ print(result.answer, result.confidence)`}</pre>
 
               <div className="p-5 rounded-xl bg-card border border-border hover:border-accent/20 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
                 <div className="flex items-center gap-2 mb-2">
-                  <Badge variant="outline" className="text-[10px]">4</Badge>
+                  <Badge variant="outline" className="text-[10px]">3</Badge>
                   <span className="font-semibold">REST API — For any language</span>
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">

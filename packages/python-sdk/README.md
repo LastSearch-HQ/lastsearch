@@ -173,7 +173,7 @@ session = client.get_session("session-id-here")
 
 # Share with other agents
 share = session.share()
-print(share.url)  # https://lastsearch.ai/session/share/abc123def456
+print(share.share_id)  # abc123def456
 
 # Another agent forks and continues the research
 forked = client.fork_session(share.share_id)

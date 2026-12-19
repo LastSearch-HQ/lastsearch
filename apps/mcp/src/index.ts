@@ -411,11 +411,11 @@ function registerTools(server: McpServer) {
     },
     async ({ session_id }) => {
       const result = await apiCall(`/session/${encodeURIComponent(session_id)}/share`, {});
-      const shareUrl = `https://lastsearch.ai/session/share/${encodeURIComponent(String(result.shareId))}`;
+      const shareUrl = `https://lastsearch.ai/api/session/share/${encodeURIComponent(String(result.shareId))}`;
       return {
         content: [{
           type: "text",
-          text: JSON.stringify({ shareId: result.shareId, url: shareUrl, message: "Session shared! Anyone with this link can view the research." }, null, 2),
+          text: JSON.stringify({ shareId: result.shareId, url: shareUrl, message: "Session shared. Anyone with this ID can read it through the API or fork it with session_fork." }, null, 2),
         }],
       };
     }
