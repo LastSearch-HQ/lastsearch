@@ -60,9 +60,9 @@
     "prepublishOnly": "tsc"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@mozilla/readability": "^0.6.0",
-    "linkedom": "^0.18.0",
+    "linkedom": "^0.18.15",
     "zod": "^4.6.7"
   },
   "devDependencies": {
